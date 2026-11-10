@@ -1,0 +1,1515 @@
+{
+  "version": 1,
+  "updated": "2026-11-09",
+  "items": [
+    {
+      "id": "prompt-01",
+      "kind": "prompt",
+      "title": "精品产品主图",
+      "category": "商品营销",
+      "mode": "image",
+      "ratio": "1:1",
+      "prompt": "商业静物照片：{{主体}}放在哑光暖灰色台面上，左上方大面积柔光，右侧用白色反光板补光。主体占画面约三分之二，保留真实比例、表面纹理和接触阴影，背景干净，无多余文字。",
+      "defaults": {
+        "主体": "一只白色陶瓷茶杯"
+      },
+      "summary": "商业静物照片：一只白色陶瓷茶杯放在哑光暖灰色台面上，左上方大面积柔光，右侧用白色反光板补光。",
+      "sources": [
+        {
+          "title": "Adobe · 摄影语言与构图参考",
+          "url": "https://www.adobe.com/learn/firefly/web/firefly-photographers-prompting-basics"
+        }
+      ],
+      "notes": "依据公开方法编写的中文适配模板；不是官方原文，尚未使用当前账号实测。",
+      "checklist": [
+        "先替换主体并确认参考素材",
+        "检查主体一致性、构图和光照",
+        "文字、数字与细节需人工复核"
+      ],
+      "tags": [
+        "商品营销",
+        "Muse 适配",
+        "图片"
+      ]
+    },
+    {
+      "id": "prompt-02",
+      "kind": "prompt",
+      "title": "自然场景产品图",
+      "category": "商品营销",
+      "mode": "image",
+      "ratio": "3:2",
+      "prompt": "将参考图中的{{主体}}置于清晨的木质窗台，窗外绿植虚化。产品外形、标识位置和颜色保持一致，只改变环境与光照。柔和逆光，可信的尺度和接触阴影，留出右侧文案空间。",
+      "defaults": {
+        "主体": "香氛瓶"
+      },
+      "summary": "将参考图中的香氛瓶置于清晨的木质窗台，窗外绿植虚化。",
+      "sources": [
+        {
+          "title": "Meta · Muse Image / Video 官方案例",
+          "url": "https://ai.meta.com/blog/introducing-muse-image-muse-video-msl/"
+        }
+      ],
+      "notes": "依据公开方法编写的中文适配模板；不是官方原文，尚未使用当前账号实测。",
+      "checklist": [
+        "先替换主体并确认参考素材",
+        "检查主体一致性、构图和光照",
+        "文字、数字与细节需人工复核"
+      ],
+      "tags": [
+        "商品营销",
+        "Muse 适配",
+        "图片"
+      ]
+    },
+    {
+      "id": "prompt-03",
+      "kind": "prompt",
+      "title": "电商细节特写",
+      "category": "商品营销",
+      "mode": "image",
+      "ratio": "1:1",
+      "prompt": "拍摄{{主体}}的材质特写，聚焦最能体现工艺的局部。微距摄影，浅景深，清晰展示细小纹理和边缘结构；柔和侧光，控制高光不过曝，不添加不存在的零件。",
+      "defaults": {
+        "主体": "手工皮革钱包"
+      },
+      "summary": "拍摄手工皮革钱包的材质特写，聚焦最能体现工艺的局部。",
+      "sources": [
+        {
+          "title": "Adobe · 摄影语言与构图参考",
+          "url": "https://www.adobe.com/learn/firefly/web/firefly-photographers-prompting-basics"
+        }
+      ],
+      "notes": "依据公开方法编写的中文适配模板；不是官方原文，尚未使用当前账号实测。",
+      "checklist": [
+        "先替换主体并确认参考素材",
+        "检查主体一致性、构图和光照",
+        "文字、数字与细节需人工复核"
+      ],
+      "tags": [
+        "商品营销",
+        "Muse 适配",
+        "图片"
+      ]
+    },
+    {
+      "id": "prompt-04",
+      "kind": "prompt",
+      "title": "品牌活动海报",
+      "category": "品牌设计",
+      "mode": "image",
+      "ratio": "2:3",
+      "prompt": "为{{主体}}设计一张现代活动海报背景。用一个清晰视觉主角表达主题，主色深蓝，辅色米白，少量明亮橙色作强调。上方预留标题空间，下方预留时间地点区域。此步骤只制作背景，不生成文字或二维码。",
+      "defaults": {
+        "主体": "城市咖啡文化节"
+      },
+      "summary": "为城市咖啡文化节设计一张现代活动海报背景。",
+      "sources": [
+        {
+          "title": "Adobe · 图片提示词方法",
+          "url": "https://helpx.adobe.com/firefly/web/work-with-images/generate-images/writing-effective-text-prompts.html"
+        }
+      ],
+      "notes": "依据公开方法编写的中文适配模板；不是官方原文，尚未使用当前账号实测。",
+      "checklist": [
+        "先替换主体并确认参考素材",
+        "检查主体一致性、构图和光照",
+        "文字、数字与细节需人工复核"
+      ],
+      "tags": [
+        "品牌设计",
+        "Muse 适配",
+        "图片"
+      ]
+    },
+    {
+      "id": "prompt-05",
+      "kind": "prompt",
+      "title": "系列社媒封面",
+      "category": "品牌设计",
+      "mode": "image",
+      "ratio": "1:1",
+      "prompt": "为{{主体}}制作同一系列的封面视觉：统一暖灰背景、蓝色几何形状、中心主体与柔和投影。每次只替换中心主题物件，保持镜头、边距和色彩一致。预留左上角栏目标题位置，不生成文字。",
+      "defaults": {
+        "主体": "智能办公技巧"
+      },
+      "summary": "为智能办公技巧制作同一系列的封面视觉：统一暖灰背景、蓝色几何形状、中心主体与柔和投影。",
+      "sources": [
+        {
+          "title": "Adobe · 图片提示词方法",
+          "url": "https://helpx.adobe.com/firefly/web/work-with-images/generate-images/writing-effective-text-prompts.html"
+        }
+      ],
+      "notes": "依据公开方法编写的中文适配模板；不是官方原文，尚未使用当前账号实测。",
+      "checklist": [
+        "先替换主体并确认参考素材",
+        "检查主体一致性、构图和光照",
+        "文字、数字与细节需人工复核"
+      ],
+      "tags": [
+        "品牌设计",
+        "Muse 适配",
+        "图片"
+      ]
+    },
+    {
+      "id": "prompt-06",
+      "kind": "prompt",
+      "title": "品牌情绪板",
+      "category": "品牌设计",
+      "mode": "image",
+      "ratio": "3:2",
+      "prompt": "围绕{{主体}}制作六格视觉情绪板：两格材质、两格空间氛围、一格主色与辅色、一格物件组合。每格边距一致，色彩克制，统一自然光。画面用于沟通方向，不添加品牌标志与不可读的小字。",
+      "defaults": {
+        "主体": "安静而温暖的精品民宿"
+      },
+      "summary": "围绕安静而温暖的精品民宿制作六格视觉情绪板：两格材质、两格空间氛围、一格主色与辅色、一格物件组合。",
+      "sources": [
+        {
+          "title": "Adobe · 画布与视觉资料组织",
+          "url": "https://helpx.adobe.com/firefly/web/create-mood-boards/firefly-boards/create-mood-boards.html"
+        }
+      ],
+      "notes": "依据公开方法编写的中文适配模板；不是官方原文，尚未使用当前账号实测。",
+      "checklist": [
+        "先替换主体并确认参考素材",
+        "检查主体一致性、构图和光照",
+        "文字、数字与细节需人工复核"
+      ],
+      "tags": [
+        "品牌设计",
+        "Muse 适配",
+        "图片"
+      ]
+    },
+    {
+      "id": "prompt-07",
+      "kind": "prompt",
+      "title": "角色三视图",
+      "category": "角色插画",
+      "mode": "image",
+      "ratio": "3:2",
+      "prompt": "为{{主体}}绘制正面、侧面、背面三视图，横向等距排列。三个视图必须是同一角色，保持头身比、发型、衣着、配饰和配色一致。纯浅灰背景，平视视角，完整显示四肢，不添加标注文字。",
+      "defaults": {
+        "主体": "穿蓝色外套的探险家小狐狸"
+      },
+      "summary": "为穿蓝色外套的探险家小狐狸绘制正面、侧面、背面三视图，横向等距排列。",
+      "sources": [
+        {
+          "title": "Meta · Muse Image / Video 官方案例",
+          "url": "https://ai.meta.com/blog/introducing-muse-image-muse-video-msl/"
+        }
+      ],
+      "notes": "依据公开方法编写的中文适配模板；不是官方原文，尚未使用当前账号实测。",
+      "checklist": [
+        "先替换主体并确认参考素材",
+        "检查主体一致性、构图和光照",
+        "文字、数字与细节需人工复核"
+      ],
+      "tags": [
+        "角色插画",
+        "Muse 适配",
+        "图片"
+      ]
+    },
+    {
+      "id": "prompt-08",
+      "kind": "prompt",
+      "title": "角色表情设计",
+      "category": "角色插画",
+      "mode": "image",
+      "ratio": "1:1",
+      "prompt": "以参考图的{{主体}}为同一角色，制作四格表情设定：开心、疑惑、专注、惊讶。保持脸型、五官比例、发型与服装一致；每格仅改变表情和轻微头部角度，统一光线与背景。",
+      "defaults": {
+        "主体": "原创卡通角色"
+      },
+      "summary": "以参考图的原创卡通角色为同一角色，制作四格表情设定：开心、疑惑、专注、惊讶。",
+      "sources": [
+        {
+          "title": "Meta · Muse Image / Video 官方案例",
+          "url": "https://ai.meta.com/blog/introducing-muse-image-muse-video-msl/"
+        }
+      ],
+      "notes": "依据公开方法编写的中文适配模板；不是官方原文，尚未使用当前账号实测。",
+      "checklist": [
+        "先替换主体并确认参考素材",
+        "检查主体一致性、构图和光照",
+        "文字、数字与细节需人工复核"
+      ],
+      "tags": [
+        "角色插画",
+        "Muse 适配",
+        "图片"
+      ]
+    },
+    {
+      "id": "prompt-09",
+      "kind": "prompt",
+      "title": "儿童绘本场景",
+      "category": "角色插画",
+      "mode": "image",
+      "ratio": "3:2",
+      "prompt": "儿童绘本插画：{{主体}}。柔和水彩与纸张颗粒，清晰的大形状，温暖低饱和配色，人物表情自然，主体与环境有互动。画面右上角留白供后期文字排版。",
+      "defaults": {
+        "主体": "小熊在雨后花园寻找蜗牛"
+      },
+      "summary": "儿童绘本插画：小熊在雨后花园寻找蜗牛。",
+      "sources": [
+        {
+          "title": "Adobe · 图片提示词方法",
+          "url": "https://helpx.adobe.com/firefly/web/work-with-images/generate-images/writing-effective-text-prompts.html"
+        }
+      ],
+      "notes": "依据公开方法编写的中文适配模板；不是官方原文，尚未使用当前账号实测。",
+      "checklist": [
+        "先替换主体并确认参考素材",
+        "检查主体一致性、构图和光照",
+        "文字、数字与细节需人工复核"
+      ],
+      "tags": [
+        "角色插画",
+        "Muse 适配",
+        "图片"
+      ]
+    },
+    {
+      "id": "prompt-10",
+      "kind": "prompt",
+      "title": "室内空间改造",
+      "category": "空间建筑",
+      "mode": "image",
+      "ratio": "16:9",
+      "prompt": "依据参考房间照片进行{{主体}}风格改造。保持门窗位置、房间尺度、地面边界和拍摄视角，只替换家具、灯具与软装。家具符合人体尺度和透视，保留通行空间，窗边自然光。",
+      "defaults": {
+        "主体": "温暖原木与亚麻"
+      },
+      "summary": "依据参考房间照片进行温暖原木与亚麻风格改造。",
+      "sources": [
+        {
+          "title": "Meta · Muse Image / Video 官方案例",
+          "url": "https://ai.meta.com/blog/introducing-muse-image-muse-video-msl/"
+        }
+      ],
+      "notes": "依据公开方法编写的中文适配模板；不是官方原文，尚未使用当前账号实测。",
+      "checklist": [
+        "先替换主体并确认参考素材",
+        "检查主体一致性、构图和光照",
+        "文字、数字与细节需人工复核"
+      ],
+      "tags": [
+        "空间建筑",
+        "Muse 适配",
+        "图片"
+      ]
+    },
+    {
+      "id": "prompt-11",
+      "kind": "prompt",
+      "title": "建筑概念外观",
+      "category": "空间建筑",
+      "mode": "image",
+      "ratio": "16:9",
+      "prompt": "建筑可视化：{{主体}}。街道人眼高度视角，体块关系清晰，材料使用浅色石材、木与玻璃。体现入口、遮阳和公共活动空间，真实尺度，阴天柔光，不出现扭曲立柱与重复窗格。",
+      "defaults": {
+        "主体": "社区公共图书馆"
+      },
+      "summary": "建筑可视化：社区公共图书馆。",
+      "sources": [
+        {
+          "title": "Adobe · 摄影语言与构图参考",
+          "url": "https://www.adobe.com/learn/firefly/web/firefly-photographers-prompting-basics"
+        }
+      ],
+      "notes": "依据公开方法编写的中文适配模板；不是官方原文，尚未使用当前账号实测。",
+      "checklist": [
+        "先替换主体并确认参考素材",
+        "检查主体一致性、构图和光照",
+        "文字、数字与细节需人工复核"
+      ],
+      "tags": [
+        "空间建筑",
+        "Muse 适配",
+        "图片"
+      ]
+    },
+    {
+      "id": "prompt-12",
+      "kind": "prompt",
+      "title": "知识图解底稿",
+      "category": "教育科普",
+      "mode": "image",
+      "ratio": "2:3",
+      "prompt": "为{{主体}}设计四步知识图解底稿，每步一个简洁示意图。上下顺序清晰、留白充足、形状与配色统一，为标题和解释预留可编辑文本区域。仅依据我提供的事实内容，不添加未经核实的数据。",
+      "defaults": {
+        "主体": "植物从种子到开花的过程"
+      },
+      "summary": "为植物从种子到开花的过程设计四步知识图解底稿，每步一个简洁示意图。",
+      "sources": [
+        {
+          "title": "Meta · Muse Image / Video 官方案例",
+          "url": "https://ai.meta.com/blog/introducing-muse-image-muse-video-msl/"
+        }
+      ],
+      "notes": "依据公开方法编写的中文适配模板；不是官方原文，尚未使用当前账号实测。",
+      "checklist": [
+        "先替换主体并确认参考素材",
+        "检查主体一致性、构图和光照",
+        "文字、数字与细节需人工复核"
+      ],
+      "tags": [
+        "教育科普",
+        "Muse 适配",
+        "图片"
+      ]
+    },
+    {
+      "id": "prompt-13",
+      "kind": "prompt",
+      "title": "教学对比图",
+      "category": "教育科普",
+      "mode": "image",
+      "ratio": "16:9",
+      "prompt": "为{{主体}}制作左右对照示意图。两侧采用相同尺度、视角与背景，仅突出需要比较的差异。用蓝色和橙色区分，避免只靠颜色传递信息，预留说明标签位置，不写复杂文字。",
+      "defaults": {
+        "主体": "杂乱桌面与整理后的工作区"
+      },
+      "summary": "为杂乱桌面与整理后的工作区制作左右对照示意图。",
+      "sources": [
+        {
+          "title": "Adobe · 图片提示词方法",
+          "url": "https://helpx.adobe.com/firefly/web/work-with-images/generate-images/writing-effective-text-prompts.html"
+        }
+      ],
+      "notes": "依据公开方法编写的中文适配模板；不是官方原文，尚未使用当前账号实测。",
+      "checklist": [
+        "先替换主体并确认参考素材",
+        "检查主体一致性、构图和光照",
+        "文字、数字与细节需人工复核"
+      ],
+      "tags": [
+        "教育科普",
+        "Muse 适配",
+        "图片"
+      ]
+    },
+    {
+      "id": "prompt-14",
+      "kind": "prompt",
+      "title": "多参考素材合成",
+      "category": "商品营销",
+      "mode": "image",
+      "ratio": "3:2",
+      "prompt": "参考图1提供主体{{主体}}，参考图2提供背景环境，参考图3仅提供色彩与光照方向。将主体自然放入环境，保持主体形状与关键细节；统一透视、景深、光源和接触阴影。不要把不同参考图中的额外物件混入画面。",
+      "defaults": {
+        "主体": "红色复古自行车"
+      },
+      "summary": "参考图1提供主体红色复古自行车，参考图2提供背景环境，参考图3仅提供色彩与光照方向。",
+      "sources": [
+        {
+          "title": "Meta · Muse Image / Video 官方案例",
+          "url": "https://ai.meta.com/blog/introducing-muse-image-muse-video-msl/"
+        }
+      ],
+      "notes": "依据公开方法编写的中文适配模板；不是官方原文，尚未使用当前账号实测。",
+      "checklist": [
+        "先替换主体并确认参考素材",
+        "检查主体一致性、构图和光照",
+        "文字、数字与细节需人工复核"
+      ],
+      "tags": [
+        "商品营销",
+        "Muse 适配",
+        "图片"
+      ]
+    },
+    {
+      "id": "prompt-15",
+      "kind": "prompt",
+      "title": "精准局部编辑",
+      "category": "品牌设计",
+      "mode": "image",
+      "ratio": "1:1",
+      "prompt": "只修改参考图中的{{主体}}，将其改为深蓝色哑光材质。保持其他区域、主体轮廓、构图、光线和原有文字不变。修改边缘自然，保留原材质的细节与阴影。",
+      "defaults": {
+        "主体": "背包的外层布料"
+      },
+      "summary": "只修改参考图中的背包的外层布料，将其改为深蓝色哑光材质。",
+      "sources": [
+        {
+          "title": "Meta · Muse Image / Video 官方案例",
+          "url": "https://ai.meta.com/blog/introducing-muse-image-muse-video-msl/"
+        }
+      ],
+      "notes": "依据公开方法编写的中文适配模板；不是官方原文，尚未使用当前账号实测。",
+      "checklist": [
+        "先替换主体并确认参考素材",
+        "检查主体一致性、构图和光照",
+        "文字、数字与细节需人工复核"
+      ],
+      "tags": [
+        "品牌设计",
+        "Muse 适配",
+        "图片"
+      ]
+    },
+    {
+      "id": "prompt-16",
+      "kind": "prompt",
+      "title": "自然光人像",
+      "category": "角色插画",
+      "mode": "image",
+      "ratio": "2:3",
+      "prompt": "原创人物肖像：{{主体}}。平视中近景，窗边漫射自然光，真实皮肤纹理，背景柔和虚化。神态自然、服装简洁，手部姿势合理；不使用过度磨皮与夸张锐化。",
+      "defaults": {
+        "主体": "一位专注阅读的成年女性"
+      },
+      "summary": "原创人物肖像：一位专注阅读的成年女性。",
+      "sources": [
+        {
+          "title": "Adobe · 摄影语言与构图参考",
+          "url": "https://www.adobe.com/learn/firefly/web/firefly-photographers-prompting-basics"
+        }
+      ],
+      "notes": "依据公开方法编写的中文适配模板；不是官方原文，尚未使用当前账号实测。",
+      "checklist": [
+        "先替换主体并确认参考素材",
+        "检查主体一致性、构图和光照",
+        "文字、数字与细节需人工复核"
+      ],
+      "tags": [
+        "角色插画",
+        "Muse 适配",
+        "图片"
+      ]
+    },
+    {
+      "id": "prompt-17",
+      "kind": "prompt",
+      "title": "产品缓慢环绕",
+      "category": "影视短片",
+      "mode": "video",
+      "ratio": "16:9",
+      "prompt": "一个连续镜头，{{主体}}静置在简洁台面上。镜头围绕主体缓慢移动约四分之一圈，速度均匀；主体形状、标识和材质保持不变。光照稳定，背景无突然变化，不切镜，不出现多余物件。",
+      "defaults": {
+        "主体": "一只金属保温杯"
+      },
+      "summary": "一个连续镜头，一只金属保温杯静置在简洁台面上。",
+      "sources": [
+        {
+          "title": "Google DeepMind · 视频提示词指南",
+          "url": "https://deepmind.google/models/veo/prompt-guide/"
+        }
+      ],
+      "notes": "依据公开方法编写的中文适配模板；不是官方原文，尚未使用当前账号实测。",
+      "checklist": [
+        "先替换主体并确认参考素材",
+        "检查主体一致性、构图和光照",
+        "文字、数字与细节需人工复核"
+      ],
+      "tags": [
+        "影视短片",
+        "Muse 适配",
+        "视频"
+      ]
+    },
+    {
+      "id": "prompt-18",
+      "kind": "prompt",
+      "title": "环境建立镜头",
+      "category": "影视短片",
+      "mode": "video",
+      "ratio": "16:9",
+      "prompt": "广角环境镜头：{{主体}}。镜头缓慢向前推进，前景植物形成轻微视差，远景稳定。自然柔光，空间透视一致，运动舒缓，单一连续镜头，不突然变焦。",
+      "defaults": {
+        "主体": "清晨薄雾中的山间村落"
+      },
+      "summary": "广角环境镜头：清晨薄雾中的山间村落。",
+      "sources": [
+        {
+          "title": "Google DeepMind · 视频提示词指南",
+          "url": "https://deepmind.google/models/veo/prompt-guide/"
+        }
+      ],
+      "notes": "依据公开方法编写的中文适配模板；不是官方原文，尚未使用当前账号实测。",
+      "checklist": [
+        "先替换主体并确认参考素材",
+        "检查主体一致性、构图和光照",
+        "文字、数字与细节需人工复核"
+      ],
+      "tags": [
+        "影视短片",
+        "Muse 适配",
+        "视频"
+      ]
+    },
+    {
+      "id": "prompt-19",
+      "kind": "prompt",
+      "title": "竖屏生活片段",
+      "category": "影视短片",
+      "mode": "video",
+      "ratio": "9:16",
+      "prompt": "竖屏近景，{{主体}}。固定机位，主体完成一个清楚、自然、可辨认的动作。光线柔和，动作节奏舒缓，手与物件接触合理，无跳切，不添加字幕。",
+      "defaults": {
+        "主体": "一双手把热茶倒入陶瓷杯"
+      },
+      "summary": "竖屏近景，一双手把热茶倒入陶瓷杯。",
+      "sources": [
+        {
+          "title": "Google DeepMind · 视频提示词指南",
+          "url": "https://deepmind.google/models/veo/prompt-guide/"
+        }
+      ],
+      "notes": "依据公开方法编写的中文适配模板；不是官方原文，尚未使用当前账号实测。",
+      "checklist": [
+        "先替换主体并确认参考素材",
+        "检查主体一致性、构图和光照",
+        "文字、数字与细节需人工复核"
+      ],
+      "tags": [
+        "影视短片",
+        "Muse 适配",
+        "视频"
+      ]
+    },
+    {
+      "id": "prompt-20",
+      "kind": "prompt",
+      "title": "静态图轻动态",
+      "category": "影视短片",
+      "mode": "video",
+      "ratio": "16:9",
+      "prompt": "以输入图片为首帧，{{主体}}。保留原图构图、建筑轮廓、人物身份和颜色。仅加入轻微环境运动，固定镜头，运动幅度小，首尾氛围一致，不让静态物体变形。",
+      "defaults": {
+        "主体": "树叶轻轻摆动，云缓慢移动"
+      },
+      "summary": "以输入图片为首帧，树叶轻轻摆动，云缓慢移动。",
+      "sources": [
+        {
+          "title": "Google DeepMind · 视频提示词指南",
+          "url": "https://deepmind.google/models/veo/prompt-guide/"
+        }
+      ],
+      "notes": "依据公开方法编写的中文适配模板；不是官方原文，尚未使用当前账号实测。",
+      "checklist": [
+        "先替换主体并确认参考素材",
+        "检查主体一致性、构图和光照",
+        "文字、数字与细节需人工复核"
+      ],
+      "tags": [
+        "影视短片",
+        "Muse 适配",
+        "视频"
+      ]
+    },
+    {
+      "id": "prompt-21",
+      "kind": "prompt",
+      "title": "人物稳定跟拍",
+      "category": "影视短片",
+      "mode": "video",
+      "ratio": "16:9",
+      "prompt": "中景跟拍，{{主体}}。摄影机保持与人物相同速度，人物脸型、服装与身体比例全程稳定。背景产生自然视差，动作连续，不穿模，不切换人物，不用快速摇镜。",
+      "defaults": {
+        "主体": "一位穿米色风衣的人缓步走过街角"
+      },
+      "summary": "中景跟拍，一位穿米色风衣的人缓步走过街角。",
+      "sources": [
+        {
+          "title": "Google DeepMind · 视频提示词指南",
+          "url": "https://deepmind.google/models/veo/prompt-guide/"
+        }
+      ],
+      "notes": "依据公开方法编写的中文适配模板；不是官方原文，尚未使用当前账号实测。",
+      "checklist": [
+        "先替换主体并确认参考素材",
+        "检查主体一致性、构图和光照",
+        "文字、数字与细节需人工复核"
+      ],
+      "tags": [
+        "影视短片",
+        "Muse 适配",
+        "视频"
+      ]
+    },
+    {
+      "id": "prompt-22",
+      "kind": "prompt",
+      "title": "柔和光影变化",
+      "category": "影视短片",
+      "mode": "video",
+      "ratio": "16:9",
+      "prompt": "固定机位观察{{主体}}。阳光随着薄云移动而轻微变化，影子连续而缓慢地移动。保持物体位置、几何和颜色不变；没有突兀闪烁，没有突然出现的物件。",
+      "defaults": {
+        "主体": "午后的安静书桌"
+      },
+      "summary": "固定机位观察午后的安静书桌。",
+      "sources": [
+        {
+          "title": "Google DeepMind · 视频提示词指南",
+          "url": "https://deepmind.google/models/veo/prompt-guide/"
+        }
+      ],
+      "notes": "依据公开方法编写的中文适配模板；不是官方原文，尚未使用当前账号实测。",
+      "checklist": [
+        "先替换主体并确认参考素材",
+        "检查主体一致性、构图和光照",
+        "文字、数字与细节需人工复核"
+      ],
+      "tags": [
+        "影视短片",
+        "Muse 适配",
+        "视频"
+      ]
+    },
+    {
+      "id": "prompt-23",
+      "kind": "prompt",
+      "title": "食物蒸汽特写",
+      "category": "影视短片",
+      "mode": "video",
+      "ratio": "1:1",
+      "prompt": "{{主体}}的近景特写，固定镜头。细微热气缓慢上升，液面有自然的小幅运动；食物结构与餐具形状保持稳定。柔和侧逆光突出蒸汽，不夸大流体运动，不添加文字。",
+      "defaults": {
+        "主体": "刚煮好的汤面"
+      },
+      "summary": "刚煮好的汤面的近景特写，固定镜头。",
+      "sources": [
+        {
+          "title": "Google DeepMind · 视频提示词指南",
+          "url": "https://deepmind.google/models/veo/prompt-guide/"
+        }
+      ],
+      "notes": "依据公开方法编写的中文适配模板；不是官方原文，尚未使用当前账号实测。",
+      "checklist": [
+        "先替换主体并确认参考素材",
+        "检查主体一致性、构图和光照",
+        "文字、数字与细节需人工复核"
+      ],
+      "tags": [
+        "影视短片",
+        "Muse 适配",
+        "视频"
+      ]
+    },
+    {
+      "id": "prompt-24",
+      "kind": "prompt",
+      "title": "纸艺定格短片",
+      "category": "影视短片",
+      "mode": "video",
+      "ratio": "16:9",
+      "prompt": "纸艺定格动画风格：{{主体}}。可见纸张纹理与手工折痕，固定舞台背景，连续的小步运动，光线稳定，角色结构始终一致。只展示一个简单动作，不切换场景。",
+      "defaults": {
+        "主体": "纸做的小鸟慢慢展开翅膀"
+      },
+      "summary": "纸艺定格动画风格：纸做的小鸟慢慢展开翅膀。",
+      "sources": [
+        {
+          "title": "Google DeepMind · 视频提示词指南",
+          "url": "https://deepmind.google/models/veo/prompt-guide/"
+        }
+      ],
+      "notes": "依据公开方法编写的中文适配模板；不是官方原文，尚未使用当前账号实测。",
+      "checklist": [
+        "先替换主体并确认参考素材",
+        "检查主体一致性、构图和光照",
+        "文字、数字与细节需人工复核"
+      ],
+      "tags": [
+        "影视短片",
+        "Muse 适配",
+        "视频"
+      ]
+    },
+    {
+      "id": "flow-01",
+      "kind": "workflow",
+      "title": "商品发布整套素材",
+      "category": "商品营销",
+      "mode": "image",
+      "ratio": "1:1",
+      "summary": "确认产品外观与卖点 → 建立主图及细节图 → 扩展场景版本 → 制作短镜头并检查一致性",
+      "prompt": "商业静物照片：{{主体}}放在哑光暖灰色台面上，左上方大面积柔光，右侧用白色反光板补光。主体占画面约三分之二，保留真实比例、表面纹理和接触阴影，背景干净，无多余文字。",
+      "defaults": {
+        "主体": "一只白色陶瓷茶杯"
+      },
+      "steps": [
+        "确认产品外观与卖点",
+        "建立主图及细节图",
+        "扩展场景版本",
+        "制作短镜头并检查一致性"
+      ],
+      "stages": [
+        {
+          "title": "精品产品主图",
+          "mode": "image",
+          "prompt": "商业静物照片：{{主体}}放在哑光暖灰色台面上，左上方大面积柔光，右侧用白色反光板补光。主体占画面约三分之二，保留真实比例、表面纹理和接触阴影，背景干净，无多余文字。",
+          "defaults": {
+            "主体": "一只白色陶瓷茶杯"
+          }
+        },
+        {
+          "title": "自然场景产品图",
+          "mode": "image",
+          "prompt": "将参考图中的{{主体}}置于清晨的木质窗台，窗外绿植虚化。产品外形、标识位置和颜色保持一致，只改变环境与光照。柔和逆光，可信的尺度和接触阴影，留出右侧文案空间。",
+          "defaults": {
+            "主体": "一只白色陶瓷茶杯"
+          }
+        },
+        {
+          "title": "电商细节特写",
+          "mode": "image",
+          "prompt": "拍摄{{主体}}的材质特写，聚焦最能体现工艺的局部。微距摄影，浅景深，清晰展示细小纹理和边缘结构；柔和侧光，控制高光不过曝，不添加不存在的零件。",
+          "defaults": {
+            "主体": "一只白色陶瓷茶杯"
+          }
+        },
+        {
+          "title": "产品缓慢环绕",
+          "mode": "video",
+          "prompt": "一个连续镜头，{{主体}}静置在简洁台面上。镜头围绕主体缓慢移动约四分之一圈，速度均匀；主体形状、标识和材质保持不变。光照稳定，背景无突然变化，不切镜，不出现多余物件。",
+          "defaults": {
+            "主体": "一只白色陶瓷茶杯"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "title": "Adobe · 画布与视觉资料组织",
+          "url": "https://helpx.adobe.com/firefly/web/create-mood-boards/firefly-boards/create-mood-boards.html"
+        },
+        {
+          "title": "Adobe · 摄影语言与构图参考",
+          "url": "https://www.adobe.com/learn/firefly/web/firefly-photographers-prompting-basics"
+        }
+      ],
+      "notes": "为 Muse Infinite 重建的流程模板。生成节点可逐个执行，导入不会自动提交任务。",
+      "checklist": [
+        "先修改各阶段提示词",
+        "逐阶段生成并审核，不自动消耗额度",
+        "实际生成由已连接的模型和账号执行"
+      ],
+      "tags": [
+        "商品营销",
+        "多阶段画布"
+      ]
+    },
+    {
+      "id": "flow-02",
+      "kind": "workflow",
+      "title": "品牌视觉提案",
+      "category": "品牌设计",
+      "mode": "image",
+      "ratio": "3:2",
+      "summary": "收集品牌关键词与受众 → 比较情绪板方向 → 确定主视觉与封面 → 人工添加准确的文案与标志",
+      "prompt": "围绕{{主体}}制作六格视觉情绪板：两格材质、两格空间氛围、一格主色与辅色、一格物件组合。每格边距一致，色彩克制，统一自然光。画面用于沟通方向，不添加品牌标志与不可读的小字。",
+      "defaults": {
+        "主体": "安静而温暖的精品民宿"
+      },
+      "steps": [
+        "收集品牌关键词与受众",
+        "比较情绪板方向",
+        "确定主视觉与封面",
+        "人工添加准确的文案与标志"
+      ],
+      "stages": [
+        {
+          "title": "品牌情绪板",
+          "mode": "image",
+          "prompt": "围绕{{主体}}制作六格视觉情绪板：两格材质、两格空间氛围、一格主色与辅色、一格物件组合。每格边距一致，色彩克制，统一自然光。画面用于沟通方向，不添加品牌标志与不可读的小字。",
+          "defaults": {
+            "主体": "安静而温暖的精品民宿"
+          }
+        },
+        {
+          "title": "品牌活动海报",
+          "mode": "image",
+          "prompt": "为{{主体}}设计一张现代活动海报背景。用一个清晰视觉主角表达主题，主色深蓝，辅色米白，少量明亮橙色作强调。上方预留标题空间，下方预留时间地点区域。此步骤只制作背景，不生成文字或二维码。",
+          "defaults": {
+            "主体": "安静而温暖的精品民宿"
+          }
+        },
+        {
+          "title": "系列社媒封面",
+          "mode": "image",
+          "prompt": "为{{主体}}制作同一系列的封面视觉：统一暖灰背景、蓝色几何形状、中心主体与柔和投影。每次只替换中心主题物件，保持镜头、边距和色彩一致。预留左上角栏目标题位置，不生成文字。",
+          "defaults": {
+            "主体": "安静而温暖的精品民宿"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "title": "Adobe · 画布与视觉资料组织",
+          "url": "https://helpx.adobe.com/firefly/web/create-mood-boards/firefly-boards/create-mood-boards.html"
+        },
+        {
+          "title": "Adobe · 画布与视觉资料组织",
+          "url": "https://helpx.adobe.com/firefly/web/create-mood-boards/firefly-boards/create-mood-boards.html"
+        }
+      ],
+      "notes": "为 Muse Infinite 重建的流程模板。生成节点可逐个执行，导入不会自动提交任务。",
+      "checklist": [
+        "先修改各阶段提示词",
+        "逐阶段生成并审核，不自动消耗额度",
+        "实际生成由已连接的模型和账号执行"
+      ],
+      "tags": [
+        "品牌设计",
+        "多阶段画布"
+      ]
+    },
+    {
+      "id": "flow-03",
+      "kind": "workflow",
+      "title": "角色一致性工作流",
+      "category": "角色插画",
+      "mode": "image",
+      "ratio": "3:2",
+      "summary": "建立角色外观规范 → 制作三视图 → 制作表情与场景 → 对照参考检查身份一致性",
+      "prompt": "为{{主体}}绘制正面、侧面、背面三视图，横向等距排列。三个视图必须是同一角色，保持头身比、发型、衣着、配饰和配色一致。纯浅灰背景，平视视角，完整显示四肢，不添加标注文字。",
+      "defaults": {
+        "主体": "穿蓝色外套的探险家小狐狸"
+      },
+      "steps": [
+        "建立角色外观规范",
+        "制作三视图",
+        "制作表情与场景",
+        "对照参考检查身份一致性"
+      ],
+      "stages": [
+        {
+          "title": "角色三视图",
+          "mode": "image",
+          "prompt": "为{{主体}}绘制正面、侧面、背面三视图，横向等距排列。三个视图必须是同一角色，保持头身比、发型、衣着、配饰和配色一致。纯浅灰背景，平视视角，完整显示四肢，不添加标注文字。",
+          "defaults": {
+            "主体": "穿蓝色外套的探险家小狐狸"
+          }
+        },
+        {
+          "title": "角色表情设计",
+          "mode": "image",
+          "prompt": "以参考图的{{主体}}为同一角色，制作四格表情设定：开心、疑惑、专注、惊讶。保持脸型、五官比例、发型与服装一致；每格仅改变表情和轻微头部角度，统一光线与背景。",
+          "defaults": {
+            "主体": "穿蓝色外套的探险家小狐狸"
+          }
+        },
+        {
+          "title": "角色叙事场景",
+          "mode": "image",
+          "prompt": "将参考图中的{{主体}}置于雨后花园，正在观察叶片上的露水。保持角色身份、衣着与配色一致，柔和绘本风格，完整构图。",
+          "defaults": {
+            "主体": "穿蓝色外套的探险家小狐狸"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "title": "Adobe · 画布与视觉资料组织",
+          "url": "https://helpx.adobe.com/firefly/web/create-mood-boards/firefly-boards/create-mood-boards.html"
+        },
+        {
+          "title": "Meta · Muse Image / Video 官方案例",
+          "url": "https://ai.meta.com/blog/introducing-muse-image-muse-video-msl/"
+        }
+      ],
+      "notes": "为 Muse Infinite 重建的流程模板。生成节点可逐个执行，导入不会自动提交任务。",
+      "checklist": [
+        "先修改各阶段提示词",
+        "逐阶段生成并审核，不自动消耗额度",
+        "实际生成由已连接的模型和账号执行"
+      ],
+      "tags": [
+        "角色插画",
+        "多阶段画布"
+      ]
+    },
+    {
+      "id": "flow-04",
+      "kind": "workflow",
+      "title": "室内概念方案",
+      "category": "空间建筑",
+      "mode": "image",
+      "ratio": "16:9",
+      "summary": "记录空间约束与参考照片 → 提出两种材质方向 → 比较家具尺度与通道 → 输出概念图与说明",
+      "prompt": "依据参考房间照片进行{{主体}}风格改造。保持门窗位置、房间尺度、地面边界和拍摄视角，只替换家具、灯具与软装。家具符合人体尺度和透视，保留通行空间，窗边自然光。",
+      "defaults": {
+        "主体": "温暖原木与亚麻"
+      },
+      "steps": [
+        "记录空间约束与参考照片",
+        "提出两种材质方向",
+        "比较家具尺度与通道",
+        "输出概念图与说明"
+      ],
+      "stages": [
+        {
+          "title": "室内空间改造",
+          "mode": "image",
+          "prompt": "依据参考房间照片进行{{主体}}风格改造。保持门窗位置、房间尺度、地面边界和拍摄视角，只替换家具、灯具与软装。家具符合人体尺度和透视，保留通行空间，窗边自然光。",
+          "defaults": {
+            "主体": "温暖原木与亚麻"
+          }
+        },
+        {
+          "title": "家具与动线方案",
+          "mode": "image",
+          "prompt": "根据同一房间照片，采用{{主体}}风格规划家具位置。保持门窗和尺度不变，留足通道，平视广角，展示清晰的功能分区。",
+          "defaults": {
+            "主体": "温暖原木与亚麻"
+          }
+        },
+        {
+          "title": "材质搭配板",
+          "mode": "image",
+          "prompt": "围绕室内空间的{{主体}}风格制作六格材质搭配板，展示木材、织物、墙面、地面、灯具与点缀色，配色协调，无文字。",
+          "defaults": {
+            "主体": "温暖原木与亚麻"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "title": "Adobe · 画布与视觉资料组织",
+          "url": "https://helpx.adobe.com/firefly/web/create-mood-boards/firefly-boards/create-mood-boards.html"
+        },
+        {
+          "title": "Meta · Muse Image / Video 官方案例",
+          "url": "https://ai.meta.com/blog/introducing-muse-image-muse-video-msl/"
+        }
+      ],
+      "notes": "为 Muse Infinite 重建的流程模板。生成节点可逐个执行，导入不会自动提交任务。",
+      "checklist": [
+        "先修改各阶段提示词",
+        "逐阶段生成并审核，不自动消耗额度",
+        "实际生成由已连接的模型和账号执行"
+      ],
+      "tags": [
+        "空间建筑",
+        "多阶段画布"
+      ]
+    },
+    {
+      "id": "flow-05",
+      "kind": "workflow",
+      "title": "科普课程配图",
+      "category": "教育科普",
+      "mode": "image",
+      "ratio": "2:3",
+      "summary": "先核实知识点和数据 → 拆分每页核心信息 → 制作示意图底稿 → 用编辑工具添加并校对文字",
+      "prompt": "为{{主体}}设计四步知识图解底稿，每步一个简洁示意图。上下顺序清晰、留白充足、形状与配色统一，为标题和解释预留可编辑文本区域。仅依据我提供的事实内容，不添加未经核实的数据。",
+      "defaults": {
+        "主体": "植物从种子到开花的过程"
+      },
+      "steps": [
+        "先核实知识点和数据",
+        "拆分每页核心信息",
+        "制作示意图底稿",
+        "用编辑工具添加并校对文字"
+      ],
+      "stages": [
+        {
+          "title": "知识图解底稿",
+          "mode": "image",
+          "prompt": "为{{主体}}设计四步知识图解底稿，每步一个简洁示意图。上下顺序清晰、留白充足、形状与配色统一，为标题和解释预留可编辑文本区域。仅依据我提供的事实内容，不添加未经核实的数据。",
+          "defaults": {
+            "主体": "植物从种子到开花的过程"
+          }
+        },
+        {
+          "title": "核心变化对比",
+          "mode": "image",
+          "prompt": "为{{主体}}制作前后状态对比示意图。相同视角、尺度与背景，仅突出核心变化，预留标签位置，不添加未经核实的事实。",
+          "defaults": {
+            "主体": "植物从种子到开花的过程"
+          }
+        },
+        {
+          "title": "课程封面",
+          "mode": "image",
+          "prompt": "为{{主体}}制作一张简洁课程封面插画。一个明确视觉中心，蓝绿主色，留出大标题空间，无复杂文字，结构与科学事实需审核。",
+          "defaults": {
+            "主体": "植物从种子到开花的过程"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "title": "Adobe · 画布与视觉资料组织",
+          "url": "https://helpx.adobe.com/firefly/web/create-mood-boards/firefly-boards/create-mood-boards.html"
+        },
+        {
+          "title": "Meta · Muse Image / Video 官方案例",
+          "url": "https://ai.meta.com/blog/introducing-muse-image-muse-video-msl/"
+        }
+      ],
+      "notes": "为 Muse Infinite 重建的流程模板。生成节点可逐个执行，导入不会自动提交任务。",
+      "checklist": [
+        "先修改各阶段提示词",
+        "逐阶段生成并审核，不自动消耗额度",
+        "实际生成由已连接的模型和账号执行"
+      ],
+      "tags": [
+        "教育科普",
+        "多阶段画布"
+      ]
+    },
+    {
+      "id": "flow-06",
+      "kind": "workflow",
+      "title": "四镜头短片",
+      "category": "影视短片",
+      "mode": "video",
+      "ratio": "16:9",
+      "summary": "编写主题与四镜头顺序 → 先生成关键静帧并审核 → 逐镜头添加单一运动 → 导出后剪辑、配音与字幕",
+      "prompt": "{{主体}}。广角建立镜头，清晨柔和自然光，摄影机缓慢向前推进，展示人物与环境的关系，一个连续镜头。",
+      "defaults": {
+        "主体": "一位穿米色风衣的人，在清晨的安静街角带着纸杯咖啡散步"
+      },
+      "steps": [
+        "编写主题与四镜头顺序",
+        "先生成关键静帧并审核",
+        "逐镜头添加单一运动",
+        "导出后剪辑、配音与字幕"
+      ],
+      "stages": [
+        {
+          "title": "镜头一 · 环境",
+          "mode": "video",
+          "prompt": "{{主体}}。广角建立镜头，清晨柔和自然光，摄影机缓慢向前推进，展示人物与环境的关系，一个连续镜头。",
+          "defaults": {
+            "主体": "一位穿米色风衣的人，在清晨的安静街角带着纸杯咖啡散步"
+          }
+        },
+        {
+          "title": "镜头二 · 人物",
+          "mode": "video",
+          "prompt": "{{主体}}。切换中景，同一人物缓步走入画面，稳定跟拍，保持服装和光线一致，动作自然，无跳切。",
+          "defaults": {
+            "主体": "一位穿米色风衣的人，在清晨的安静街角带着纸杯咖啡散步"
+          }
+        },
+        {
+          "title": "镜头三 · 动作细节",
+          "mode": "video",
+          "prompt": "{{主体}}。近景拍摄人物手中物件，人物完成一个简单动作。固定机位，保持物件结构、服装和环境连续，无多余手指。",
+          "defaults": {
+            "主体": "一位穿米色风衣的人，在清晨的安静街角带着纸杯咖啡散步"
+          }
+        },
+        {
+          "title": "镜头四 · 收束",
+          "mode": "video",
+          "prompt": "{{主体}}。回到同一环境的远景，人物逐渐远离，镜头固定，微风轻动，色彩和光照延续前三个镜头，不添加字幕。",
+          "defaults": {
+            "主体": "一位穿米色风衣的人，在清晨的安静街角带着纸杯咖啡散步"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "title": "Adobe · 画布与视觉资料组织",
+          "url": "https://helpx.adobe.com/firefly/web/create-mood-boards/firefly-boards/create-mood-boards.html"
+        },
+        {
+          "title": "Google DeepMind · 视频提示词指南",
+          "url": "https://deepmind.google/models/veo/prompt-guide/"
+        }
+      ],
+      "notes": "为 Muse Infinite 重建的流程模板。生成节点可逐个执行，导入不会自动提交任务。",
+      "checklist": [
+        "先修改各阶段提示词",
+        "逐阶段生成并审核，不自动消耗额度",
+        "实际生成由已连接的模型和账号执行"
+      ],
+      "tags": [
+        "影视短片",
+        "多阶段画布"
+      ]
+    },
+    {
+      "id": "flow-07",
+      "kind": "workflow",
+      "title": "多参考图广告合成",
+      "category": "商品营销",
+      "mode": "image",
+      "ratio": "3:2",
+      "summary": "分别标注主体、场景与风格参考 → 合成第一版 → 仅修正不满意的局部 → 核验产品外观与商用素材授权",
+      "prompt": "参考图1提供主体{{主体}}，参考图2提供背景环境，参考图3仅提供色彩与光照方向。将主体自然放入环境，保持主体形状与关键细节；统一透视、景深、光源和接触阴影。不要把不同参考图中的额外物件混入画面。",
+      "defaults": {
+        "主体": "红色复古自行车"
+      },
+      "steps": [
+        "分别标注主体、场景与风格参考",
+        "合成第一版",
+        "仅修正不满意的局部",
+        "核验产品外观与商用素材授权"
+      ],
+      "stages": [
+        {
+          "title": "多参考素材合成",
+          "mode": "image",
+          "prompt": "参考图1提供主体{{主体}}，参考图2提供背景环境，参考图3仅提供色彩与光照方向。将主体自然放入环境，保持主体形状与关键细节；统一透视、景深、光源和接触阴影。不要把不同参考图中的额外物件混入画面。",
+          "defaults": {
+            "主体": "红色复古自行车"
+          }
+        },
+        {
+          "title": "合成结果局部校正",
+          "mode": "image",
+          "prompt": "在合成参考图中，仅修正{{主体}}边缘的透视、光照与接触阴影。保持主体形状、颜色、标识和背景构图不变，不增加新物件。",
+          "defaults": {
+            "主体": "红色复古自行车"
+          }
+        },
+        {
+          "title": "精品产品主图",
+          "mode": "image",
+          "prompt": "商业静物照片：{{主体}}放在哑光暖灰色台面上，左上方大面积柔光，右侧用白色反光板补光。主体占画面约三分之二，保留真实比例、表面纹理和接触阴影，背景干净，无多余文字。",
+          "defaults": {
+            "主体": "红色复古自行车"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "title": "Adobe · 画布与视觉资料组织",
+          "url": "https://helpx.adobe.com/firefly/web/create-mood-boards/firefly-boards/create-mood-boards.html"
+        },
+        {
+          "title": "Meta · Muse Image / Video 官方案例",
+          "url": "https://ai.meta.com/blog/introducing-muse-image-muse-video-msl/"
+        }
+      ],
+      "notes": "为 Muse Infinite 重建的流程模板。生成节点可逐个执行，导入不会自动提交任务。",
+      "checklist": [
+        "先修改各阶段提示词",
+        "逐阶段生成并审核，不自动消耗额度",
+        "实际生成由已连接的模型和账号执行"
+      ],
+      "tags": [
+        "商品营销",
+        "多阶段画布"
+      ]
+    },
+    {
+      "id": "flow-08",
+      "kind": "workflow",
+      "title": "静物到动态展示",
+      "category": "影视短片",
+      "mode": "image",
+      "ratio": "1:1",
+      "summary": "生成稳定静物主图 → 准备材质细节 → 单镜头环绕或微动 → 检查形状、阴影与时间一致性",
+      "prompt": "商业静物照片：{{主体}}放在哑光暖灰色台面上，左上方大面积柔光，右侧用白色反光板补光。主体占画面约三分之二，保留真实比例、表面纹理和接触阴影，背景干净，无多余文字。",
+      "defaults": {
+        "主体": "一只白色陶瓷茶杯"
+      },
+      "steps": [
+        "生成稳定静物主图",
+        "准备材质细节",
+        "单镜头环绕或微动",
+        "检查形状、阴影与时间一致性"
+      ],
+      "stages": [
+        {
+          "title": "精品产品主图",
+          "mode": "image",
+          "prompt": "商业静物照片：{{主体}}放在哑光暖灰色台面上，左上方大面积柔光，右侧用白色反光板补光。主体占画面约三分之二，保留真实比例、表面纹理和接触阴影，背景干净，无多余文字。",
+          "defaults": {
+            "主体": "一只白色陶瓷茶杯"
+          }
+        },
+        {
+          "title": "电商细节特写",
+          "mode": "image",
+          "prompt": "拍摄{{主体}}的材质特写，聚焦最能体现工艺的局部。微距摄影，浅景深，清晰展示细小纹理和边缘结构；柔和侧光，控制高光不过曝，不添加不存在的零件。",
+          "defaults": {
+            "主体": "一只白色陶瓷茶杯"
+          }
+        },
+        {
+          "title": "产品缓慢环绕",
+          "mode": "video",
+          "prompt": "一个连续镜头，{{主体}}静置在简洁台面上。镜头围绕主体缓慢移动约四分之一圈，速度均匀；主体形状、标识和材质保持不变。光照稳定，背景无突然变化，不切镜，不出现多余物件。",
+          "defaults": {
+            "主体": "一只白色陶瓷茶杯"
+          }
+        },
+        {
+          "title": "柔和光影变化",
+          "mode": "video",
+          "prompt": "固定机位观察{{主体}}。阳光随着薄云移动而轻微变化，影子连续而缓慢地移动。保持物体位置、几何和颜色不变；没有突兀闪烁，没有突然出现的物件。",
+          "defaults": {
+            "主体": "一只白色陶瓷茶杯"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "title": "Adobe · 画布与视觉资料组织",
+          "url": "https://helpx.adobe.com/firefly/web/create-mood-boards/firefly-boards/create-mood-boards.html"
+        },
+        {
+          "title": "Adobe · 摄影语言与构图参考",
+          "url": "https://www.adobe.com/learn/firefly/web/firefly-photographers-prompting-basics"
+        }
+      ],
+      "notes": "为 Muse Infinite 重建的流程模板。生成节点可逐个执行，导入不会自动提交任务。",
+      "checklist": [
+        "先修改各阶段提示词",
+        "逐阶段生成并审核，不自动消耗额度",
+        "实际生成由已连接的模型和账号执行"
+      ],
+      "tags": [
+        "影视短片",
+        "多阶段画布"
+      ]
+    },
+    {
+      "id": "ref-wave",
+      "kind": "reference",
+      "title": "动态曲线与负空间",
+      "category": "品牌设计",
+      "mode": "image",
+      "ratio": "3:2",
+      "summary": "借鉴大曲线、小主体与负空间之间的关系，不必复刻原作。",
+      "image": "/library/images/wave.jpg",
+      "artist": "葛饰北斋 · 神奈川冲浪里",
+      "license": "公共领域（页面标注 PDM）",
+      "sources": [
+        {
+          "title": "Wikimedia Commons · 作品与授权",
+          "url": "https://commons.wikimedia.org/wiki/File:GreatWave.jpg"
+        }
+      ],
+      "prompt": "以参考图的构图与色彩关系为灵感，为{{主体}}创作新的画面。保留视觉节奏，不复制原作主体、文字或具体细节。",
+      "defaults": {
+        "主体": "当代文创产品宣传图"
+      },
+      "notes": "借鉴大曲线、小主体与负空间之间的关系，不必复刻原作。",
+      "checklist": [
+        "选择需要借鉴的构图或色彩维度",
+        "保持新作品的主体和用途明确"
+      ],
+      "tags": [
+        "品牌设计",
+        "开放参考图"
+      ]
+    },
+    {
+      "id": "ref-apples",
+      "kind": "reference",
+      "title": "静物色彩与体块",
+      "category": "商品营销",
+      "mode": "image",
+      "ratio": "3:2",
+      "summary": "观察暖色主体、冷色阴影与桌面体块，可用于静物构图练习。",
+      "image": "/library/images/apples.jpg",
+      "artist": "Paul Cézanne · The Basket of Apples",
+      "license": "CC0 1.0",
+      "sources": [
+        {
+          "title": "Wikimedia Commons · 作品与授权",
+          "url": "https://commons.wikimedia.org/wiki/File:Paul_C%C3%A9zanne_-_The_Basket_of_Apples_-_1926.252_-_Art_Institute_of_Chicago.jpg"
+        }
+      ],
+      "prompt": "以参考图的构图与色彩关系为灵感，为{{主体}}创作新的画面。保留视觉节奏，不复制原作主体、文字或具体细节。",
+      "defaults": {
+        "主体": "当代文创产品宣传图"
+      },
+      "notes": "观察暖色主体、冷色阴影与桌面体块，可用于静物构图练习。",
+      "checklist": [
+        "选择需要借鉴的构图或色彩维度",
+        "保持新作品的主体和用途明确"
+      ],
+      "tags": [
+        "商品营销",
+        "开放参考图"
+      ]
+    },
+    {
+      "id": "ref-bedroom",
+      "kind": "reference",
+      "title": "室内透视与互补色",
+      "category": "空间建筑",
+      "mode": "image",
+      "ratio": "3:2",
+      "summary": "用于观察室内家具分布、视线引导和冷暖色对照。",
+      "image": "/library/images/bedroom.jpg",
+      "artist": "Vincent van Gogh · Bedroom in Arles",
+      "license": "公共领域（页面标注 PDM）",
+      "sources": [
+        {
+          "title": "Wikimedia Commons · 作品与授权",
+          "url": "https://commons.wikimedia.org/wiki/File:Bedroom_of_Van_Gogh_in_Arles.jpg"
+        }
+      ],
+      "prompt": "以参考图的构图与色彩关系为灵感，为{{主体}}创作新的画面。保留视觉节奏，不复制原作主体、文字或具体细节。",
+      "defaults": {
+        "主体": "当代文创产品宣传图"
+      },
+      "notes": "用于观察室内家具分布、视线引导和冷暖色对照。",
+      "checklist": [
+        "选择需要借鉴的构图或色彩维度",
+        "保持新作品的主体和用途明确"
+      ],
+      "tags": [
+        "空间建筑",
+        "开放参考图"
+      ]
+    },
+    {
+      "id": "ref-lilies",
+      "kind": "reference",
+      "title": "低对比自然色板",
+      "category": "品牌设计",
+      "mode": "image",
+      "ratio": "3:2",
+      "summary": "观察绿、蓝、紫的邻近色关系，适合自然、疗愈和水面氛围参考。",
+      "image": "/library/images/lilies.jpg",
+      "artist": "Claude Monet · Water Lilies (1906)",
+      "license": "公共领域（页面标注 PDM）",
+      "sources": [
+        {
+          "title": "Wikimedia Commons · 作品与授权",
+          "url": "https://commons.wikimedia.org/wiki/File:Claude_Monet_-_Water_Lilies_-_1906%2C_Ryerson.jpg"
+        }
+      ],
+      "prompt": "以参考图的构图与色彩关系为灵感，为{{主体}}创作新的画面。保留视觉节奏，不复制原作主体、文字或具体细节。",
+      "defaults": {
+        "主体": "当代文创产品宣传图"
+      },
+      "notes": "观察绿、蓝、紫的邻近色关系，适合自然、疗愈和水面氛围参考。",
+      "checklist": [
+        "选择需要借鉴的构图或色彩维度",
+        "保持新作品的主体和用途明确"
+      ],
+      "tags": [
+        "品牌设计",
+        "开放参考图"
+      ]
+    },
+    {
+      "id": "case-01",
+      "kind": "case",
+      "title": "Muse 案例 · 多参考图合成",
+      "category": "商品营销",
+      "mode": "image",
+      "ratio": "3:2",
+      "prompt": "参考图1提供主体{{主体}}，参考图2提供背景环境，参考图3仅提供色彩与光照方向。将主体自然放入环境，保持主体形状与关键细节；统一透视、景深、光源和接触阴影。不要把不同参考图中的额外物件混入画面。",
+      "defaults": {
+        "主体": "红色复古自行车"
+      },
+      "summary": "官方展示将不同参考图中的人物、物件、服装与环境组合。可将参考图按用途编号后逐项描述。",
+      "sources": [
+        {
+          "title": "Meta · Muse Image / Video 官方案例",
+          "url": "https://ai.meta.com/blog/introducing-muse-image-muse-video-msl/"
+        }
+      ],
+      "notes": "官方案例的简述与应用内适配建议。源站示例图不作为本软件生成成果，也未重新分发。",
+      "checklist": [
+        "先替换主体并确认参考素材",
+        "检查主体一致性、构图和光照",
+        "文字、数字与细节需人工复核"
+      ],
+      "tags": [
+        "商品营销",
+        "Muse 适配",
+        "图片"
+      ]
+    },
+    {
+      "id": "case-02",
+      "kind": "case",
+      "title": "Muse 案例 · 精准局部修改",
+      "category": "品牌设计",
+      "mode": "image",
+      "ratio": "1:1",
+      "prompt": "只修改参考图中的{{主体}}，将其改为深蓝色哑光材质。保持其他区域、主体轮廓、构图、光线和原有文字不变。修改边缘自然，保留原材质的细节与阴影。",
+      "defaults": {
+        "主体": "背包的外层布料"
+      },
+      "summary": "官方介绍了精细编辑能力。适合明确指定可改区域，并列出必须保持不变的内容。",
+      "sources": [
+        {
+          "title": "Meta · Muse Image / Video 官方案例",
+          "url": "https://ai.meta.com/blog/introducing-muse-image-muse-video-msl/"
+        }
+      ],
+      "notes": "官方案例的简述与应用内适配建议。源站示例图不作为本软件生成成果，也未重新分发。",
+      "checklist": [
+        "先替换主体并确认参考素材",
+        "检查主体一致性、构图和光照",
+        "文字、数字与细节需人工复核"
+      ],
+      "tags": [
+        "品牌设计",
+        "Muse 适配",
+        "图片"
+      ]
+    },
+    {
+      "id": "case-03",
+      "kind": "case",
+      "title": "Muse 案例 · 事实型信息图",
+      "category": "教育科普",
+      "mode": "image",
+      "ratio": "2:3",
+      "prompt": "为{{主体}}设计四步知识图解底稿，每步一个简洁示意图。上下顺序清晰、留白充足、形状与配色统一，为标题和解释预留可编辑文本区域。仅依据我提供的事实内容，不添加未经核实的数据。",
+      "defaults": {
+        "主体": "植物从种子到开花的过程"
+      },
+      "summary": "官方案例展示了先研究再制作信息图的过程。此应用中的模板需先自行核实事实，再生成视觉底稿。",
+      "sources": [
+        {
+          "title": "Meta · Muse Image / Video 官方案例",
+          "url": "https://ai.meta.com/blog/introducing-muse-image-muse-video-msl/"
+        }
+      ],
+      "notes": "官方案例的简述与应用内适配建议。源站示例图不作为本软件生成成果，也未重新分发。",
+      "checklist": [
+        "先替换主体并确认参考素材",
+        "检查主体一致性、构图和光照",
+        "文字、数字与细节需人工复核"
+      ],
+      "tags": [
+        "教育科普",
+        "Muse 适配",
+        "图片"
+      ]
+    },
+    {
+      "id": "case-04",
+      "kind": "case",
+      "title": "Muse 案例 · 室内概念重构",
+      "category": "空间建筑",
+      "mode": "image",
+      "ratio": "16:9",
+      "prompt": "依据参考房间照片进行{{主体}}风格改造。保持门窗位置、房间尺度、地面边界和拍摄视角，只替换家具、灯具与软装。家具符合人体尺度和透视，保留通行空间，窗边自然光。",
+      "defaults": {
+        "主体": "温暖原木与亚麻"
+      },
+      "summary": "官方案例展示了结合房间照片与家具资料构思改造。此模板只做视觉概念，不执行购物。",
+      "sources": [
+        {
+          "title": "Meta · Muse Image / Video 官方案例",
+          "url": "https://ai.meta.com/blog/introducing-muse-image-muse-video-msl/"
+        }
+      ],
+      "notes": "官方案例的简述与应用内适配建议。源站示例图不作为本软件生成成果，也未重新分发。",
+      "checklist": [
+        "先替换主体并确认参考素材",
+        "检查主体一致性、构图和光照",
+        "文字、数字与细节需人工复核"
+      ],
+      "tags": [
+        "空间建筑",
+        "Muse 适配",
+        "图片"
+      ]
+    }
+  ],
+  "notice": "模板依据公开案例和通用创作方法整理。模型效果未实测；实际可用能力以本机连接渠道为准。"
+}

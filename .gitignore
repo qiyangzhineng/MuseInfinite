@@ -1,0 +1,16 @@
+node_modules/
+.DS_Store
+*.dmg
+*.app/
+*.zip
+.env
+.env.*
+*.log
+__pycache__/
+Runtime/
+data/
+install.json
+original-instance.json
+original-musecanvas.json
+*cookie*.json
+*credentials*

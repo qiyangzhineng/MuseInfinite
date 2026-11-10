@@ -1,0 +1,57 @@
+Muse Infinite Desktop 1.0.3 — 本机定制版
+
+启动
+双击桌面 Muse Infinite.app，或打开 ~/Applications/Muse Infinite.app。
+应用包含原运行组件，直接打开独立 macOS 窗口。关闭窗口不会中断后台生成任务。
+首次启动可能需要等待本地服务启动；失败时使用「工作区 → 查看启动日志 / 重新连接服务」。
+
+常用入口
+首页：Command+1；画布：Command+2；账号管理：Command+3。
+账号管理已统一在主窗口的「账号」导航中；首页入口、快捷操作与 Command+3 都在主窗口切换。明暗主题同步。
+账号页分为总览、连接账号、任务记录、媒体库、高级设置。连接账号支持浏览器登录、单账号 Cookie 和批量 Cookie 导入。
+快速操作：Command+K；设置：Command+,；刷新当前窗口：Command+R。
+「窗口」菜单可在紧凑工作区与标准工作区之间切换。原生标题栏跟随应用明暗主题。
+助手展开或窗口变窄时，创作页通过「生成记录」按钮打开记录抽屉。
+图片与视频页面支持提示词草稿保存、常用参数和高级参数分层。
+模板库包含 24 个提示词、8 个画布流程、4 张开放参考图、4 个官方案例适配说明。
+模板可筛选、搜索、收藏、编辑主体、填入创作区，或生成可编辑画布。
+画布模板不会自动提交生成任务；根据每个阶段的需求连接参考图并执行。
+参考图可以加入素材库，保留作者、来源与授权信息。
+
+账号与旧作品
+图片、视频仍使用原 MuseCanvas 渠道与账号服务，需要自行连接可用账号。
+智能助手需选择实际可用的模型接口。未增加免费的模型服务或额度。
+桌面应用与浏览器的前端作品库是独立存储：在「工作区 → 在原浏览器中打开（旧作品）」中导出，再导入桌面端。
+应用设置提供数据导入导出。定期导出作品，导出包放到自己选择的文件夹。
+原用户数据和授权配置保留在 ~/Library/Application Support/MuseCanvas。
+为保证数据延续，内部标识和数据目录仍沿用 MuseCanvas；可见产品名称为 Muse Infinite。
+
+实现与验证范围
+基于 MuseCanvas 0.21.2 的原生 AppKit/WKWebView 桌面容器与前端定制。
+原后端服务只有编译产物，未重写其生成协议、授权机制和服务依赖。
+移除了已约定的界面公告、作者联系方式、推广、打赏和更新宣传；第三方许可证保留。
+已验证：独立窗口启动、备用端口冷启动、画布编辑和保存、ZIP 导出与导入、统一账号页面、提示词草稿、命令面板、模板画布创建、模板提示词套用、参考图入库。
+未验证：真实账号的图片/视频生成成功率、长时间批量任务、语音输入、其他 Mac 的兼容性。
+本机构建采用临时代码签名，未取得 Apple 开发者签名与公证；它是本机可用版本，不代表已经完成商业发布验收。
+
+备份与维护
+原始界面备份：项目 upstream 目录。
+旧安装目录与旧下载包已移入废纸篓，用户数据保留。
+修改源码与脚本：项目目录。
+重新应用前端：依次运行 patch.cjs、experience.cjs、library_patch.cjs、workspace.cjs、polish.cjs。
+library_data.py 生成模板索引，library.js 提供交互，desktop.css 为界面样式。
+网页构建材料已独立保存在项目 web 目录，不依赖已清理的旧安装目录。
+本地构建脚本为 build-local.sh；更新原版本前请先备份作品及当前定制版，避免覆盖修改。
+
+模板来源
+Meta Muse：https://ai.meta.com/blog/introducing-muse-image-muse-video-msl/
+Adobe 提示词：https://helpx.adobe.com/firefly/web/work-with-images/generate-images/writing-effective-text-prompts.html
+Adobe 摄影：https://www.adobe.com/learn/firefly/web/firefly-photographers-prompting-basics
+Adobe 画布：https://helpx.adobe.com/firefly/web/create-mood-boards/firefly-boards/create-mood-boards.html
+Google 视频：https://deepmind.google/models/veo/prompt-guide/
+开放作品：Wikimedia Commons，各条目的详情中附原始作品及授权页面。
+中文提示词与工作流是适配编写，不是官方模板原文；尚未通过当前账号生成验收。
+
+图标
+使用内置 image_gen 生成，并整理为 macOS 标准尺寸图标。
+MuseInfinite-icon.png 为图标原图，MuseInfinite.icns 为应用图标，icon-prompt.txt 为生成提示词。

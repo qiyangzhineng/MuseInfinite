@@ -1,0 +1,35 @@
+<div class="mi-cookie-quick"><span>① 浏览器登录 Muse</span><span>② 复制请求中的 Cookie</span><span>③ 粘贴导入并检测</span></div>
+<details class="mi-cookie-guide">
+  <summary>查看完整 Cookie 登录教程（Mac · Chrome / Edge）</summary>
+  <div class="mi-guide-content">
+    <h4>1. 先在浏览器里登录账号</h4>
+    <p>使用 Chrome 或 Edge 打开 <a href="https://muse.ai/" target="_blank" rel="noopener noreferrer">muse.ai ↗</a>，完成登录，确认已经能正常进入账号页面。多个账号请使用不同浏览器配置或逐个登录、逐个复制，避免复制到同一个账号。</p>
+    <h4>2. 找到完整的 Cookie</h4>
+    <ol>
+      <li>在 Muse 页面按 <kbd>⌥ Option</kbd> + <kbd>⌘ Command</kbd> + <kbd>I</kbd> 打开开发者工具，也可以右键网页空白处，选择“检查”。</li>
+      <li>切换到 <b>Network / 网络</b>，然后按 <kbd>⌘ Command</kbd> + <kbd>R</kbd> 刷新网页。请求列表为空时，先确认左上角录制按钮处于开启状态。</li>
+      <li>在列表中选择一条发往 <b>muse.ai</b> 的已完成请求。不要选择统计、广告等第三方域名；可以点击页面内的功能，让新的请求出现。</li>
+      <li>在右侧选择 <b>Headers / 标头</b>，展开 <b>Request Headers / 请求标头</b>。若内容折叠或只显示临时标头，换一条已完成的请求。</li>
+      <li>找到 <b>Cookie</b> 字段，复制它的<b>完整值</b>：所有“名称=值”及分号都要保留。不要只复制某一个 Cookie，也不要从中间截断。</li>
+    </ol>
+    <div class="mi-guide-callout">应复制 <b>请求标头中的 Cookie</b>，不是响应标头的 Set-Cookie，也不是整条 cURL 命令或 JSON 导出文件。无需在 Console 控制台执行任何代码。</div>
+    <h4>3. 粘贴并选择导入方式</h4>
+    <p><b>单账号：</b>选择上方“Cookie 登录”，填写可选的账号名称，将整串 Cookie 粘贴到输入框，点击“导入并连接账号”。以下仅为格式示意：</p>
+    <pre><code>hatch_sess=你的实际值; hatch_vml=你的实际值; 其他名称=其他实际值</code></pre>
+    <p><b>多个账号：</b>选择“批量 Cookie 导入”，每个账号占一行，名称和 Cookie 用半角竖线 <code>|</code> 分隔。一行里放完整的 Cookie；不要在一个账号中间换行。</p>
+    <pre><code>工作账号 | hatch_sess=账号A实际值; hatch_vml=账号A实际值
+备用账号 | hatch_sess=账号B实际值; hatch_vml=账号B实际值</code></pre>
+    <p>请使用真实复制的值，不要照抄示例。当前连接组件要求 Cookie 包含 <code>hatch_sess</code> 和 <code>hatch_vml</code>。</p>
+    <h4>4. 确认账号能用</h4>
+    <p>导入成功后会返回“账号总览”。找到该账号，点击“测试”验证会话，再用“查额度”读取额度。导入成功仅表示内容已保存；只有服务验证通过后才能确认登录有效。</p>
+    <h4>常见问题</h4>
+    <dl>
+      <dt>找不到 Cookie 字段</dt><dd>确认网页已登录；在开发者工具保持打开时刷新，再换一条 muse.ai 的已完成请求。若仍找不到，可使用上方“浏览器登录”。</dd>
+      <dt>提示缺少核心 Cookie</dt><dd>可能复制不完整、选错请求或复制了 Set-Cookie。重新登录并复制完整的请求 Cookie，检查是否包含上述两个名称。</dd>
+      <dt>已导入，但状态异常或过期</dt><dd>在原浏览器重新登录并复制新 Cookie。在账号总览的“更多 → 更新 Cookie”中替换，再测试。会话有效期由服务端决定，不能保证永久有效。</dd>
+      <dt>批量只导入了部分账号</dt><dd>按提示定位失败行，确认每行是一个账号、使用半角竖线、Cookie 没有被拆行。修正失败行后再导入，避免重复提交已经成功的账号。</dd>
+    </dl>
+    <p class="mi-guide-security">Cookie 具有登录权限。请只填写到本机应用，不要发到聊天、截图或公开文档中。不要分享本页填写后的截图。</p>
+    <p class="mi-guide-source">浏览器操作参考：<a href="https://developer.chrome.com/docs/devtools/network/reference#headers" target="_blank" rel="noopener noreferrer">Chrome 官方 Network 文档 ↗</a>。Cookie 名称依据当前应用连接组件。</p>
+  </div>
+</details>

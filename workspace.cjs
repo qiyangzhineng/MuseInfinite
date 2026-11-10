@@ -1,0 +1,13 @@
+const fs=require('fs'),acorn=require('acorn');
+const path=__dirname+'/web/assets/index-CA3nBMhf.js';let s=fs.readFileSync(path,'utf8');
+const route='{path:"/templates",element:h.jsx(MILibrary,{})}';
+if(!s.includes(route))throw Error('Templates route missing');
+s=s.replace(route,route+',{path:"/accounts",element:h.jsx(MIAccounts,{})}');
+s=s.replaceAll('[{slug:"templates",icon:Im},...bB]','[{slug:"templates",icon:Im},...bB.slice(0,-1),{slug:"accounts",icon:yc},bB[bB.length-1]]');
+s=s.replace('[{slug:"templates"},...bB].some','[{slug:"templates"},{slug:"accounts"},...bB].some');
+s=s.replaceAll('b.slug==="templates"?"模板":e(`navigation.${b.slug}`)','b.slug==="templates"?"模板":b.slug==="accounts"?"账号":e(`navigation.${b.slug}`)');
+s=s.replaceAll('o.slug==="templates"?"模板":r(`navigation.${o.slug}`)','o.slug==="templates"?"模板":o.slug==="accounts"?"账号":r(`navigation.${o.slug}`)');
+s=s.replace('href:b$t,target:"_blank",rel:"noopener",children:"账号管理 ↗"','href:"/accounts",children:"账号管理 →"');
+s=s.replace("if(cmd==='accounts')window.open(b$t,'_blank')","if(cmd==='accounts')navigate('/accounts')");
+s+='\n'+fs.readFileSync(__dirname+'/workspace.js','utf8');
+acorn.parse(s,{ecmaVersion:'latest',sourceType:'module'});fs.writeFileSync(path,s);console.log('Unified accounts workspace installed');

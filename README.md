@@ -1,0 +1,45 @@
+# Muse Infinite
+
+私有 macOS 创作桌面项目，基于 MuseCanvas 0.21.2 的本机定制版。当前版本 **1.0.3**，适用于 Apple Silicon。
+
+## 功能
+
+- 原生 macOS 窗口、菜单、Dock 图标与下载/文件选择。
+- 无限画布、图片与视频创作、素材库、提示词库。
+- 主窗口内统一账号管理，支持浏览器登录、单个和批量 Cookie 导入及教程。
+- 40 项精选模板、工作流、参考图与案例，可建立画布或填入提示词。
+- 明暗主题、紧凑工作区与标准工作区。
+
+## 安装
+
+从本私有仓库的 Releases 下载 `Muse-Infinite-1.0.3-mac-arm64.dmg`，校验对应 SHA-256 后安装。安装包使用本地临时签名，未进行 Apple 公证。
+
+安装包较大，作为 Release 附件保存，不提交到 Git 历史。账号、Cookie、密钥、用户作品和运行日志不属于项目内容。
+
+## 构建与开发
+
+环境：macOS Apple Silicon、Xcode Command Line Tools（Swift）、Node.js/npm、Python 3。
+
+1. 先从私有 Release 安装应用到 `~/Applications/Muse Infinite.app`，提供原有 Runtime。
+2. 在项目目录执行 `npm ci`。
+3. 执行 `./build-local.sh`。可用 `MUSE_APP=/path/to/Muse\ Infinite.app ./build-local.sh` 指定目标应用。
+
+此命令会更新目标应用的前端与原生容器，并进行本地代码签名。请先备份目标应用；用户数据仍保存于 `~/Library/Application Support/MuseCanvas`。
+
+## 项目结构
+
+- `Main.swift` / `Info.plist`：原生 AppKit / WKWebView 容器。
+- `*.cjs`、`pool_patch.py`：可重复执行的前端补丁与账号页构建。
+- `experience.js`、`library.js`、`workspace.js`、`polish.js`：定制交互组件。
+- `web/`：当前前端构建结果及本地模板资源。
+- `upstream/`：重建补丁所需的原始前端文件。
+- `accounts.*`、`cookie-guide.html`：账号界面与教程。
+- `使用说明.txt`、`界面检查记录.txt`：使用说明、检查范围和已知限制。
+
+## 验证边界
+
+已检查桌面启动、导航、主要界面、明暗主题、窗口适配、画布编辑保存、ZIP 导入导出及模板使用。真实账号登录/生成、长时间批量任务、实际 WebDAV 同步、语音与其他 Mac 兼容性尚未完成验收。助手模型列表曾出现请求超时。
+
+## 第三方组件
+
+本仓库保存的是原生容器与前端定制工程，并非原后端完整源码。后端编译组件与其原有许可证保留在 Release 安装包中；不改变或重新授予第三方组件的许可。参考图及案例来源见模板详情。此项目按私有仓库保存。
