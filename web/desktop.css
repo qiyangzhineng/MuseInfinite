@@ -16,3 +16,15 @@
 @container mi-shell (max-width:780px){header.sticky>div>div:first-child>a>span:last-child{display:none}header.sticky nav{gap:12px!important;margin-left:10px!important}.mi-studio-columns{grid-template-columns:minmax(0,1fr)!important}.mi-results{min-height:280px!important}.mi-library-layout{grid-template-columns:1fr}.mi-library-layout>aside{position:static;display:flex;flex-wrap:wrap;gap:5px}.mi-library-layout>aside>button{width:auto}.mi-library-layout>aside>p,.mi-library-layout>aside>h2{display:none}.mi-library-page{padding:22px}.mi-library-header{align-items:flex-start}.mi-library-count{display:none}.mi-page-R8t .grid.items-start{grid-template-columns:minmax(0,1fr)!important}.mi-page-R8t aside{position:static;max-height:180px!important;border:0}.mi-template-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mi-page-4t header>div:last-child{flex-wrap:wrap}.mi-page-g8t .ant-tabs-content-holder{padding:14px}}
 @container mi-shell (max-width:1050px){.mi-history{display:block!important;max-height:158px;min-height:96px;flex-shrink:0;overflow:auto!important}.mi-history>div{max-height:90px}.mi-history .mt-4{margin-top:8px}.mi-studio-columns{flex-shrink:0}.mi-studio{gap:12px!important}}
 @container mi-shell (max-width:1050px){.mi-history{display:none!important}.mi-composer .lg\:hidden{display:flex!important;flex-wrap:wrap}.mi-composer .lg\:hidden .ant-btn{font-size:12px;padding-inline:8px}.mi-composer .mi-form>div>div.flex{flex-wrap:wrap;gap:8px}.mi-composer h1{white-space:nowrap}}
+/* 1.0.4 — keyboard navigation and compact workspace */
+.mi-command-list button.is-active{background:var(--mi-panel);outline:1px solid var(--mi-line)}
+.mi-command-list button{min-height:58px;width:100%}
+.mi-template-preview:focus-visible{outline-offset:-3px}
+.mi-template-variables{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.mi-template-variables label{min-width:0}.mi-template-sources a{overflow-wrap:anywhere}
+.mi-library-tabs{flex-wrap:wrap}.mi-library-tools{align-items:center}
+.mi-library-layout>section{min-width:0}.mi-library-error{border:1px solid var(--mi-line);border-radius:12px;background:var(--mi-surface);margin-bottom:18px}
+.mi-accounts-loading{max-width:calc(100% - 32px);width:max-content;line-height:1.6}.mi-accounts-loading button{white-space:nowrap}
+@container mi-shell (max-width:600px){.mc-home{padding:24px}.mc-hero h1{font-size:30px}.mc-grid,.mi-template-grid,.mi-page-v4t .grid:has(>.ant-card),.mi-page-R8t .grid:has(>.ant-card){grid-template-columns:minmax(0,1fr)!important}.mc-account{align-items:flex-start;flex-direction:column;gap:14px}.mi-library-tools{flex-wrap:wrap}.mi-library-tools>.ant-input-affix-wrapper{max-width:none}.mi-library-page{padding:18px}.mi-library-tabs button{padding:8px 10px}header.sticky nav{overflow-x:auto;min-width:0}.mi-studio{padding:12px!important}.mi-composer,.mi-results{padding:16px!important}.mi-quick-settings{gap:10px}}
+@media(max-width:700px){.mi-template-variables{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.mc-card,.mi-template-card{transition:none}.mi-template-card:hover{transform:none}}

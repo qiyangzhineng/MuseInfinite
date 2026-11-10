@@ -34,16 +34,39 @@ s=s.replace('<section class="tab" id="tab-cookie">', '<section class="tab" id="t
 s=s.replace('<td colspan="10" class="empty">还没有账号。去「获取 Cookie」页签按三步导入一个', '<td colspan="10" class="empty"><strong>还没有连接 Muse 账号</strong>连接后，这里会显示账号状态、有效期与额度。<button onclick="goTab(&quot;connect&quot;)">连接第一个账号</button>')
 s=s.replace('🔑 请先在右上角填入 API Key 并点「保存」', '请在「高级设置 → 管理页访问」中填写密钥并保存')
 s=s.replace('管理页本身登录用的 Key 在页面右上角填写并点保存。', '管理页访问密钥在「管理页访问」中填写并保存。')
-s=s.replace('<button class="ghost mini" onclick="keepaliveOne', '<details class="mi-row-menu"><summary>更多</summary><div><button class="ghost mini" onclick="keepaliveOne')
-s=s.replace('<button class="ghost mini" onclick="queryQuota(\'${a.id}\', this)">额度</button>', '')
-s=s.replace('<td><div class="acts">', '<td><div class="acts"><button class="ghost mini" onclick="queryQuota(\'${a.id}\', this)">查额度</button>')
-s=s.replace('</div></td>\n      </tr>`;', '</div></details></div></td>\n      </tr>`;')
-s=s.replace("const body = (lines.length > 1)", "const body = (lines.length > 1 || (!fromManual && window.miImportMode === 'batch'))")
-s=s.replace("ckEl.value = ''; labelEl.value = '';", "ckEl.value = ''; labelEl.value = ''; if (r.count > 0) goTab('pool');")
-s=s.replace('生视频是异步任务，状态会从 queued → processing → succeeded / failed。','任务会依次显示：排队中 → 生成中 → 已完成或失败。失败时可查看原因。').replace('手动导入、接口密钥与诊断工具。日常创作无需修改。','管理本地连接、接口接入与诊断工具。账号登录请前往「连接账号」。').replace('所有已生成并落盘的图片 / 视频，可直接下载或把链接给下游项目使用。','查看本地生成的图片与视频，支持预览、下载和复制链接。收藏素材请使用顶部「素材」。')
+# Replace account row actions with delegated handlers: labels may contain quotes.
+start=s.index('async function loadPool()')
+end=s.index('async function addAccount(',start)
+section=s[start:end].replace('return `<tr>', 'return `<tr data-account-id="${esc(a.id)}">')
+a=section.index('<td><div class="acts">')
+b=section.index('</div></td>',a)+len('</div></td>')
+section=section[:a]+'<td>${MIAccountActions(a)}</td>'+section[b:]
+s=s[:start]+section+s[end:]
+s=s.replace("st.innerHTML = '✅ 已添加账号「' + cur.label", "st.innerHTML = '✅ 已添加账号「' + esc(cur.label)")
+s=s.replace("st.innerHTML = '⚠️ ' + (cur.error || '没有导入成功');", "st.textContent = '⚠️ ' + (cur.error || '没有导入成功');")
+s=s.replace("st.innerHTML = '⚠️ ' + e.message;", "st.textContent = '⚠️ ' + e.message;")
+s=s.replace('在下面的账号列表里能看到。还要加就再点一次按钮。', '，请到账号总览查看状态。')
+s=s.replace("btn.innerText = '⚡ 一键保活所有账号'", "btn.innerText = '刷新全部会话'")
+s=s.replace('账号标签（单条导入用）','账号名称（选填）')
+s=s.replace("navigator.clipboard.writeText(t).then(() => toast('已复制', 'ok'));", "navigator.clipboard.writeText(t).then(() => toast('已复制', 'ok')).catch(() => toast('复制失败，请手动选择文本后复制', 'warn'));")
+s=s.replace("return k.length <= 14 ? k :", "return k.length <= 14 ? '•'.repeat(k.length) :")
+s=s.replace("    let misses = 0;\n    for (;;) {", "    let misses = 0;\n    const deadline = Date.now() + 10 * 60 * 1000;\n    for (;;) {\n      if (Date.now() > deadline) throw new Error('等待登录已超过十分钟。请先查看账号总览；若未导入，请关闭旧登录窗口后重新连接。');")
+# Preserve a usable HTTP timeout and don't call invalid JSON a successful response.
+s=s.replace("const r = await fetch(path, opts);\n  const txt = await r.text();", """const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), path.startsWith('/v1/') ? 600000 : (opts.method && opts.method !== 'GET' ? 120000 : 20000));
+  let r, txt;
+  try { r = await fetch(path, {...opts, signal:controller.signal}); txt = await r.text(); }
+  catch (error) { throw new Error(error.name === 'AbortError' ? '连接超时，请检查服务状态；提交类操作请先确认结果再重试' : '无法连接本地服务，请重新连接后重试'); }
+  finally { clearTimeout(timeout); }""")
+s=s.replace('  return data;\n}', "  if (data === null && r.status !== 204) throw new Error('服务返回了无法识别的内容，请重新连接服务');\n  return data;\n}")
+# Don't reset an open action menu or an in-progress import every eight seconds.
+s=s.replace('  loadStatus(); loadPool();\n  if', "  if (document.hidden) return;\n  loadStatus();\n  if ($('tab-pool').classList.contains('active') && !document.querySelector('.mi-row-menu[open]') && !miImportBusy) loadPool();\n  if")
+# Disable the obsolete updater's action as well as its hidden check UI.
+a=s.index('async function upgradeNow(){');b=s.index('/* ================= 总览刷新',a)
+s=s[:a]+"function upgradeNow(){ toast('请通过 Muse Infinite 的私有 Release 安装新版本。', 'warn'); }\n\n"+s[b:]
 s=s.replace('</head>', '<style>'+ (base/'accounts.css').read_text()+'</style></head>')
-s=s.replace('</body>', '<script>const MI_COOKIE_GUIDE='+json.dumps((base/'cookie-guide.html').read_text())+';'+(base/'accounts.js').read_text()+'</script></body>')
-for root in [str(Path(os.environ.get('MUSE_APP', str(Path.home()/'Applications/Muse Infinite.app')))/'Contents/Resources/Runtime')]:
- target=Path(root+'/pool/_internal/admin.html')
- if target.parent.exists():target.write_text(s)
+s=s.replace('</body>', '<script>'+(base/'account-logic.js').read_text()+(base/'account-hardening.js').read_text()+';const MI_COOKIE_GUIDE='+json.dumps((base/'cookie-guide.html').read_text())+';'+(base/'accounts.js').read_text()+'</script></body>')
+target=Path(os.environ.get('MUSE_ACCOUNT_OUTPUT', str(Path(os.environ.get('MUSE_APP', str(Path.home()/'Applications/Muse Infinite.app')))/'Contents/Resources/Runtime/pool/_internal/admin.html')))
+if not target.parent.is_dir(): raise SystemExit('Account runtime directory missing: '+str(target.parent))
+target.write_text(s)
 print('Account management layout rebuilt')

@@ -12,9 +12,9 @@ for(const n of ast.body){
  if(['x8t','M8t'].includes(name)) {
   const section=s.slice(n.start,n.end), key='muse-infinite:draft:'+ (name==='x8t'?'image':'video');
   const state=section.indexOf('[u,f]=d.useState("")');
-  if(state>=0)edits.push([n.start+state,n.start+state+'[u,f]=d.useState("")'.length,`[u,f]=d.useState(()=>{try{return localStorage.getItem("${key}")||""}catch{return ""}})`]);
+  if(state<0)throw Error(name+' draft state missing');if(state>=0)edits.push([n.start+state,n.start+state+'[u,f]=d.useState("")'.length,`[u,f]=d.useState(()=>{try{return localStorage.getItem("${key}")||""}catch{return ""}})`]);
   const hook=section.indexOf('d.useEffect(()=>{if(!C||!R)return;');
-  if(hook>=0)edits.push([n.start+hook,n.start+hook,`d.useEffect(()=>{try{localStorage.setItem("${key}",u)}catch{}},[u]),`]);
+  if(hook<0)throw Error(name+' draft effect missing');if(hook>=0)edits.push([n.start+hook,n.start+hook,`d.useEffect(()=>{try{localStorage.setItem("${key}",u)}catch{}},[u]),`]);
  }
  if(['x8t','M8t'].includes(name))walk(n,x=>{
   if(x.type!=='CallExpression'||x.callee.object?.name!=='h')return;

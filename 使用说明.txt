@@ -1,4 +1,4 @@
-Muse Infinite Desktop 1.0.3 — 本机定制版
+Muse Infinite Desktop 1.0.4 — 本机定制版
 
 启动
 双击桌面 Muse Infinite.app，或打开 ~/Applications/Muse Infinite.app。
@@ -55,3 +55,10 @@ Google 视频：https://deepmind.google/models/veo/prompt-guide/
 图标
 使用内置 image_gen 生成，并整理为 macOS 标准尺寸图标。
 MuseInfinite-icon.png 为图标原图，MuseInfinite.icns 为应用图标，icon-prompt.txt 为生成提示词。
+
+1.0.4 使用补充
+- 快速操作：⌘K 后使用 ↑↓ 选择，Enter 打开，Esc 关闭。
+- Cookie 批量导入先做本地检查；如中途失败，会保留未确认的行。先看总览确认是否已经入库，再重试，避免重复添加。
+- 从模板填入提示词时，若已有不同草稿，会先询问是否覆盖。
+- 当前安装包的 Applications 快捷方式适用于其他 Mac；也可将应用放入自己的 ~/Applications。
+- 构建旧版备份保存在 ~/Library/Application Support/Muse Infinite/Build Backups，不包含用户作品备份。

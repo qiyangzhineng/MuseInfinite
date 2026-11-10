@@ -1,6 +1,6 @@
 # Muse Infinite
 
-私有 macOS 创作桌面项目，基于 MuseCanvas 0.21.2 的本机定制版。当前版本 **1.0.3**，适用于 Apple Silicon。
+私有 macOS 创作桌面项目，基于 MuseCanvas 0.21.2 的本机定制版。当前版本 **1.0.4**，适用于 Apple Silicon。
 
 ## 功能
 
@@ -12,7 +12,7 @@
 
 ## 安装
 
-从本私有仓库的 Releases 下载 `Muse-Infinite-1.0.3-mac-arm64.dmg`，校验对应 SHA-256 后安装。安装包使用本地临时签名，未进行 Apple 公证。
+从本私有仓库的 Releases 下载 `Muse-Infinite-1.0.4-mac-arm64.dmg`，校验对应 SHA-256 后安装。安装包使用本地临时签名，未进行 Apple 公证。
 
 安装包较大，作为 Release 附件保存，不提交到 Git 历史。账号、Cookie、密钥、用户作品和运行日志不属于项目内容。
 
@@ -24,7 +24,14 @@
 2. 在项目目录执行 `npm ci`。
 3. 执行 `./build-local.sh`。可用 `MUSE_APP=/path/to/Muse\ Infinite.app ./build-local.sh` 指定目标应用。
 
-此命令会更新目标应用的前端与原生容器，并进行本地代码签名。请先备份目标应用；用户数据仍保存于 `~/Library/Application Support/MuseCanvas`。
+构建前请关闭桌面窗口。脚本先运行回归测试，在临时副本中更新前端和原生容器、编译并验签，成功后才替换目标应用。上一版保留在 `~/Library/Application Support/Muse Infinite/Build Backups`；用户数据仍保存于 `~/Library/Application Support/MuseCanvas`。
+
+开发检查与打包：
+
+- `npm test`：Cookie、批量导入恢复、账号筛选、模板资源与收藏数据的回归测试。
+- `npm run build:web`：重建前端，校验补丁、路由、草稿保存和语法。
+- `./scripts/package-mac.sh`：创建 DMG、验证镜像并生成 SHA-256；安装快捷方式指向通用 `/Applications`。
+- `MUSE_APP` 可指定应用路径；`MUSE_OUTPUT_DIR` 可指定安装包目录；`MUSE_BACKUP_DIR` 可指定构建备份目录。
 
 ## 项目结构
 
@@ -33,8 +40,12 @@
 - `experience.js`、`library.js`、`workspace.js`、`polish.js`：定制交互组件。
 - `web/`：当前前端构建结果及本地模板资源。
 - `upstream/`：重建补丁所需的原始前端文件。
-- `accounts.*`、`cookie-guide.html`：账号界面与教程。
+- `accounts.*`、`account-logic.js`、`account-hardening.js`、`cookie-guide.html`：账号界面与教程。
 - `使用说明.txt`、`界面检查记录.txt`：使用说明、检查范围和已知限制。
+
+## 1.0.4 改进
+
+原生菜单使用应用内导航，避免整页刷新中断输入。Cookie 导入会先校验格式、拦截重复点击，批量失败时保留未确认的行；账号过滤使用真实状态字段。模板加载增加超时与格式检查，异常收藏数据可自动恢复，覆盖提示词草稿前会确认。快捷操作支持方向键；账号页和创作页改进紧凑布局。
 
 ## 验证边界
 

@@ -26,8 +26,9 @@
  login.insertAdjacentHTML('beforebegin','<div class="mi-login-methods" role="group" aria-label="Muse 登录方式"><button class="selected" data-method="browser" onclick="miLoginMode(\'browser\')">浏览器登录</button><button data-method="cookie" onclick="miLoginMode(\'cookie\')">Cookie 登录</button><button data-method="batch" onclick="miLoginMode(\'batch\')">批量 Cookie 导入</button></div>');
  cookiePanel.querySelector('.hint').removeAttribute('data-i18n');
  cookiePanel.querySelector('.hint').insertAdjacentHTML('afterend',MI_COOKIE_GUIDE);
- cookiePanel.insertAdjacentHTML('beforeend','<div class="mi-cookie-help"><button class="ghost mini" onclick="goTab(\'cookie\')">如何获取 Cookie / 使用浏览器扩展？ →</button><p>请只导入你有权使用的账号 Cookie。Cookie 相当于登录凭证，请勿发送给他人。</p></div>');
+ cookiePanel.insertAdjacentHTML('beforeend','<p id="mi-import-result" class="mi-import-result" role="status" aria-live="polite" hidden></p><div class="mi-cookie-help"><button class="ghost mini" onclick="goTab(\'cookie\')">如何获取 Cookie / 使用浏览器扩展？ →</button><p>请只导入你有权使用的账号 Cookie。Cookie 相当于登录凭证，请勿发送给他人。</p></div>');
  window.miLoginMode=mode=>{
+  if(miImportBusy)return;
   window.miImportMode=mode;
   login.hidden=mode!=='browser';cookiePanel.hidden=mode==='browser';
   document.querySelectorAll('[data-method]').forEach(b=>{b.classList.toggle('selected',b.dataset.method===mode);b.setAttribute('aria-pressed',String(b.dataset.method===mode))});
@@ -36,6 +37,11 @@
   cookiePanel.querySelector('.hint').textContent=mode==='batch'?'每行填写一个账号，格式为「账号名称 | Cookie 字符串」。导入完成后查看每个账号的状态。':'从已登录的 muse.ai 浏览器中复制完整 Cookie，粘贴后导入。需要包含 hatch_sess 和 hatch_vml。';
   cookiePanel.querySelector('button.primary-lg').textContent=mode==='batch'?'批量导入账号':'导入并连接账号';
  };
+ window.miLoginMode('browser');
+ const clearImportResult=()=>{if(!miImportBusy)document.getElementById('mi-import-result').hidden=true};
+ document.getElementById('newCookie').addEventListener('input',clearImportResult);
+ cookiePanel.querySelectorAll('button').forEach(button=>{if(button.textContent==='清空')button.addEventListener('click',clearImportResult)});
+ const label=document.querySelector('label[for="newLabel"]');if(label)label.textContent='账号名称（选填）';
  document.getElementById('mi-access').append(document.getElementById('keyBox'));
  const diagnostics=document.createElement('details');diagnostics.className='mi-fold';diagnostics.innerHTML='<summary>运行状态</summary><div class="mi-diagnostics"></div>';
  diagnostics.lastElementChild.append(document.getElementById('pBr'));advanced.append(diagnostics);
@@ -50,8 +56,9 @@
   let shown=0,total=0;
   document.querySelectorAll('#poolBody > tr').forEach(row=>{
    if(row.children.length<2)return;
-   total++;const text=row.textContent;const match=!q||text.toLowerCase().includes(q);
-   const status=s==='all'||(s==='off'&&text.includes('已禁用'))||(s==='ok'&&text.includes('可用')&&!text.includes('已禁用'))||(s==='bad'&&/异常|未检测|已过期|缺核心|未激活|超额度/.test(text));
+   total++;const account=accounts.find(a=>String(a.id)===row.dataset.accountId);
+   const match=account&&(!q||[account.label,account.id].join(' ').toLowerCase().includes(q));
+   const status=account&&(s==='all'||MIAccountState(account,window.__restricted||{})===s);
    row.hidden=!(match&&status);if(!row.hidden)shown++;
   });
   document.getElementById('mi-no-matches').hidden=!(total>0&&shown===0);

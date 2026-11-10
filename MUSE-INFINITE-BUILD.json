@@ -1,20 +1,18 @@
 {
   "product": "Muse Infinite",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "upstream": "MuseCanvas 0.21.2",
-  "date": "2026-11-10",
+  "date": "2026-11-11",
   "target": "macOS arm64",
   "templates": 40,
   "signature": "local ad-hoc",
   "notes": "Local desktop customization. Original backend dependencies and licenses retained.",
   "changes": [
-    "Unified page vocabulary and navigation icons",
-    "Responsive workspace and native compact/standard window menu",
-    "Asset action overflow fixed",
-    "Prompt filter organization and resilient preview loading",
-    "Nonduplicated quick image parameters and actionable result empty states",
-    "Template loading, retry and clear-filter states",
-    "Opaque canvas toolbar and native appearance synchronization",
-    "Account task and media descriptions clarified"
+    "Guarded service startup and in-app native navigation",
+    "Validated sequential Cookie import with partial-failure recovery",
+    "Structured account health filtering and safe delegated actions",
+    "Resilient template loading, favorites recovery and draft overwrite confirmation",
+    "Keyboard-accessible command palette and compact layouts",
+    "Staged build, signature verification and recoverable app backup"
   ]
 }

@@ -12,14 +12,19 @@ final class Desktop: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUI
     var starter: Process?
     var downloads: [WKDownload] = []
     var startTimer: Timer?
+    var connecting = false
+    var startLog: FileHandle?
+
+    func readPorts() {
+        guard let data = try? Data(contentsOf: support.appendingPathComponent("data/install.json")),
+              let obj = try? JSONSerialization.jsonObject(with: data) as? [String:Any],
+              let ports = obj["ports"] as? [String:Int] else { return }
+        if let port = ports["web"], (1...65535).contains(port) { base = URL(string:"http://localhost:\(port)")! }
+        if let port = ports["pool"], (1...65535).contains(port) { pool = URL(string:"http://127.0.0.1:\(port)/admin")! }
+    }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
-        if let data = try? Data(contentsOf: support.appendingPathComponent("data/install.json")),
-           let obj = try? JSONSerialization.jsonObject(with: data) as? [String:Any],
-           let ports = obj["ports"] as? [String:Int] {
-            base = URL(string: "http://localhost:\(ports["web"] ?? 3000)")!
-            pool = URL(string: "http://127.0.0.1:\(ports["pool"] ?? 18610)/admin")!
-        }
+        readPorts()
         if let iconURL=Bundle.main.url(forResource:"MuseInfinite",withExtension:"icns"), let icon=NSImage(contentsOf:iconURL) {
             NSApp.applicationIconImage=icon
         }
@@ -40,6 +45,8 @@ final class Desktop: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUI
         for (title, action, key) in [("撤销","undo:","z"),("剪切","cut:","x"),("复制","copy:","c"),("粘贴","paste:","v"),("全选","selectAll:","a")] {
             edit.addItem(withTitle:title,action:Selector(action),keyEquivalent:key)
         }
+        let redo = NSMenuItem(title:"重做",action:Selector(("redo:")),keyEquivalent:"z")
+        redo.keyEquivalentModifierMask = [.command,.shift]; edit.insertItem(redo,at:1)
         let navItem = NSMenuItem(); navItem.title = "工作区"; bar.addItem(navItem)
         let nav = NSMenu(title:"工作区"); navItem.submenu = nav
         add(nav,"快速操作",#selector(commands),"k")
@@ -56,6 +63,10 @@ final class Desktop: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUI
         add(nav,"打开数据文件夹",#selector(dataFolder),"")
         let windowItem = NSMenuItem(); windowItem.title = "窗口"; bar.addItem(windowItem)
         let windowMenu = NSMenu(title:"窗口"); windowItem.submenu = windowMenu
+        windowMenu.addItem(withTitle:"最小化",action:#selector(NSWindow.performMiniaturize(_:)),keyEquivalent:"m")
+        windowMenu.addItem(withTitle:"缩放",action:#selector(NSWindow.performZoom(_:)),keyEquivalent:"")
+        windowMenu.addItem(.separator())
+        NSApp.windowsMenu = windowMenu
         add(windowMenu,"紧凑工作区",#selector(compactWindow),"")
         add(windowMenu,"标准工作区",#selector(standardWindow),"")
         NSApp.mainMenu = bar
@@ -82,7 +93,10 @@ final class Desktop: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUI
         let win = NSWindow(contentRect:NSRect(x:0,y:0,width:1320,height:860),styleMask:[.titled,.closable,.miniaturizable,.resizable],backing:.buffered,defer:false)
         win.title = title; win.minSize = NSSize(width:900,height:620)
         win.contentView = view; win.isReleasedWhenClosed = false
-        win.setFrameAutosaveName(title); win.center(); win.makeKeyAndOrderFront(nil)
+        let restored = win.setFrameUsingName(title)
+        win.setFrameAutosaveName(title)
+        if !restored { win.center() }
+        win.makeKeyAndOrderFront(nil)
         windows.append(win)
         if let url = url { view.load(URLRequest(url:url)) }
         NSApp.activate(ignoringOtherApps:true)
@@ -90,7 +104,7 @@ final class Desktop: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUI
     }
     func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
         guard message.name == "museAppearance", message.frameInfo.isMainFrame,
-              let host = message.frameInfo.request.url?.host, ["localhost", "127.0.0.1"].contains(host),
+              let url = message.frameInfo.request.url, local(url), url.port == base.port,
               let dark = message.body as? Bool else { return }
         NSApp.appearance = NSAppearance(named: dark ? .darkAqua : .aqua)
     }
@@ -103,19 +117,26 @@ final class Desktop: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUI
         window.center()
     }
     func connectOrStart() {
+        guard !connecting, starter == nil else { return }
+        connecting = true
+        readPorts()
         var request = URLRequest(url:base); request.timeoutInterval = 3
+        request.cachePolicy = .reloadIgnoringLocalCacheData
         URLSession.shared.dataTask(with:request) { [weak self] data, response, error in
             DispatchQueue.main.async {
                 guard let self=self else{return}
-                if let data=data, let html=String(data:data,encoding:.utf8), html.contains("index-CA3nBMhf.js") {
+                self.connecting = false
+                if (response as? HTTPURLResponse)?.statusCode == 200,
+                   let data=data, let html=String(data:data,encoding:.utf8), html.contains("index-CA3nBMhf.js") {
                     self.mainView.load(URLRequest(url:self.base))
                 } else { self.startServices() }
             }
         }.resume()
     }
     func startServices() {
+        guard starter == nil else { return }
         let script = program.appendingPathComponent("scripts/manage.sh")
-        guard FileManager.default.fileExists(atPath:script.path) else { fail("找不到本地运行组件：\(program.path)"); return }
+        guard FileManager.default.fileExists(atPath:script.path) else { showError("找不到本地运行组件，请重新安装应用。"); return }
         let p = Process(); starter = p
         var environment = ProcessInfo.processInfo.environment
         environment["PATH"] = "/usr/bin:/bin:/usr/sbin:/sbin"
@@ -124,25 +145,33 @@ final class Desktop: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUI
         startTimer?.invalidate()
         startTimer = Timer.scheduledTimer(withTimeInterval:120,repeats:false){ [weak self] _ in
             guard let self=self, self.starter != nil else{return}
-            self.starter?.terminate(); self.showError("启动超过两分钟。请查看启动日志，再重试连接。")
+            let process = self.starter; self.starter = nil
+            process?.terminate(); self.closeStartLog()
+            self.showError("启动超过两分钟。请查看启动日志，再重试连接。")
         }
         p.executableURL = URL(fileURLWithPath:"/bin/bash")
-        p.arguments = [script.path,"start","--no-browser"]
+        p.arguments = [script.path,"start","--no-browser","--data-directory",support.appendingPathComponent("data").path]
         try? FileManager.default.createDirectory(at:support,withIntermediateDirectories:true)
         let logURL = support.appendingPathComponent("desktop-start.log")
         FileManager.default.createFile(atPath:logURL.path,contents:nil)
-        if let handle = try? FileHandle(forWritingTo:logURL) { p.standardOutput = handle; p.standardError = handle }
+        if let handle = try? FileHandle(forWritingTo:logURL) { startLog = handle; p.standardOutput = handle; p.standardError = handle }
         p.terminationHandler = { [weak self] process in
             DispatchQueue.main.async {
-                guard let self = self else { return }
+                guard let self = self, self.starter === process else { return }
                 self.startTimer?.invalidate()
+                self.closeStartLog()
+                self.starter = nil
+                self.readPorts()
                 if process.terminationStatus == 0 { self.mainView.load(URLRequest(url:self.base)) }
                 else { self.showError("本地服务启动失败。请从工作区菜单打开启动日志。若端口被占用，请先退出旧版，再重试。") }
-                self.starter = nil
             }
         }
-        do { try p.run() } catch { fail(error.localizedDescription) }
+        do { try p.run() } catch {
+            starter = nil; startTimer?.invalidate(); closeStartLog()
+            showError("无法启动本地服务：" + error.localizedDescription)
+        }
     }
+    func closeStartLog() { try? startLog?.close(); startLog = nil }
     func showError(_ message:String) {
         let safe = message.replacingOccurrences(of:"&",with:"&amp;").replacingOccurrences(of:"<",with:"&lt;")
         mainView.loadHTMLString("<html><body style='background:#111318;color:#e8ebf2;font:16px -apple-system;display:grid;place-content:center;height:90vh'><h1>暂时无法启动</h1><p>\(safe)</p><p>使用「工作区 → 重新连接服务」重试。</p></body></html>",baseURL:nil)
@@ -150,30 +179,42 @@ final class Desktop: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUI
     @objc func retry(){connectOrStart()}
     @objc func logs(){NSWorkspace.shared.open(support.appendingPathComponent("desktop-start.log"))}
     func fail(_ message:String) { let a=NSAlert();a.messageText="Muse Infinite";a.informativeText=message;a.runModal() }
-    @objc func home(){ mainView.load(URLRequest(url:base)); windows.first?.makeKeyAndOrderFront(nil) }
-    @objc func canvas(){ mainView.load(URLRequest(url:base.appendingPathComponent("canvas"))); windows.first?.makeKeyAndOrderFront(nil) }
-    @objc func accounts(){
-        mainView.load(URLRequest(url:base.appendingPathComponent("accounts")))
+    func navigate(_ path: String) {
         windows.first?.makeKeyAndOrderFront(nil)
+        let value = String(data:try! JSONSerialization.data(withJSONObject:[path]),encoding:.utf8)!
+        let script = "typeof window.museNavigate === 'function' ? (window.museNavigate(\(value)[0]), true) : false"
+        mainView.evaluateJavaScript(script) { [weak self] result, _ in
+            guard let self = self else { return }
+            if result as? Bool != true { self.mainView.load(URLRequest(url:URL(string:path,relativeTo:self.base)!)) }
+        }
+    }
+    @objc func home(){ navigate("/") }
+    @objc func canvas(){ navigate("/canvas") }
+    @objc func accounts(){
+        navigate("/accounts")
     }
     @objc func commands(){
         windows.first?.makeKeyAndOrderFront(nil)
         mainView.evaluateJavaScript("window.dispatchEvent(new Event('muse:commands'))",completionHandler:nil)
     }
-    @objc func settings(){ mainView.load(URLRequest(url:base.appendingPathComponent("config"))); windows.first?.makeKeyAndOrderFront(nil) }
+    @objc func settings(){ navigate("/config") }
     @objc func reload(){ (NSApp.keyWindow?.contentView as? WKWebView)?.reload() }
     @objc func back(){ (NSApp.keyWindow?.contentView as? WKWebView)?.goBack() }
     @objc func browser(){ NSWorkspace.shared.open(base) }
     @objc func dataFolder(){ NSWorkspace.shared.open(support) }
     @objc func about(){
-        let a=NSAlert();a.messageText="Muse Infinite Desktop 1.0.3";a.informativeText="基于本机 MuseCanvas 0.21.2。独立 macOS 窗口，保留画布、生成、素材、提示词、账号管理与导出。\n\n浏览器旧作品请在原浏览器导出后导入此应用。退出窗口不会中断后台生成任务。\n\n第三方组件版权及许可证保留在运行组件目录。";a.runModal()
+        let version = Bundle.main.object(forInfoDictionaryKey:"CFBundleShortVersionString") as? String ?? ""
+        let a=NSAlert();a.messageText="Muse Infinite Desktop " + version;a.informativeText="基于本机 MuseCanvas 0.21.2。独立 macOS 窗口，保留画布、生成、素材、提示词、账号管理与导出。\n\n浏览器旧作品请在原浏览器导出后导入此应用。退出窗口不会中断后台生成任务。\n\n第三方组件版权及许可证保留在运行组件目录。";a.runModal()
     }
     @objc func quit(){ NSApp.terminate(nil) }
     func applicationShouldTerminateAfterLastWindowClosed(_ sender:NSApplication)->Bool { true }
     func applicationShouldHandleReopen(_ sender:NSApplication,hasVisibleWindows flag:Bool)->Bool { windows.first?.makeKeyAndOrderFront(nil);return true }
-    func local(_ url:URL)->Bool { ["localhost","127.0.0.1"].contains(url.host ?? "") && [base.port,pool.port].contains(url.port) }
+    func local(_ url:URL)->Bool { url.scheme == "http" && ["localhost","127.0.0.1"].contains(url.host ?? "") && [base.port,pool.port].contains(url.port) }
     func webView(_ webView:WKWebView,didFailProvisionalNavigation navigation:WKNavigation!,withError error:Error){
-        if ![NSURLErrorCancelled,102].contains((error as NSError).code) {showError("页面无法连接，请检查服务状态并重试。")}
+        let failure = error as NSError
+        if let address = failure.userInfo[NSURLErrorFailingURLStringErrorKey] as? String,
+           URL(string:address)?.port == pool.port { return }
+        if webView === mainView && ![NSURLErrorCancelled,102].contains(failure.code) {showError("页面无法连接，请检查服务状态并重试。")}
     }
     func webViewWebContentProcessDidTerminate(_ webView:WKWebView){webView.reload()}
     func webView(_ webView:WKWebView,decidePolicyFor action:WKNavigationAction,decisionHandler:@escaping(WKNavigationActionPolicy)->Void) {
@@ -216,7 +257,7 @@ final class Desktop: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUI
         panel.begin { completionHandler($0 == .OK ? panel.url : nil) }
     }
     func downloadDidFinish(_ download:WKDownload){downloads.removeAll{$0 === download}}
-    func download(_ download:WKDownload,didFailWithError error:Error,resumeData:Data?){downloads.removeAll{$0 === download};fail("下载失败：\(error.localizedDescription)")}
+    func download(_ download:WKDownload,didFailWithError error:Error,resumeData:Data?){downloads.removeAll{$0 === download};if (error as NSError).code != NSURLErrorCancelled {fail("下载失败：\(error.localizedDescription)")}}
 }
 let app = NSApplication.shared
 app.setActivationPolicy(.regular)

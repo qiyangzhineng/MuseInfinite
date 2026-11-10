@@ -1,10 +1,18 @@
 function MICommands(){
- const navigate=B0(),[open,setOpen]=d.useState(false),[query,setQuery]=d.useState('');
+ const navigate=B0(),[open,setOpen]=d.useState(false),[query,setQuery]=d.useState(''),[active,setActive]=d.useState(0);
  const commands=[['创作首页','工作台、开始创作','/'],['画布项目','节点、工作流、导入导出','/canvas'],['图片创作','生图、参考图、生成记录','/image'],['视频创作','视频、分镜、生成记录','/video'],['素材库','图片、视频、文本、资产','/assets'],['提示词库','灵感、模板、收藏','/prompts'],['设置与数据','模型、渠道、偏好、备份','/config'],['账号管理','Muse、豆包、登录、额度','accounts'],['AI 助手','Claude、Codex、对话、自动操作','assistant']];
- d.useEffect(()=>{const show=()=>{setQuery('');setOpen(true)},key=e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();show()}};window.addEventListener('muse:commands',show);window.addEventListener('keydown',key);return()=>{window.removeEventListener('muse:commands',show);window.removeEventListener('keydown',key)}},[]);
- const run=cmd=>{setOpen(false);if(cmd==='accounts')window.open(b$t,'_blank');else if(cmd==='assistant'){if(!en.getState().panelOpen)en.getState().togglePanel()}else navigate(cmd)};
- const filtered=commands.filter(c=>c.join(' ').toLowerCase().includes(query.toLowerCase()));
- return h.jsx($r,{open,title:'快速操作',footer:null,onCancel:()=>setOpen(false),width:570,centered:true,destroyOnHidden:true,children:h.jsxs('div',{className:'mi-commands',children:[h.jsx(er,{autoFocus:true,placeholder:'搜索功能，例如：生图、账号、备份…',value:query,onChange:e=>setQuery(e.target.value),onPressEnter:()=>filtered[0]&&run(filtered[0][2])}),h.jsx('div',{className:'mi-command-list',children:filtered.length?filtered.map(c=>h.jsxs('button',{onClick:()=>run(c[2]),children:[h.jsxs('span',{children:[h.jsx('strong',{children:c[0]}),h.jsx('small',{children:c[1]})]}),h.jsx('span',{children:'↗'})]},c[2])):h.jsx('p',{children:'没有找到匹配功能，试试“画布”或“模型”。'})}),h.jsx('p',{className:'mi-caption',children:'⌘ K 随时打开 · Enter 打开首项 · Esc 关闭'})]})});
+ d.useEffect(()=>{
+  const show=()=>{setQuery('');setActive(0);setOpen(true)},key=e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();show()}};
+  window.museNavigate=navigate;
+  window.addEventListener('muse:commands',show);window.addEventListener('keydown',key);
+  return()=>{if(window.museNavigate===navigate)delete window.museNavigate;window.removeEventListener('muse:commands',show);window.removeEventListener('keydown',key)};
+ },[navigate]);
+ const run=cmd=>{setOpen(false);if(cmd==='accounts')navigate('/accounts');else if(cmd==='assistant'){if(!en.getState().panelOpen)en.getState().togglePanel()}else navigate(cmd)};
+ const filtered=commands.filter(c=>c.join(' ').toLowerCase().includes(query.trim().toLowerCase()));
+ const selected=Math.min(active,Math.max(0,filtered.length-1));
+ const keyDown=e=>{if(e.isComposing||e.nativeEvent?.isComposing)return;if(['ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();setActive(v=>filtered.length?(v+(e.key==='ArrowDown'?1:-1)+filtered.length)%filtered.length:0)}else if(e.key==='Enter'){e.preventDefault();if(filtered[selected])run(filtered[selected][2])}};
+ d.useEffect(()=>{if(open)document.getElementById('mi-command-'+selected)?.scrollIntoView({block:'nearest'})},[selected,open]);
+ return h.jsx($r,{open,title:'快速操作',footer:null,onCancel:()=>setOpen(false),width:570,centered:true,destroyOnHidden:true,children:h.jsxs('div',{className:'mi-commands',children:[h.jsx(er,{autoFocus:true,role:'combobox','aria-label':'搜索功能','aria-expanded':true,'aria-controls':'mi-command-list','aria-activedescendant':filtered.length?'mi-command-'+selected:undefined,placeholder:'搜索功能，例如：生图、账号、备份…',value:query,onChange:e=>{setQuery(e.target.value);setActive(0)},onKeyDown:keyDown}),h.jsx('div',{className:'mi-command-list',id:'mi-command-list',role:'listbox',children:filtered.length?filtered.map((c,i)=>h.jsxs('button',{id:'mi-command-'+i,role:'option','aria-selected':i===selected,className:i===selected?'is-active':'',onClick:()=>run(c[2]),children:[h.jsxs('span',{children:[h.jsx('strong',{children:c[0]}),h.jsx('small',{children:c[1]})]}),h.jsx('span',{children:'↗'})]},c[2])):h.jsx('p',{role:'status',children:'没有找到匹配功能，试试“画布”或“模型”。'})}),h.jsx('p',{className:'mi-caption',children:'↑ ↓ 选择 · Enter 打开 · Esc 关闭 · ⌘ K 随时唤起'})]})});
 }
 function MIHelper({value,onChange,kind}){
  const image=[['产品摄影','一件产品置于简洁背景，柔和棚拍灯光，突出材质与细节，商业摄影风格。'],['品牌海报','设计一张品牌宣传海报，清晰的视觉主体，保留标题排版空间，统一配色，简洁构图。'],['角色设定','角色设定图，全身正面，清晰轮廓，统一服装与配饰，中性背景，细节丰富。']];

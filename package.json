@@ -1,4 +1,12 @@
 {
+  "name": "muse-infinite",
+  "version": "1.0.4",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/*.test.cjs",
+    "build:web": "node patch.cjs && node experience.cjs && node library_patch.cjs && node workspace.cjs && node polish.cjs && cp desktop.css web/desktop.css && node scripts/verify-build.cjs",
+    "build:mac": "bash build-local.sh"
+  },
   "dependencies": {
     "acorn": "^8.19.0"
   }

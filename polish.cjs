@@ -20,7 +20,11 @@ for(const n of ast.body){if(n.type!=='FunctionDeclaration')continue;const name=n
   edits.push([n.start,n.end,text]);
  }
  if(name==='a8t')change(n,'className:"pointer-events-none absolute left-0 right-0 top-0 z-50','className:"mi-canvas-top pointer-events-none absolute left-0 right-0 top-0 z-50');
- if(['x8t','M8t'].includes(name))walk(n,x=>{if(x.type==='CallExpression'&&x.callee.object?.name==='h'&&x.arguments[0]?.name==='Uo'&&s.slice(x.start,x.end).includes('Workbench.empty'))edits.push([x.start,x.end,`h.jsx(MIStudioEmpty,{kind:"${name==='x8t'?'image':'video'}"})`]);});
+ if(['x8t','M8t'].includes(name))walk(n,x=>{
+  if(x.type!=='CallExpression'||x.callee.object?.name!=='h')return;
+  if(x.arguments[0]?.name==='Uo'&&s.slice(x.start,x.end).includes('Workbench.empty'))edits.push([x.start,x.end,`h.jsx(MIStudioEmpty,{kind:"${name==='x8t'?'image':'video'}"})`]);
+  if(x.arguments[0]?.name==='Je'&&s.slice(x.start,x.end).includes('children:t("workbench.settings")'))edits.push([x.start,x.end,'null']);
+ });
 }
 for(const[a,b,v]of edits.sort((a,b)=>b[0]-a[0]))s=s.slice(0,a)+v+s.slice(b);
 s=s.replaceAll('{slug:"accounts",icon:yc}','{slug:"accounts",icon:MIAccountIcon}');
