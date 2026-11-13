@@ -60,7 +60,7 @@ s=s.replace("const r = await fetch(path, opts);\n  const txt = await r.text();",
   finally { clearTimeout(timeout); }""")
 s=s.replace('  return data;\n}', "  if (data === null && r.status !== 204) throw new Error('服务返回了无法识别的内容，请重新连接服务');\n  return data;\n}")
 # Don't reset an open action menu or an in-progress import every eight seconds.
-s=s.replace('  loadStatus(); loadPool();\n  if', "  if (document.hidden) return;\n  loadStatus();\n  if ($('tab-pool').classList.contains('active') && !document.querySelector('.mi-row-menu[open]') && !miImportBusy) loadPool();\n  if")
+s=s.replace('  loadStatus(); loadPool();\n  if', "  if (document.hidden) return;\n  loadStatus();\n  if ($('tab-pool').classList.contains('active') && !document.querySelector('.mi-row-menu[open]') && !miImportBusy && !miAccountPending.size) loadPool();\n  if")
 # Disable the obsolete updater's action as well as its hidden check UI.
 a=s.index('async function upgradeNow(){');b=s.index('/* ================= 总览刷新',a)
 s=s[:a]+"function upgradeNow(){ toast('请通过 Muse Infinite 的私有 Release 安装新版本。', 'warn'); }\n\n"+s[b:]

@@ -1,4 +1,5 @@
 let miImportBusy = false;
+const miAccountPending = new Set();
 async function addAccount(fromManual) {
   if (miImportBusy) return;
   const labelEl = $(fromManual ? 'mLabel' : 'newLabel');
@@ -24,6 +25,7 @@ async function addAccount(fromManual) {
         const response = await api('/admin/accounts', {method:'POST', body:JSON.stringify({label:entry.label,cookie_header:entry.cookie_header})});
         if (!(response?.count > 0)) throw Error('服务未确认导入成功，请检查账号总览。');
         imported++;
+        if (result) result.textContent = `已完成 ${imported} / ${entries.length} 个账号，请等待本次导入结束…`;
       } catch (_) {
         failure = `第 ${imported + 1} 个账号未确认导入成功。请先查看账号总览，再重试保留的内容，避免重复添加。`;
         break;
@@ -52,9 +54,13 @@ document.getElementById('poolBody').addEventListener('click', async event => {
   if (!button || button.disabled) return;
   const {accountAction:action, id, label, enabled} = button.dataset;
   const actions = {test:()=>testAcc(id),quota:()=>queryQuota(id,button),keepalive:()=>keepaliveOne(id),toggle:()=>toggleAcc(id,enabled==='true'),rename:()=>renameAcc(id,label),cookies:()=>updateCookies(id),delete:()=>delAcc(id,label)};
-  if (!actions[action]) return;
-  button.disabled = true;
-  try { await actions[action](); } finally { button.disabled = false; }
+  if (!actions[action] || miAccountPending.has(id)) return;
+  miAccountPending.add(id);
+  const row=button.closest('tr'), siblings=row?[...row.querySelectorAll('[data-account-action]')]:[button];
+  const title=button.textContent;
+  siblings.forEach(item=>item.disabled=true);button.textContent='处理中…';
+  try { await actions[action](); } finally { miAccountPending.delete(id);siblings.forEach(item=>item.disabled=false);button.textContent=title; }
+
 });
 
 document.addEventListener('click', event => {
