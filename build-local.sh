@@ -19,6 +19,7 @@ cleanup() {
 trap cleanup EXIT
 ditto "$APP" "$STAGE"
 export MUSE_APP="$STAGE"
+if [ -n "${MUSE_UPSTREAM_ZIP:-}" ]; then python3 scripts/sync-upstream.py; fi
 node patch.cjs
 node experience.cjs
 node library_patch.cjs

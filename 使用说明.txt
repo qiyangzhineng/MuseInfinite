@@ -1,4 +1,4 @@
-Muse Infinite Desktop 1.0.6 — 本机定制版
+Muse Infinite Desktop 1.0.7 — 本机定制版
 
 启动
 双击桌面 Muse Infinite.app，或打开 ~/Applications/Muse Infinite.app。

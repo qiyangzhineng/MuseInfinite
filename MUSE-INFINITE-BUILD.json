@@ -1,17 +1,14 @@
 {
   "product": "Muse Infinite",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "upstream": "MuseCanvas 0.21.2",
-  "date": "2026-11-13",
+  "date": "2026-11-14",
   "target": "macOS arm64",
   "templates": 40,
   "signature": "local ad-hoc",
   "notes": "Local desktop customization. Original backend dependencies and licenses retained.",
   "changes": [
-    "Persist and restore studio reference drafts with explicit storage feedback",
-    "Protect draft replacement and shared media from history deletion",
-    "Report reference import limits, partial failures and unsupported files",
-    "Improve prompt discovery, assistant accessibility and canvas toolbar layout",
-    "Complete native workspace shortcuts and validate whitespace-only assets"
-  ]
+    "Sync refreshed upstream macOS 0.21.2 Agent, Doubao provider and local services; preserve customized frontend"
+  ],
+  "upstreamArchiveSHA256": "56484080cbf41c703c187190fb0db3d85692d64ff2b0b5fc1ecc0c699026744a"
 }
