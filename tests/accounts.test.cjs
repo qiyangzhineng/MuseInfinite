@@ -36,9 +36,9 @@ test('partial import retains the failed and unsubmitted rows; duplicate clicks a
   const context = vm.createContext({MIParseCookies,window:{miImportMode:'batch'},document:{getElementById:id=>elements[id],addEventListener(){},querySelectorAll:()=>[button]},$:id=>elements[id],toast(){},loadPool:async()=>{},goTab:name=>tab=name,api:async()=>{calls++;if(calls===1){await first;return {count:1}}throw Error('offline')}});
   vm.runInContext(fs.readFileSync(require.resolve('../account-hardening.js'),'utf8'),context);
   const pending = context.addAccount(false);
-  await context.addAccount(false); assert.equal(calls,1); assert.equal(button.disabled,true);
+  await context.addAccount(false); assert.equal(calls,1); assert.equal(button.disabled,true); assert.equal(elements.newCookie.readOnly,true);
   release(); await pending;
-  assert.equal(calls,2); assert.equal(tab,'connect'); assert.equal(button.disabled,false);
+  assert.equal(calls,2); assert.equal(tab,'connect'); assert.equal(button.disabled,false); assert.equal(elements.newCookie.readOnly,undefined);
   assert.equal(elements.newCookie.value.split('\n').length,2);
   assert(elements.newCookie.value.startsWith('二 |'));
   assert.match(elements['mi-import-result'].textContent,/1 \/ 3/);

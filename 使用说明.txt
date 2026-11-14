@@ -1,4 +1,4 @@
-Muse Infinite Desktop 1.0.5 — 本机定制版
+Muse Infinite Desktop 1.0.6 — 本机定制版
 
 启动
 双击桌面 Muse Infinite.app，或打开 ~/Applications/Muse Infinite.app。
@@ -64,3 +64,9 @@ MuseInfinite-icon.png 为图标原图，MuseInfinite.icns 为应用图标，icon
 - 构建旧版备份保存在 ~/Library/Application Support/Muse Infinite/Build Backups，不包含用户作品备份。
 
 1.0.5：模板详情会自动保存本机草稿。手写修改后，变量不会直接覆盖提示词；可点击“应用变量到提示词”。“恢复模板默认值”会先确认。搜索可以用空格组合多个关键词，并选择图片或视频。
+
+1.0.6 创作可靠性
+图片与视频页会保存提示词和参考图草稿；本机文件缺失时会提示重新添加。新建或载入历史记录前会确认替换。
+视频创作最多7张参考图；超出数量、无法读取及非图片文件均会显示导入结果。
+删除生成记录不会连带删除画布或素材可能引用的媒体文件，因此不保证立即释放对应文件空间。
+原生快捷键：⌘4 图片、⌘5 视频、⌘6 模板、⌘7 素材、⌘8 提示词。

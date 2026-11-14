@@ -53,6 +53,11 @@ final class Desktop: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUI
         add(nav,"创作首页",#selector(home),"1")
         add(nav,"画布",#selector(canvas),"2")
         add(nav,"账号管理",#selector(accounts),"3")
+        add(nav,"图片创作",#selector(images),"4")
+        add(nav,"视频创作",#selector(videos),"5")
+        add(nav,"模板与案例",#selector(templates),"6")
+        add(nav,"素材库",#selector(assets),"7")
+        add(nav,"提示词库",#selector(prompts),"8")
         add(nav,"设置与数据导入导出",#selector(settings),",")
         nav.addItem(.separator())
         add(nav,"刷新当前窗口",#selector(reload),"r")
@@ -190,6 +195,11 @@ final class Desktop: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUI
     }
     @objc func home(){ navigate("/") }
     @objc func canvas(){ navigate("/canvas") }
+    @objc func images(){ navigate("/image") }
+    @objc func videos(){ navigate("/video") }
+    @objc func templates(){ navigate("/templates") }
+    @objc func assets(){ navigate("/assets") }
+    @objc func prompts(){ navigate("/prompts") }
     @objc func accounts(){
         navigate("/accounts")
     }

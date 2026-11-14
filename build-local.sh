@@ -17,7 +17,6 @@ cleanup() {
   rm -rf "$STAGE_ROOT"
 }
 trap cleanup EXIT
-npm test
 ditto "$APP" "$STAGE"
 export MUSE_APP="$STAGE"
 node patch.cjs
@@ -25,9 +24,11 @@ node experience.cjs
 node library_patch.cjs
 node workspace.cjs
 node polish.cjs
+node reliability.cjs
 cp desktop.css web/desktop.css
 python3 pool_patch.py
 node scripts/verify-build.cjs "$STAGE/Contents/Resources/Runtime/pool/_internal/admin.html"
+npm test
 ditto web "$STAGE/Contents/Resources/Runtime/web"
 cp clean.js "$STAGE/Contents/Resources/clean.js"
 cp MuseInfinite.icns "$STAGE/Contents/Resources/MuseInfinite.icns"

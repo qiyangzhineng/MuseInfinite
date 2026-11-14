@@ -1,6 +1,6 @@
 # Muse Infinite
 
-私有 macOS 创作桌面项目，基于 MuseCanvas 0.21.2 的本机定制版。当前版本 **1.0.5**，适用于 Apple Silicon。
+私有 macOS 创作桌面项目，基于 MuseCanvas 0.21.2 的本机定制版。当前版本 **1.0.6**，适用于 Apple Silicon。
 
 ## 功能
 
@@ -12,7 +12,7 @@
 
 ## 安装
 
-从本私有仓库的 Releases 下载 `Muse-Infinite-1.0.5-mac-arm64.dmg`，校验对应 SHA-256 后安装。安装包使用本地临时签名，未进行 Apple 公证。
+从本私有仓库的 Releases 下载 `Muse-Infinite-1.0.6-mac-arm64.dmg`，校验对应 SHA-256 后安装。安装包使用本地临时签名，未进行 Apple 公证。
 
 安装包较大，作为 Release 附件保存，不提交到 Git 历史。账号、Cookie、密钥、用户作品和运行日志不属于项目内容。
 

@@ -14,7 +14,9 @@ async function addAccount(fromManual) {
     cookieEl.focus(); return;
   }
   miImportBusy = true;
-  const buttons = [...document.querySelectorAll('[onclick*="addAccount"]')];
+  const previousReadOnly=[labelEl.readOnly,cookieEl.readOnly];
+  labelEl.readOnly=cookieEl.readOnly=true;
+  const buttons = [...document.querySelectorAll('[onclick*="addAccount"],[onclick*="newCookie"],[onclick*="mCookie"]')];
   buttons.forEach(button => button.disabled = true);
   if (result) { result.hidden = false; result.textContent = '正在导入，请勿重复提交…'; }
   let imported = 0, failure = '';
@@ -40,6 +42,7 @@ async function addAccount(fromManual) {
     if (!failure) goTab('pool');
   } finally {
     miImportBusy = false;
+    [labelEl.readOnly,cookieEl.readOnly]=previousReadOnly;
     buttons.forEach(button => button.disabled = false);
   }
 }
@@ -59,7 +62,7 @@ document.getElementById('poolBody').addEventListener('click', async event => {
   const row=button.closest('tr'), siblings=row?[...row.querySelectorAll('[data-account-action]')]:[button];
   const title=button.textContent;
   siblings.forEach(item=>item.disabled=true);button.textContent='处理中…';
-  try { await actions[action](); } finally { miAccountPending.delete(id);siblings.forEach(item=>item.disabled=false);button.textContent=title; }
+  try { await actions[action](); } catch { toast('操作未完成，请刷新账号状态后重试。', 'warn'); } finally { miAccountPending.delete(id);siblings.forEach(item=>item.disabled=false);button.textContent=title; }
 
 });
 
