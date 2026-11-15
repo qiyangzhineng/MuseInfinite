@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Muse 流量池 · 螺旋通天屁</title>
+<title>螺旋池 · 螺旋通天屁</title>
 <style>
   :root{
     --bg:#0a0e17; --bg2:#0e1421; --panel:#121a2b; --panel2:#0f1626;
@@ -172,6 +172,14 @@
   .live .led{width:6px;height:6px;border-radius:50%;background:var(--ok);animation:bl 1.6s infinite}
   @keyframes bl{0%,100%{opacity:1}50%{opacity:.25}}
 
+  /* ---------- Muse 网络环境 ---------- */
+  .network-banner{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line2);border-radius:var(--radius);padding:15px 18px;margin-bottom:16px;background:var(--panel2);color:var(--muted)}
+  .network-banner.safe{color:var(--ok);border-color:rgba(52,211,153,.45);background:rgba(52,211,153,.06)}
+  .network-banner.risk{color:var(--bad);border-color:rgba(248,113,113,.5);background:rgba(248,113,113,.08)}
+  .network-banner strong{display:block;font-size:14px;overflow-wrap:anywhere}
+  .network-banner .hint{margin:4px 0 0}
+  #networkSettings .hint{overflow-wrap:anywhere}
+
   /* ---------- 未登录提示条 ---------- */
   .banner{display:none;align-items:flex-start;gap:13px;background:linear-gradient(90deg,rgba(251,191,36,.14),rgba(251,191,36,.03));
     border:1px solid rgba(251,191,36,.42);border-radius:var(--radius);padding:15px 18px;margin-bottom:16px;font-size:13.5px;line-height:1.75}
@@ -186,6 +194,33 @@
   .keybox.miss .lbl{color:var(--warn)}
   .langsel{width:auto;flex:0 0 auto;background:var(--bg2);color:var(--text);border:1px solid var(--line2);border-radius:999px;padding:4px 10px;font-size:12px;cursor:pointer}
   .updpill-alert{border-color:rgba(251,191,36,.8)!important;background:rgba(251,191,36,.15)!important;color:var(--warn)!important;animation:pulse 1.6s infinite}
+  /* 2026-11-13 账号卡片（替换原 12 列表格） */
+  .acc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+  .acc-grid .empty{grid-column:1/-1;padding:28px;text-align:center;color:var(--muted);border:1px dashed var(--line2);border-radius:var(--radius)}
+  .acc-card{background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+  .acc-card.off{opacity:.62}
+  .acc-card.bad{border-color:rgba(248,113,113,.45)}
+  .acc-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .acc-name{font-size:16px;font-weight:650;line-height:1.3}
+  .acc-who{color:var(--muted);font-size:12px;margin-top:2px;min-width:0;overflow:hidden}
+  .acc-badges{display:flex;flex-wrap:wrap;gap:5px;justify-content:flex-end}
+  .acc-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .acc-stat{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:7px 8px;text-align:center}
+  .acc-stat b{display:block;font-size:17px;font-weight:650;line-height:1.25;font-variant-numeric:tabular-nums}
+  .acc-stat span{display:block;font-size:11px;color:var(--muted);white-space:nowrap}
+  .acc-stat .good{color:var(--ok)} .acc-stat .fail{color:var(--bad)}
+  .acc-meta{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:12px;color:var(--muted)}
+  .acc-meta .mono{font-size:11.5px}
+  .acc-fail{font-size:12px;color:var(--bad);background:rgba(248,113,113,.08);border:1px solid rgba(248,113,113,.25);border-radius:8px;padding:6px 9px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .acc-note{font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .acc-acts{display:flex;flex-wrap:wrap;gap:6px;align-items:center;border-top:1px solid var(--line);padding-top:10px}
+  .acc-more{position:relative}
+  .acc-more>summary{list-style:none;cursor:pointer;font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:7px;padding:3px 10px;user-select:none}
+  .acc-more>summary::-webkit-details-marker{display:none}
+  .acc-more[open]>summary{color:var(--text);border-color:var(--line2)}
+  .acc-more .menu{position:absolute;right:0;bottom:calc(100% + 6px);z-index:20;background:var(--panel);border:1px solid var(--line2);border-radius:10px;padding:6px;display:flex;flex-direction:column;gap:4px;min-width:130px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+  .acc-more .menu button{width:100%;justify-content:flex-start;text-align:left}
+  @media (max-width:520px){.acc-grid{grid-template-columns:1fr}.acc-stats{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
@@ -193,7 +228,16 @@
 <header>
   <div class="hwrap">
     <div class="logo">
-      <span class="dot"></span>Muse 流量池 <small>by <b style="color:#fbbf24">螺旋通天屁</b></small>
+      <span class="dot"></span>螺旋池 <small>by <b style="color:#fbbf24">螺旋通天屁</b></small>
+      <a id="backToCanvas" href="/" target="_blank" rel="noopener" class="pill" style="margin-left:10px;text-decoration:none;color:#4ade80;border-color:rgba(74,222,128,.55);cursor:pointer" title="返回画布">🎨 <b>返回画布</b></a>
+      <script>
+        // The canvas keeps projects, channels and the Agent link in the browser storage of
+        // http://localhost:3000 (the address the launcher opens). 127.0.0.1:3000 is a different
+        // origin with empty storage, so loopback visits always go back to localhost.
+        (function(){ const h = window.location.hostname;
+          const host = (h === '127.0.0.1' || h === '::1' || h === '[::1]') ? 'localhost' : h;
+          document.getElementById('backToCanvas').href = 'http://' + host + ':3000/'; })();
+      </script>
       <a href="https://ai.fylmlgsb.xyz" target="_blank" class="pill" style="margin-left:10px;text-decoration:none;color:#fbbf24;border-color:rgba(251,191,36,.55);cursor:pointer" title="螺旋通天屁官网">🌀 <b>螺旋通天屁官网</b></a>
       <a href="https://ai.fylmlgsb.xyz" target="_blank" class="pill" style="text-decoration:none;color:var(--text);border-color:var(--line2);cursor:pointer" title="账号不够用、积分不够，来这里看看">🛒 <b>账号 / 积分不够？点这里</b></a>
     </div>
@@ -216,6 +260,44 @@
 </header>
 
 <main>
+  <div class="network-banner" id="networkBanner" role="status" aria-live="polite">
+    <span aria-hidden="true">◎</span>
+    <div><strong id="networkBannerText">网络出口：还没检测（不影响生成）</strong><div class="hint" id="networkCheckTime">想确认 Muse 是不是走了 VPN、出口在哪个地区，展开下面的「网络设置」点「检测出口」。</div></div>
+  </div>
+  <details class="card" id="networkSettings" aria-labelledby="networkHeading">
+    <summary style="cursor:pointer;list-style:revert"><h3 id="networkHeading" style="display:inline">网络设置（一般不用改） <span class="tag">仅用于 Muse</span></h3></summary>
+    <p class="hint">这里检查 Muse 用的浏览器实际从哪个地区上网。出口是中国大陆 IP 时，Muse 可能限制生成，所以会提醒你。<br>
+      平时不用管：开着 VPN 正常生成就行。只有生成老失败、怀疑没走 VPN 时，点「检测出口」看一眼。检测会启动 Muse 浏览器，结果缓存 5 分钟。</p>
+    <div class="row">
+      <div style="flex:3">
+        <label for="networkProxy">Muse 浏览器代理（留空关闭专用代理）</label>
+        <input type="text" id="networkProxy" placeholder="http://127.0.0.1:7890" autocomplete="off" spellcheck="false" aria-describedby="networkProxyHelp" oninput="networkEdited()" disabled>
+      </div>
+      <div>
+        <label for="networkPolicy">中国大陆 IP 处理方式</label>
+        <select id="networkPolicy" onchange="networkEdited()" disabled>
+          <option value="warn" selected>仅警告（默认）</option>
+          <option value="block_cn">阻止中国大陆 IP 生成</option>
+        </select>
+      </div>
+    </div>
+    <p class="hint" id="networkProxyHelp" style="margin-top:8px">支持 HTTP / HTTPS / SOCKS4 / SOCKS5；不支持含账号密码的代理地址，请使用无鉴权本机代理。此设置不影响豆包。</p>
+    <div class="hint" id="networkProxyState" role="status">正在读取代理状态…</div>
+    <div class="hint" id="networkRestart">保存代理后，现有 Muse 浏览器需由你自行重启池子后才生效；此处不会自动重启。</div>
+    <div class="acts">
+      <button id="networkSave" onclick="saveNetwork()" disabled>保存网络设置</button>
+      <button class="ghost" id="networkCheck" onclick="checkNetwork()">检测出口</button>
+    </div>
+    <p class="hint" id="networkMessage" role="status" aria-live="polite" style="margin:10px 0 0"></p>
+    <hr style="border:none;border-top:1px solid var(--line, #333);margin:16px 0">
+    <label for="protocolProxy">新接口代理（新接口报「无法连接 Muse」时填）</label>
+    <div class="row">
+      <div style="flex:3"><input type="text" id="protocolProxy" placeholder="127.0.0.1:7890" autocomplete="off" spellcheck="false"></div>
+      <div class="acts" style="margin:0"><button id="protocolProxySave" onclick="saveProtocolProxy()">保存新接口代理</button></div>
+    </div>
+    <p class="hint" style="margin-top:8px">一般不用填：新接口会自动找 VPN（系统代理、常见端口 7890 / 7897 / 10809）。找不到时，在这里填 VPN 软件里显示的 HTTP 端口，例如 Clash 填 127.0.0.1:7890，Clash Verge 填 127.0.0.1:7897，v2rayN 填 127.0.0.1:10809。留空=自动。保存后下一个任务就生效，不用重启。</p>
+    <p class="hint" id="protocolProxyMessage" role="status" aria-live="polite" style="margin:6px 0 0"></p>
+  </details>
   <div class="banner" id="authBanner">
     <span class="ic">🔑</span>
     <div data-i18n="auth-banner">
@@ -232,6 +314,7 @@
     <button class="active" data-t="pool">账号池</button>
     <button data-t="cookie">获取 Cookie</button>
     <button data-t="tasks">任务记录</button>
+    <button data-t="proto">新接口记录</button>
     <button data-t="media">媒体库</button>
     <button data-t="play">接口测试</button>
     <button data-t="docs">接入文档</button>
@@ -261,7 +344,7 @@
       <h3 style="margin:0 0 6px">豆包（可选，国内直连）</h3>
       <div style="font-size:13px;line-height:1.7">
         登录一次后，画布模型里选 <b>doubao-image</b>、<b>doubao-video</b> 就能用你自己的豆包免费额度。
-        图片带豆包水印，视频固定 10 秒 720p，都不支持参考图。
+        图片支持参考图上传；视频固定 10 秒 720p，暂不支持参考图/视频。账号数量按当前可用上限显示，多余登录会保留并暂停。
         <br>可以登录 2 个豆包账号：生成任务会自动分给空闲的账号，两个任务能同时做；某个账号当天额度用完或登录失效，会自动换另一个。
         <br>生成时会打开豆包窗口，请不要关它；如果豆包弹出人机验证，需要你本人在窗口里完成，完成后会自动继续。
         <br>这是替你自动操作豆包网页，平台可能限制账号，<b>建议用不重要的账号</b>。豆包《用户协议》不允许把生成内容用于商业用途，也不允许去除 AI 标识，请自行判断。
@@ -303,15 +386,16 @@
       <div class="stat"><div class="k">媒体文件</div><div class="v" id="sMedia">0</div></div>
     </div>
 
-    <div class="banner" style="border-color:rgba(251,191,36,.55);background:linear-gradient(90deg,rgba(251,191,36,.14),rgba(251,191,36,.03));align-items:center;justify-content:space-between;flex-wrap:wrap">
-      <div style="display:flex;gap:12px;align-items:center">
-        <span class="ic">🌀</span>
-        <div>
-          <b style="color:#fbbf24">账号不够用？积分 / 额度快用完了？</b><br>
-          <span style="color:var(--muted);font-size:13px">一个账号最多同时跑 5 个任务，账号越多，能一起生成的越多。来 螺旋通天屁 官网看看。</span>
-        </div>
-      </div>
-      <a class="btnlike" href="https://ai.fylmlgsb.xyz" target="_blank">去 ai.fylmlgsb.xyz ↗</a>
+    <div class="card">
+      <h3>任务排队设置</h3>
+      <label for="accountConcurrency">同一个账号同时生成几条</label>
+      <div class="row"><select id="accountConcurrency"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+        <button onclick="saveScheduling()">保存</button></div>
+      <p class="hint" id="schedulingHint">建议先用 1 条；多余任务会排队，多个账号可以一起生成。修改后影响新任务，正在生成的会继续。</p>
+      <div class="hint" id="browserLocation"></div>
+      <h3>参考任务成功率（已保存的任务）</h3>
+      <div id="referenceStats" class="hint">正在读取…</div>
+      <p class="hint">同一任务带图又带视频时，会分别计入两组。旧任务没有参考记录时列为“未记录”；清除任务会改变统计。</p>
     </div>
 
     <div class="card">
@@ -348,13 +432,8 @@
         </div>
       </div>
       <div class="hint" data-i18n="keepalive-hint">系统已开启<b>后台每 30 分钟静默保活</b>与<b>多账号公平轮转（LRU）</b>；「测试」会真实打开 muse.ai 验证会话。</div>
-      <div class="tblwrap"><table>
-        <thead><tr>
-          <th>标签</th><th>账号 ID</th><th>状态</th><th>有效期</th><th>额度</th><th data-i18n="col-enabled">启用</th><th>Cookie</th>
-          <th>最后使用</th><th>备注</th><th style="min-width:250px">操作</th>
-        </tr></thead>
-        <tbody id="poolBody"><tr><td colspan="10" class="empty">加载中…</td></tr></tbody>
-      </table></div>
+      <div id="accountViewNotices"></div>
+      <div class="acc-grid" id="poolBody"><div class="empty">加载中…</div></div>
     </div>
   </section>
 
@@ -525,17 +604,54 @@
   <section class="tab" id="tab-tasks">
     <div class="card">
       <h3>生成任务记录 <span class="tag" id="taskCount">0</span></h3>
-      <div class="hint">生视频是异步任务，状态会从 queued → processing → succeeded / failed。</div>
-      <div style="margin-bottom:12px;display:flex;gap:9px">
+      <div class="hint">两个接口的任务合在一起显示，「接口」列区分：<b>老接口</b>＝浏览器池（本页），<b>新接口</b>＝协议接口（18611）。新接口只显示已结束的任务，记录只读、不能在这里删。</div>
+      <div style="margin-bottom:12px;display:flex;gap:9px;flex-wrap:wrap">
         <button class="ghost mini" onclick="loadTasks()">刷新</button>
-        <button class="danger mini" onclick="clearTasks()">清空全部</button>
+        <select id="taskApiFilter" style="width:auto;min-width:150px;max-width:260px" onchange="loadTasks()">
+          <option value="">全部接口</option>
+          <option value="old">老接口（浏览器池）</option>
+          <option value="new">新接口（协议 18611）</option>
+        </select>
+        <select id="taskAccFilter" style="width:auto;min-width:150px;max-width:260px" onchange="loadTasks()"><option value="">全部账号</option></select>
+        <select id="taskStatusFilter" style="width:auto;min-width:150px;max-width:260px" onchange="loadTasks()">
+          <option value="">全部状态</option>
+          <option value="ok">只看成功</option>
+          <option value="bad">只看失败</option>
+        </select>
+        <button class="danger mini" onclick="clearTasks()">清空老接口记录</button>
       </div>
+      <div class="hint" id="taskSummary"></div>
       <div class="tblwrap"><table>
         <thead><tr>
-          <th>任务 ID</th><th>类型</th><th>提示词</th><th>状态</th>
+          <th>接口</th><th>任务 ID</th><th>类型</th><th>账号</th><th>提示词</th><th>状态</th>
           <th>耗时</th><th>创建时间</th><th>结果 / 错误</th><th></th>
         </tr></thead>
-        <tbody id="taskBody"><tr><td colspan="8" class="empty">加载中…</td></tr></tbody>
+        <tbody id="taskBody"><tr><td colspan="10" class="empty">加载中…</td></tr></tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <!-- ==================== 新接口记录（18611） ==================== -->
+  <section class="tab" id="tab-proto">
+    <div class="card">
+      <h3>新接口记录 <span class="tag">协议线 18611</span></h3>
+      <div class="hint">数据来自本机 18611（协议接口）的任务日志，只读显示。这里不含任何密钥。</div>
+      <div style="margin-bottom:12px;display:flex;gap:9px">
+        <button class="ghost mini" onclick="loadProto()">刷新</button>
+      </div>
+      <h4>按账号汇总</h4>
+      <div class="tblwrap"><table>
+        <thead><tr>
+          <th>账号</th><th>总次数</th><th>今天成功</th><th>今天失败</th><th>成功率</th><th>最近使用</th><th>最近一次失败</th>
+        </tr></thead>
+        <tbody id="protoAccBody"><tr><td colspan="7" class="empty">加载中…</td></tr></tbody>
+      </table></div>
+      <h4>任务明细</h4>
+      <div class="tblwrap"><table>
+        <thead><tr>
+          <th>时间</th><th>账号</th><th>类型</th><th>提示词</th><th>状态</th><th>耗时</th><th>失败类别</th><th>文件 / 失败原因</th>
+        </tr></thead>
+        <tbody id="protoBody"><tr><td colspan="8" class="empty">加载中…</td></tr></tbody>
       </table></div>
     </div>
   </section>
@@ -683,6 +799,8 @@ t = requests.post(<span class="s">"BASE/v1/videos"</span>, json={<span class="s"
           <tr><td class="mono">POST</td><td class="mono">/admin/accounts/{id}/test</td><td>真实校验会话有效性（顺带刷新额度）</td></tr>
           <tr><td class="mono">POST</td><td class="mono">/admin/accounts/{id}/quota</td><td>实时读取该账号剩余额度</td></tr>
           <tr><td class="mono">POST</td><td class="mono">/admin/accounts/{id}/cookies</td><td>更新该账号 cookie</td></tr>
+          <tr><td class="mono">GET</td><td class="mono">/admin/protocol/status</td><td>各账号新 / 老接口接通状态</td></tr>
+          <tr><td class="mono">POST</td><td class="mono">/admin/protocol/sync</td><td>把账号会话补登到新接口</td></tr>
           <tr><td class="mono">GET</td><td class="mono">/admin/tasks</td><td>任务记录</td></tr>
           <tr><td class="mono">GET</td><td class="mono">/admin/media</td><td>媒体库列表</td></tr>
           <tr><td class="mono">POST</td><td class="mono">/admin/media/delete</td><td>批量删除媒体文件</td></tr>
@@ -747,8 +865,7 @@ t = requests.post(<span class="s">"BASE/v1/videos"</span>, json={<span class="s"
   <span><b style="color:#fbbf24">螺旋通天屁</b> 出品</span>
   <span style="margin:0 10px">·</span>
   <span>账号、积分、更多好用工具：<a href="https://ai.fylmlgsb.xyz" target="_blank" style="color:var(--acc);text-decoration:none;font-weight:600">ai.fylmlgsb.xyz</a></span>
-  <span style="margin:0 10px">·</span>
-  <span>基于 MIT 开源项目修改</span>
+
 </footer>
 
 <div id="toasts"></div>
@@ -770,8 +887,6 @@ function setLang(v){
 const I18N_EN = {
   "muse2api · 账号池控制台": "muse2api · Account Pool Console",
   "Muse 网页额度 · 反代 API": "Muse web quota · Reverse-proxy API",
-  "打开 GitHub 开源仓库 (https://github.com/czg86389-hub/muse2api)": "Open the GitHub repository (https://github.com/czg86389-hub/muse2api)",
-  "GitHub 仓库": "GitHub repo",
   "社区认可与友情链接：LINUX DO 社区 (https://linux.do/)": "Community & friendly link: LINUX DO community (https://linux.do/)",
   "查看官方仓库最新版本状态与更新通知": "View the latest version status and update notices from the official repository",
   "版本检测": "Version check",
@@ -789,9 +904,7 @@ const I18N_EN = {
   "暂不提醒": "Remind me later",
   "官方仓库版本检测与在线热升级": "Official repository version check & online hot upgrade",
   "检测中…": "Checking…",
-  "⚡ 一键从 GitHub 在线更新并重启": "⚡ Update from GitHub and restart",
   "🔍 立即重新检测更新": "🔍 Check for updates now",
-  "查看 GitHub 完整提交记录 ↗": "View full commit history on GitHub ↗",
   "账号池": "Account Pool",
   "获取 Cookie": "Get Cookies",
   "任务记录": "Tasks",
@@ -1053,14 +1166,12 @@ const I18N_EN = {
   "点击顶部一键升级": "click the one-click upgrade at the top",
   "当前已部署版本：": "Currently deployed: ",
   "（Commit:": " (Commit:",
-  "） · GitHub 官方仓库最新：": ") · Latest in official GitHub repo: ",
   "）": ")",
   "📜 官方仓库最近提交动态：": "📜 Recent commits in the official repository:",
   "暂无提交记录": "No commits yet",
   "🔔 检测到新版本更新！": "🔔 A new version is available!",
   "✓ 当前已是官方仓库最新版本": "✓ You are on the latest version of the official repository",
   "待鉴权": "Awaiting auth",
-  "确定立即从 GitHub 官方仓库 (czg86389-hub/muse2api) 拉取最新代码并自动重启服务吗？\n\n（注：本地 .env 密钥、账号池 Cookie 和已生成的媒体文件均会自动保留，不受任何影响）": "Pull the latest code from the official GitHub repository (czg86389-hub/muse2api) and restart the service now?\n\n(Note: your local .env keys, account pool cookies and generated media files are preserved automatically and will not be affected)",
   "正在在线更新…": "Updating…",
   "更新完成": "Update complete",
   "正常": "OK",
@@ -1097,7 +1208,6 @@ const I18N_EN = {
   "账号无有效 cookie": "Account has no valid cookies",
   "会话充足且近期已保活": "Session has plenty of time left and was kept alive recently",
   "保活任务正在执行中，请稍候": "A keep-alive task is already running; please wait",
-  "已成功提交并推送到 GitHub 仓库": "Successfully committed and pushed to the GitHub repository",
   "服务重启中断了任务，请重新提交": "The task was interrupted by a service restart; please resubmit",
   "会话认证失败 (/api/session HTTP 401)，请在官网确认登录后重新导入 cookie": "Session authentication failed (/api/session HTTP 401); confirm you are logged in on the official site and re-import the cookies",
   "/api/session HTTP 200 返回非 JSON；会话状态未确认": "/api/session HTTP 200 returned non-JSON; session status not confirmed",
@@ -1131,7 +1241,6 @@ const I18N_EN = {
 };
 /* 含富文本的块：data-i18n="key" → 英文 innerHTML（须保留原有子元素的 id/class/属性） */
 const I18N_EN_HTML = {
-  "repo-status-desc": "Comparing your local version with the latest version in the official GitHub repository… (online upgrades keep your <code>.env</code> keys and the <code>data/</code> Account Pool and media data)",
   "auth-banner": "\n      <b>Enter your API Key first so the page can load data</b><br>\n      <span style=\"color:var(--muted)\">\n        The API Key is this service's own \"access password\". It stops other people from using your Muse account quota.\n        It is <b style=\"color:var(--text)\">not</b> your Muse password. It is a random string generated at deploy time (it starts with <code>m2a_</code>).<br>\n        Paste it into the box at the top right and click \"Save\". Your browser remembers it, so you won't need to enter it again.\n      </span>\n    ",
   "model-names-hint": "\n        Model names: <code>muse-spark</code> (chat/code), <code>muse-image</code> (images), <code>muse-video</code> (videos).\n        See the \"Integration Docs\" tab for full examples.\n      ",
   "add-account-hint": "\n        Copy the <b>muse.ai</b> cookie string from your browser and paste it here. Required cookies:\n        <code>hatch_sess</code>, <code>hatch_vml</code>.\n        For batch import, put one account per line in the format <code>label | cookie string</code> (label is optional).\n      ",
@@ -1241,7 +1350,6 @@ const I18N_EN_PATTERNS = ([
   ["额度查询失败: (.*)", "Quota query failed: $1"],
   ["非法文件名: (.*)", "Invalid file name: $1"],
   ["删除失败: (.*)", "Delete failed: $1"],
-  ["下载 GitHub 更新包失败 \\(HTTP (\\d+)\\)", "Failed to download the GitHub update package (HTTP $1)"],
   ["已成功更新至最新版本 (.+?) \\(([^()]*)\\)", "Successfully updated to the latest version $1 ($2)"],
   ["Git commit 失败: (.*)", "Git commit failed: $1"],
   ["Git push 失败: (.*)", "Git push failed: $1"],
@@ -1418,8 +1526,27 @@ function renderDoubao(s){
       <b style="min-width:54px">账号 ${esc(id)}</b>
       <button onclick="openDoubaoLogin('${esc(id)}')" ${busy}>${a.logged_in ? '重新登录' : '登录豆包'}</button>
       <button onclick="checkDoubaoLogin('${esc(id)}')" ${busy}>检测登录</button>
+      <button onclick="toggleDoubao('${esc(id)}', ${a.enabled === false})">${a.enabled === false ? '启用' : '暂停'}</button>
+      ${a.license_paused ? `<span class="badge warn">${esc(a.license_reason || '超出当前授权上限，已暂停')}</span>` : ''}
       <span style="font-size:13px;${a.verify_pending ? 'color:#f59e0b' : ''}">${esc(text)}</span></div>`;
   }).join('');
+}
+async function toggleDoubao(id, enabled){
+  try { await api('/admin/doubao/accounts/' + encodeURIComponent(id), {method:'PATCH', body:JSON.stringify({enabled})}); await refreshDoubao(); }
+  catch(e){ toast(e.message, 'bad'); }
+}
+async function saveScheduling(){
+  try {
+    await api('/admin/scheduling', {method:'PATCH', body:JSON.stringify({account_concurrency:Number($('accountConcurrency').value)})});
+    toast('排队设置已保存，后续任务按新设置安排', 'ok');
+  } catch(e){ toast(e.message, 'bad'); }
+}
+function renderReferenceStats(stats){
+  const labels = {reference_image:'带参考图', reference_video:'带参考视频', plain:'无参考', unknown:'未记录'};
+  $('referenceStats').textContent = Object.entries(labels).map(([key,label]) => {
+    const g = stats?.[key] || {};
+    return `${label}：成功 ${g.success || 0} / ${g.total || 0}，失败 ${g.failed || 0}，成功率 ${g.success_rate == null ? '暂无' : g.success_rate + '%'}`;
+  }).join('；');
 }
 const showDoubaoState = renderDoubao;
 async function refreshDoubao(){
@@ -1459,20 +1586,32 @@ async function refreshLicenseCap(){
   if (!box) return;
   try {
     const d = await api('/admin/license');
-    const before = JSON.stringify(window.__restricted || {});
+    const before = JSON.stringify(window.__restricted || {}) + '|' + (window.__licenseState || '');
     window.__restricted = d.restricted || {};
-    if (JSON.stringify(window.__restricted) !== before) loadPool();
+    window.__licenseState = d.state || '';
+    if (JSON.stringify(window.__restricted) + '|' + window.__licenseState !== before) loadPool();
     if (!d.charging) { box.style.display = 'none'; return; }
     const names = {trial: '试用', month: '月卡', quarter: '季卡', year: '年卡'};
     box.style.display = 'block';
     if (!d.authorized) {
-      box.innerHTML = '<b style="color:#f87171">软件未激活或已到期</b>，暂时不能添加账号和生成。请回到画布输入激活码；已有账号不会丢。';
+      // Say what is actually wrong: not being able to confirm the status with the licence server
+      // is a different problem from an unactivated or expired licence.
+      const keep = '已有账号和数据不会丢。';
+      if (d.reason === 'clock_skew' || d.state === 'clock_skew') {
+        box.innerHTML = '<b style="color:#fbbf24">电脑的日期时间不对</b>，暂时不能添加账号和生成。请把日期时间校准后，关闭软件再重新打开。' + keep;
+      } else if (d.state === 'stale') {
+        box.innerHTML = '<b style="color:#fbbf24">需要重新联网确认</b>，暂时不能添加账号和生成。请连上网络后，关闭软件再重新打开。' + keep;
+      } else if (d.state === 'missing') {
+        box.innerHTML = '<b style="color:#fbbf24">还没能连上授权服务器</b>，暂时不能添加账号和生成。请检查网络或梯子，连上后会自动恢复，也可以关闭软件再重新打开。' + keep;
+      } else {
+        box.innerHTML = '<b style="color:#f87171">软件暂时不可用</b>，暂时不能添加账号和生成。请回到画布检查软件使用状态；已有账号不会丢。';
+      }
       return;
     }
     const name = names[d.sku] || d.sku || '当前档位';
-    const full = d.cap !== null && d.enabled >= d.cap;
-    box.innerHTML = `${esc(name)}：已启用 <b>${d.enabled}</b> / ${d.cap} 个账号` +
-      (full ? '，<b style="color:#fbbf24">已到上限</b>。想再加，先禁用一个，或升级档位（月卡 3 个，季卡 10 个，年卡 20 个）。' : '。');
+    const full = d.cap != null && d.enabled >= d.cap;
+    box.innerHTML = `${esc(name)}：已启用 <b>${d.enabled}</b> / ${d.cap == null ? '不限' : d.cap} 个 Muse 账号` +
+      (full ? '，<b style="color:#fbbf24">已到上限</b>。想换账号，先暂停一个，再启用要保留的账号。' : '。');
   } catch (e) { box.style.display = 'none'; }
 }
 
@@ -1480,7 +1619,9 @@ async function api(path, opts){
   opts = opts || {};
   opts.headers = Object.assign({'Content-Type':'application/json'}, opts.headers || {});
   if (KEY) opts.headers['Authorization'] = 'Bearer ' + KEY;
-  const r = await fetch(path, opts);
+  let r;
+  try { r = await fetch(path, opts); }
+  catch (_) { throw new Error('连不上本机螺旋池服务。请回到启动器检查螺旋池是否启动，再点刷新。'); }
   const txt = await r.text();
   let data; try { data = JSON.parse(txt); } catch(e){ data = null; }
   if (r.status === 401){
@@ -1556,6 +1697,7 @@ document.querySelectorAll('nav.tabs button').forEach(b => {
     b.classList.add('active');
     $('tab-' + b.dataset.t).classList.add('active');
     if (b.dataset.t === 'tasks') loadTasks();
+    if (b.dataset.t === 'proto') loadProto();
     if (b.dataset.t === 'media') loadMedia();
     if (b.dataset.t === 'cookie') $('cmdText').textContent = buildCmd($('inBase').value);
   };
@@ -1709,11 +1851,62 @@ function expiryBadge(a){
 /* ================= 账号池 ================= */
 let accounts = [];
 
+function identityCell(a){
+  const i = a.identity || {};
+  const avatar = /^https?:\/\//i.test(i.avatar_url || '')
+    ? `<img src="${esc(i.avatar_url)}" referrerpolicy="no-referrer" alt="" style="width:28px;height:28px;border-radius:50%">` : '';
+  const duplicate = (a.duplicate_labels || []).length
+    ? `<div class="badge bad" style="white-space:normal;margin-top:4px">与 ${esc(a.duplicate_labels.join('、'))} 是同一个登录身份（可能被串号）。请逐个用各自的 Muse 账号重新登录。</div>` : '';
+  const mismatch = a.identity_mismatch ? '<div class="badge bad" style="white-space:normal;margin-top:4px">登录身份与池子记录不一致，已停止提交，请重新登录这个账号。</div>' : '';
+  const workspace = i.vm_id ? `<div class="mono" title="工作区编号不等同于登录用户编号">工作区 ${esc(i.vm_id.slice(0,12))}…</div>` : '';
+  const nameSource = i.name_source === 'muse-page-card' ? '<div class="mono">Muse 页面显示名</div>' : '';
+  return `<div style="min-width:190px">${avatar}<b>${esc(i.name || '昵称未确认')}</b>${nameSource}<div>${esc(i.email || '邮箱未返回')}</div>${workspace}${duplicate}${mismatch}</div>`;
+}
+
+async function refreshIdentity(id){
+  try{
+    await api(`/admin/accounts/${id}/identity`, {method:'POST'});
+    toast('身份信息已读取；未返回的个人资料会保留为空', 'ok');
+    await loadPool();
+  }catch(e){ toast('读取身份失败：' + e.message, 'bad'); }
+}
+
+async function openAccountView(id, btn){
+  if (btn) btn.disabled = true;
+  try{
+    await api(`/admin/accounts/${id}/view`, {method:'POST'});
+    toast('已打开独立查看窗口，正在读取显示名；看完请关闭，或在此页点「关闭查看窗口」', 'ok');
+    await refreshAccountViews();
+  }catch(e){ toast('打开失败：' + e.message, 'bad'); }
+  finally{ if (btn) btn.disabled = false; }
+}
+
+async function refreshAccountViews(){
+  const d = await api('/admin/account-views');
+  $('accountViewNotices').innerHTML = (d.views || []).map(v => {
+    const a = accounts.find(a => a.id === v.account_id);
+    return `<div class="hint" style="margin:6px 0"><span class="badge warn">${esc(a ? a.label : v.account_id)}</span> ` +
+      `${v.name ? '已读取显示名「' + esc(v.name) + '」。' : '正在读取显示名，读不到会留空。'}` +
+      '看完请关闭查看窗口，关窗后自动清理临时配置。 ' +
+      `<button class="ghost mini" onclick="closeAccountView('${v.id}')" ${v.status === 'closing' ? 'disabled' : ''}>${v.status === 'closing' ? '正在关闭…' : '关闭查看窗口'}</button></div>`;
+  }).join('');
+}
+
+async function closeAccountView(viewId){
+  try{
+    await api(`/admin/account-views/${viewId}/close`, {method:'POST'});
+    await refreshAccountViews();
+  }catch(e){ toast('关闭失败：' + e.message, 'bad'); }
+}
+
 async function loadPool(){
   try{
+    await refreshAccountViews();
     const d = await api('/admin/accounts');
     accounts = d.accounts || [];
+    accounts.forEach(a => { ACC_LABELS[a.id] = a.label; });
     const st = d.stats || {};
+    renderReferenceStats(d.reference_stats);
     $('sTotal').textContent = st.total ?? accounts.length;
     $('sOk').textContent    = st.healthy ?? 0;
     $('sBad').textContent   = st.error ?? 0;
@@ -1745,7 +1938,7 @@ async function loadPool(){
     }
 
     if (!accounts.length){
-      $('poolBody').innerHTML = '<tr><td colspan="10" class="empty">还没有账号。去「获取 Cookie」页签按三步导入一个</td></tr>';
+      $('poolBody').innerHTML = '<div class="empty">还没有账号。去「获取 Cookie」页签按三步导入一个</div>';
       return;
     }
     $('poolBody').innerHTML = accounts.map(a => {
@@ -1755,36 +1948,101 @@ async function loadPool(){
                   : ok === false ? '<span class="badge bad">● 异常</span>'
                   : '<span class="badge warn">○ 未检测</span>';
       const why = (window.__restricted || {})[a.id];
-      const limited = !why ? '' : why === 'unlicensed' ? ' <span class="badge bad" title="软件未激活或已到期，这个账号暂时不会用来生成">未激活</span>'
-        : why === 'over_cap' ? ' <span class="badge warn" title="超出当前档位的账号数量，不会用来生成；升级档位或禁用其他账号后恢复">超额度</span>'
-        : ' <span class="badge warn" title="这个 Muse 账号已在另一台电脑上使用，这台电脑不会用它生成">已在别的电脑</span>';
+      const limited = why ? ` <span class="badge warn" title="${esc(why)}">${esc(why)}</span>` : '';
+      const identityWarning = (a.duplicate_labels || []).length
+        ? `<div class="badge bad" style="white-space:normal;margin-top:4px">与 ${esc(a.duplicate_labels.join('、'))} 是同一个登录身份（可能被串号）。请逐个用各自的 Muse 账号重新登录。</div>` : '';
+      const mismatchWarning = a.identity_mismatch
+        ? '<div class="badge bad" style="white-space:normal;margin-top:4px">登录身份与池子记录不一致，已停止提交，请重新登录这个账号。</div>' : '';
       const miss = a.essential_ok ? '' : ' <span class="badge bad" title="缺少核心 cookie，无法生成">缺核心</span>';
-      return `<tr>
-        <td><b>${esc(a.label)}</b></td>
-        <td class="mono">${esc(a.id)}</td>
-        <td>${badge}${miss}${limited}</td>
-        <td>${expiryBadge(a)}</td>
-        <td>${quotaBadge(a)}</td>
-        <td>${a.enabled ? '<span class="badge ok">开</span>' : '<span class="badge mute">关</span>'}</td>
-        <td class="mono">${a.cookie_count}</td>
-        <td class="mono" title="${a.last_used ? fmtTime(a.last_used) : ''}">${ago(a.last_used)}</td>
-        <td class="mono ellip" title="${esc(a.note||'')}">${esc(a.note || '—')}</td>
-        <td><div class="acts">
+      const td = a.today || {};
+      const okToday = (td.image_success || 0) + (td.video_success || 0);
+      const failToday = (td.image_failed || 0) + (td.video_failed || 0);
+      const rate = okToday + failToday ? Math.round(okToday * 100 / (okToday + failToday)) + '%' : '—';
+      const lastFail = a.usage?.last_fail_error
+        ? `<div class="acc-fail" title="${esc(a.usage.last_fail_error)}">最近失败：${esc(a.usage.last_fail_error)}</div>` : '';
+      const cls = !a.enabled ? 'off' : (ok === false || a.identity_mismatch || !a.essential_ok) ? 'bad' : '';
+      return `<div class="acc-card ${cls}">
+        <div class="acc-head">
+          <div style="min-width:0">
+            <div class="acc-name">${esc(a.label)}</div>
+            <div class="acc-who">${identityCell(a)}</div>
+          </div>
+          <div class="acc-badges">${badge}${miss}${limited}${a.enabled ? '' : ''}<span class="proto-slot" data-acc="${a.id}"></span></div>
+        </div>
+        <div class="acc-stats">
+          <div class="acc-stat"><b>${a.use_count || 0}</b><span>总调用</span></div>
+          <div class="acc-stat"><b><span class="good" style="display:inline;font-size:inherit;color:var(--ok)">${td.video_success || 0}</span> / <span class="fail" style="display:inline;font-size:inherit;color:var(--bad)">${td.video_failed || 0}</span></b><span>今日视频 成/败</span></div>
+          <div class="acc-stat"><b><span style="display:inline;font-size:inherit;color:var(--ok)">${td.image_success || 0}</span> / <span style="display:inline;font-size:inherit;color:var(--bad)">${td.image_failed || 0}</span></b><span>今日图片 成/败</span></div>
+          <div class="acc-stat"><b>${rate}</b><span>今日成功率</span></div>
+        </div>
+        <div class="acc-meta">
+          <span>有效期 ${expiryBadge(a)}</span>
+          <span>额度 ${quotaBadge(a)}</span>
+          <span title="${a.last_used ? fmtTime(a.last_used) : ''}">最后使用 <b style="color:var(--text);font-weight:500">${ago(a.last_used)}</b></span>
+          <span>Cookie <span class="mono">${a.cookie_count}</span></span>
+          <span class="mono" title="账号 ID">${esc(a.id)}</span>
+        </div>
+        ${lastFail}
+        ${a.note ? `<div class="acc-note" title="${esc(a.note)}">备注：${esc(a.note)}</div>` : ''}
+        ${identityWarning}${mismatchWarning}
+        <div class="acc-acts">
           <button class="ghost mini" onclick="testAcc('${a.id}')">测试</button>
           <button class="ghost mini" onclick="keepaliveOne('${a.id}')" title="静默刷新会话令牌与有效期">保活</button>
-          <button class="ghost mini" onclick="queryQuota('${a.id}', this)">额度</button>
+          <button class="ghost mini" onclick="syncProtocol('${a.id}', this)" title="把这个账号的登录会话同步给新接口（协议）">补登新接口</button>
+          <button class="ghost mini" onclick="queryQuota('${a.id}', this)">查额度</button>
+          <button class="ghost mini" onclick="openAccountView('${a.id}', this)">打开查看</button>
           <button class="ghost mini" onclick="toggleAcc('${a.id}', ${!a.enabled})">${a.enabled ? '禁用' : '启用'}</button>
-          <button class="ghost mini" onclick="renameAcc('${a.id}','${esc(a.label)}')">改名</button>
-          <button class="ghost mini" onclick="updateCookies('${a.id}')">更新Cookie</button>
-          <button class="danger mini" onclick="delAcc('${a.id}','${esc(a.label)}')">删除</button>
-        </div></td>
-      </tr>`;
+          <details class="acc-more" style="margin-left:auto">
+            <summary>更多 ▾</summary>
+            <div class="menu">
+              <button class="ghost mini" onclick="refreshIdentity('${a.id}')">读取身份</button>
+              <button class="ghost mini" onclick="renameAcc('${a.id}','${esc(a.label)}')">改名</button>
+              <button class="ghost mini" onclick="updateCookies('${a.id}')">更新 Cookie</button>
+              <button class="danger mini" onclick="delAcc('${a.id}','${esc(a.label)}')">删除账号</button>
+            </div>
+          </details>
+        </div>
+      </div>`;
     }).join('');
+    refreshProtocolBadges();
   }catch(e){
     $('poolBody').innerHTML = authOK === false
-      ? '<tr><td colspan="10" class="empty">🔑 请先在右上角填入 API Key 并点「保存」</td></tr>'
-      : `<tr><td colspan="10" class="empty">加载失败：${esc(e.message)}</td></tr>`;
+      ? '<div class="empty">🔑 请先在右上角填入 API Key 并点「保存」</div>'
+      : `<div class="empty">加载失败：${esc(e.message)}</div>`;
   }
+}
+
+
+async function refreshProtocolBadges(){
+  const slots = document.querySelectorAll('.proto-slot');
+  if (!slots.length) return;
+  try{
+    const d = await api('/admin/protocol/status');
+    if (!d.configured) return;
+    const byId = {};
+    (d.accounts || []).forEach(s => { byId[s.id] = s; });
+    slots.forEach(el => {
+      const s = byId[el.dataset.acc];
+      if (!s) return;
+      el.innerHTML =
+        `<span class="badge ${s.old_ok ? 'ok' : 'bad'}">老接口 ${s.old_ok ? '✓' : '✗'}</span> ` +
+        `<span class="badge ${s.new_ok ? 'ok' : 'warn'}" title="${esc(s.reason || '')}">新接口 ${s.new_ok ? '✓' : '✗'}</span>`;
+    });
+  }catch(e){ /* protocol status is decorative; never break the list */ }
+}
+
+async function syncProtocol(id, btn){
+  if (btn) btn.disabled = true;
+  try{
+    const r = await api('/admin/protocol/sync', {method:'POST', body: JSON.stringify({account_id: id})});
+    if (r.ok) toast('新接口已同步', 'ok');
+    else if (r.reason === 'cap') toast('超出授权账号上限，新接口暂不能启用这个号', 'bad');
+    else if (r.reason === 'not_configured') toast('这个安装没有配置新接口服务', 'bad');
+    else if (r.reason === 'no_session') toast('这个账号还没有有效登录会话', 'bad');
+    else toast('同步失败：' + (r.error || r.reason || '未知'), 'bad');
+  }catch(e){ toast('同步失败：' + e.message, 'bad'); }
+  if (btn) btn.disabled = false;
+  refreshProtocolBadges();
 }
 
 async function addAccount(fromManual){
@@ -1875,31 +2133,120 @@ async function delAcc(id, label){
 }
 
 /* ================= 任务记录 ================= */
+function taskTiming(t){
+  const duration = n => {n = Math.max(0, Math.round(n || 0)); return `${Math.floor(n/60)} 分 ${n%60} 秒`;};
+  if (t.queue_elapsed != null) return `排队 ${duration(t.queue_elapsed)} · 生成 ${duration(t.generation_elapsed ?? (t.generation_started_at ? Date.now()/1000 - t.generation_started_at : 0))}`;
+  return t.elapsed ? `${t.elapsed}s（旧记录）` : '—';
+}
+/* 2026-11-13 ported from the daily pool: one task table for both
+   interfaces (browser pool here + protocol 18611), account column/filters,
+   and the read-only 新接口记录 tab. */
+const PROTO_BASE = 'http://127.0.0.1:18611';
+let ACC_LABELS = {};
+async function _ensureAccLabels(){
+  if (Object.keys(ACC_LABELS).length) return;
+  try { (await api('/admin/accounts')).accounts.forEach(a => { ACC_LABELS[a.id] = a.label; }); } catch {}
+}
+function _protoTs(s){ // "YYYY-MM-DD HH:MM:SS" (local) -> epoch seconds
+  if (!s) return 0;
+  const d = new Date(String(s).replace(' ', 'T'));
+  return isNaN(d) ? 0 : d.getTime() / 1000;
+}
+async function _fetchProto(){
+  const r = await fetch(PROTO_BASE + '/api/records');
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  return r.json();
+}
+async function _loadProtoTasks(){
+  const d = await _fetchProto();
+  return (d.records || []).map(x => ({
+    api: 'new', id: x.task || '', kind: x.kind === 'image' ? 'image' : 'video', sub: x.kind === 'replica' ? '复刻' : x.kind === 'image' ? '图片' : '文生',
+    account: x.account || '', prompt: x.prompt || '',
+    status: x.status === 'succeeded' ? 'succeeded' : 'failed',
+    elapsed: x.elapsed_s,
+    // log ts = finish time; subtract elapsed to get the creation time
+    created: _protoTs(x.ts) ? _protoTs(x.ts) - (Number(x.elapsed_s) || 0) : 0,
+    file: x.file || '', error: x.error || '', category: x.category || '', agent_reply: x.agent_reply || '',
+    split: (x.upload_s != null || x.wait_s != null || x.download_s != null)
+      ? `上传 ${x.upload_s ?? '—'}s · 生成 ${x.wait_s ?? '—'}s · 传回 ${x.download_s ?? '—'}s` : '',
+  }));
+}
 async function loadTasks(){
-  try{
-    const d = await api('/admin/tasks?limit=60');
-    const ts = d.tasks || [];
-    $('taskCount').textContent = ts.length;
-    if (!ts.length){ $('taskBody').innerHTML = '<tr><td colspan="8" class="empty">暂无任务记录</td></tr>'; return; }
-    $('taskBody').innerHTML = ts.map(t => {
-      const cls = (t.status === 'succeeded' || t.status === 'completed') ? 'ok' : t.status === 'failed' ? 'bad'
-                : t.status === 'processing' ? 'info' : 'warn';
-      let out = '—';
+  const body = $('taskBody');
+  await _ensureAccLabels();
+  const [oldRes, newRes] = await Promise.allSettled([api('/admin/tasks?limit=200'), _loadProtoTasks()]);
+  const notes = [];
+  let all = [];
+  if (oldRes.status === 'fulfilled') all = all.concat((oldRes.value.tasks || []).map(t => ({...t, api: 'old', created: t.created_at})));
+  else notes.push(`老接口读取失败：${esc(oldRes.reason && oldRes.reason.message || oldRes.reason)}`);
+  if (newRes.status === 'fulfilled') all = all.concat(newRes.value);
+  else notes.push('新接口（18611）没有读到：协议接口没运行时这是正常的');
+  all.sort((a, b) => (b.created || 0) - (a.created || 0));
+
+  const isOk = t => t.status === 'succeeded' || t.status === 'completed';
+  const apiF = $('taskApiFilter').value, stF = $('taskStatusFilter').value;
+  const fsel = $('taskAccFilter'), curF = fsel.value;
+  const accIds = [...new Set(all.map(x => x.account).filter(Boolean))];
+  fsel.innerHTML = '<option value="">全部账号</option>' + accIds.map(id => `<option value="${esc(id)}">${esc(ACC_LABELS[id] || id)}</option>`).join('');
+  fsel.value = accIds.includes(curF) ? curF : '';
+  const shown = all.filter(t => (!apiF || t.api === apiF) && (!fsel.value || t.account === fsel.value)
+    && (!stF || (stF === 'ok' ? isOk(t) : t.status === 'failed')));
+  $('taskCount').textContent = shown.length;
+  const cnt = k => { const xs = shown.filter(t => t.api === k); return `${xs.length} 条（成功 ${xs.filter(isOk).length} / 失败 ${xs.filter(t => t.status === 'failed').length}）`; };
+  $('taskSummary').innerHTML = `当前筛选：老接口 ${cnt('old')}；新接口 ${cnt('new')}` + (notes.length ? `<br><span style="color:var(--bad)">${notes.join('；')}</span>` : '');
+
+  if (!shown.length){ body.innerHTML = '<tr><td colspan="10" class="empty">暂无任务记录</td></tr>'; return; }
+  body.innerHTML = shown.slice(0, 300).map(t => {
+    const cls = isOk(t) ? 'ok' : t.status === 'failed' ? 'bad' : t.status === 'processing' ? 'info' : 'warn';
+    const apiBadge = t.api === 'new' ? '<span class="badge ok" title="协议接口 18611，不开浏览器">新接口</span>'
+                                     : '<span class="badge warn" title="浏览器池">老接口</span>';
+    let out = '—', del = '', kindTxt, timing;
+    if (t.api === 'new'){
+      kindTxt = `<span class="badge info">${t.kind === 'image' ? '图片' : '视频·' + t.sub}</span>`;
+      timing = t.elapsed != null && t.elapsed !== '' ? t.elapsed + 's' : '—';
+      if (isOk(t) && t.file) out = `<a href="${PROTO_BASE}/v1/media/${encodeURIComponent(t.file)}" target="_blank">查看结果</a>`;
+      else if (t.error) out = `<span style="color:var(--bad)">${t.category ? '【' + esc(t.category) + '】' : ''}${esc(t.error).slice(0,120)}</span>`;
+      if (t.agent_reply) out += `<div style="color:#f0b35e">Muse 原话：${esc(t.agent_reply.slice(0, 80))}</div>`;
+      if (t.split) out += `<div class="mono" style="opacity:.7">${esc(t.split)}</div>`;
+    } else {
+      kindTxt = (t.kind === 'video' ? '<span class="badge info">视频</span>' : '<span class="badge info">图片</span>') + (t.provider === 'doubao' ? ' <span class="badge warn">豆包</span>' : '');
+      timing = taskTiming(t);
       if (t.result && t.result.url) out = `<a href="${esc(t.result.url)}" target="_blank">查看结果</a> <span class="mono">${fmtBytes(t.result.bytes)}</span>`;
-      else if (t.error) out = `<span style="color:var(--bad)">${esc(t.error).slice(0,120)}</span>`;
-      return `<tr>
-        <td class="mono">${esc(t.id)}</td>
-        <td>${t.kind === 'video' ? '<span class="badge info">视频</span>' : '<span class="badge info">图片</span>'}${t.provider === 'doubao' ? ' <span class="badge warn">豆包</span>' : ''}</td>
-        <td><span class="ellip" title="${esc(t.prompt)}">${esc(t.prompt)}</span></td>
-        <td><span class="badge ${cls}">${esc(t.status)}</span></td>
-        <td class="mono">${t.elapsed ? t.elapsed + 's' : '—'}</td>
-        <td class="mono">${fmtTime(t.created_at)}</td>
-        <td>${out}</td>
-        <td><button class="danger mini" onclick="delTask('${t.id}')">删</button></td>
-      </tr>`;
-    }).join('');
+      else if (t.error) out = `<span style="color:var(--bad)">${esc(t.user_error || (t.error + '；直接重新生成即可')).slice(0,180)}</span>`;
+      del = `<button class="danger mini" onclick="delTask('${t.id}')">删</button>`;
+    }
+    const acct = t.provider === 'doubao' ? '豆包' : (t.account ? esc(ACC_LABELS[t.account] || t.account) : '—');
+    return `<tr>
+      <td>${apiBadge}</td>
+      <td class="mono">${esc(t.id)}</td>
+      <td>${kindTxt}</td>
+      <td>${acct}</td>
+      <td><span class="ellip" title="${esc(t.prompt)}">${esc(t.prompt)}</span></td>
+      <td><span class="badge ${cls}">${esc(t.status)}</span></td>
+      <td class="mono">${timing}</td>
+      <td class="mono">${fmtTime(t.created)}</td>
+      <td>${out}</td>
+      <td>${del}</td>
+    </tr>`;
+  }).join('');
+}
+async function loadProto(){
+  const accEl = $('protoAccBody'), bodyEl = $('protoBody');
+  if (!accEl) return;
+  try{
+    const d = await _fetchProto();
+    accEl.innerHTML = (d.accounts || []).map(s => {
+      const lf = s.last_failure ? `${esc(s.last_failure.category)}（${esc(s.last_failure.ts)}）` : '—';
+      return `<tr><td><b>${esc(s.account)}</b></td><td>${s.total}</td><td>${s.today_succeeded}</td><td>${s.today_failed}</td><td>${s.success_rate == null ? '—' : s.success_rate + '%'}</td><td class="mono">${esc(s.last_used || '—')}</td><td>${lf}</td></tr>`;
+    }).join('') || '<tr><td colspan="7" class="empty">暂无数据</td></tr>';
+    bodyEl.innerHTML = (d.records || []).slice().reverse().map(x => {
+      let reason = x.status === 'failed' ? esc((x.error || '').slice(0, 100)) : esc(x.file || '');
+      if (x.agent_reply) reason += `<div style="color:#f0b35e">Muse 原话：${esc(x.agent_reply.slice(0, 80))}</div>`;
+      return `<tr><td class="mono">${esc(x.ts || '')}</td><td>${esc(x.account || '')}</td><td>${x.kind === 'replica' ? '复刻' : x.kind === 'image' ? '图片' : '文生'}</td><td><span class="ellip" title="${esc(x.prompt || '')}">${esc((x.prompt || '').slice(0, 20))}</span></td><td>${x.status === 'succeeded' ? '<span class="badge ok">成功</span>' : '<span class="badge bad">失败</span>'}</td><td class="mono">${x.elapsed_s != null ? x.elapsed_s + 's' : '—'}</td><td>${esc(x.category || '')}</td><td>${reason}</td></tr>`;
+    }).join('') || '<tr><td colspan="8" class="empty">暂无记录</td></tr>';
   }catch(e){
-    $('taskBody').innerHTML = `<tr><td colspan="8" class="empty">加载失败：${esc(e.message)}</td></tr>`;
+    accEl.innerHTML = `<tr><td colspan="7" class="empty">新接口（18611）没有读到：${esc(e.message)}（协议接口没运行时这是正常的）</td></tr>`;
+    bodyEl.innerHTML = '';
   }
 }
 async function delTask(id){
@@ -2022,7 +2369,11 @@ async function loadMedia(){
       updateMediaSelectionUI();
       return;
     }
-    $('mediaGrid').innerHTML = ms.map(m => {
+    // 2026-11-13: a pool with ~900 videos froze the browser when every tile
+    // loaded its <video> at once. Render in pages and only attach a video's
+    // src once its tile scrolls into view.
+    const shown = ms.slice(0, _mediaShown);
+    $('mediaGrid').innerHTML = shown.map(m => {
       const isSel = _selectedMedia.has(m.name);
       return `
       <div class="tile ${isSel ? 'selected' : ''}" data-name="${esc(m.name)}">
@@ -2030,7 +2381,7 @@ async function loadMedia(){
           <input type="checkbox" class="tile-check" ${isSel ? 'checked' : ''} onchange="toggleMediaSelect('${esc(m.name)}')">
         </label>
         <div class="thumb">${m.kind === 'video'
-          ? `<video src="${esc(m.url)}" muted playsinline preload="metadata"></video>`
+          ? `<video data-src="${esc(m.url)}" muted playsinline preload="none"></video>`
           : `<img src="${esc(m.url)}" loading="lazy" alt="">`}</div>
         <div class="meta">
           <div class="nm" title="${esc(m.name)}">${esc(m.name)}</div>
@@ -2042,9 +2393,28 @@ async function loadMedia(){
           </div>
         </div>
       </div>`;
-    }).join('');
+    }).join('') + (ms.length > shown.length
+      ? `<div class="empty" style="grid-column:1/-1"><button class="ghost mini" onclick="_mediaShown += ${MEDIA_PAGE}; loadMedia()">再显示 ${Math.min(MEDIA_PAGE, ms.length - shown.length)} 个（共 ${ms.length} 个，已显示 ${shown.length}）</button></div>`
+      : '');
+    _observeMediaVideos();
     updateMediaSelectionUI();
   }catch(e){ $('mediaGrid').innerHTML = `<div class="empty">加载失败：${esc(e.message)}</div>`; }
+}
+const MEDIA_PAGE = 60;
+let _mediaShown = MEDIA_PAGE;
+let _mediaObserver = null;
+function _observeMediaVideos(){
+  const vids = document.querySelectorAll('#mediaGrid video[data-src]');
+  if (!('IntersectionObserver' in window)) { vids.forEach(v => { v.preload = 'metadata'; v.src = v.dataset.src; v.removeAttribute('data-src'); }); return; }
+  if (_mediaObserver) _mediaObserver.disconnect();
+  _mediaObserver = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      const v = en.target; _mediaObserver.unobserve(v);
+      v.preload = 'metadata'; v.src = v.dataset.src; v.removeAttribute('data-src');
+    });
+  }, { rootMargin: '200px' });
+  vids.forEach(v => _mediaObserver.observe(v));
 }
 
 /* ================= 在线测试 ================= */
@@ -2123,134 +2493,131 @@ async function runVideo(){
   }
 }
 
-/* ================= 官方仓库实时更新检测、弹窗通知与一键升级 ================= */
-let _notifiedSha = localStorage.getItem('muse2api_notified_sha') || '';
-let _dismissedSha = localStorage.getItem('muse2api_dismissed_sha') || '';
-let _lastRepoStatus = null;
+/* ================= Muse 网络设置（只读刷新不触发探测） ================= */
+let networkState = null;
+let networkAutoChecked = false;
+let networkDirty = false;
+let networkBusy = false;
+let networkEpoch = 0;
+let networkRead = 0;
 
-function toggleRepoPanel(){
-  const el = $('repoPanel');
-  if (!el) return;
-  const show = el.style.display === 'none';
-  el.style.display = show ? 'block' : 'none';
-  if (show) loadRepoStatus(false);
+function networkProxyDisplay(value){
+  if (!value) return '';
+  try {
+    const url = new URL(value);
+    if (!['http:', 'https:', 'socks4:', 'socks5:'].includes(url.protocol)) return '未知代理';
+    url.username = ''; url.password = '';
+    return url.href;
+  } catch (_) { return '未知代理'; }
 }
-
-function dismissUpdateBanner(){
-  if (_lastRepoStatus && _lastRepoStatus.remote_sha){
-    _dismissedSha = _lastRepoStatus.remote_sha;
-    localStorage.setItem('muse2api_dismissed_sha', _dismissedSha);
+function networkEdited(){
+  networkDirty = !networkState || $('networkProxy').value.trim() !== (networkState.proxy_url || '') || $('networkPolicy').value !== (networkState.cn_policy || 'warn');
+  $('networkMessage').textContent = networkDirty ? '有未保存的修改；检测使用当前已生效的 Muse 浏览器配置。' : '';
+}
+function networkControls(){
+  $('networkProxy').disabled = networkBusy || !networkState;
+  $('networkPolicy').disabled = networkBusy || !networkState;
+  $('networkSave').disabled = networkBusy || !networkState;
+  $('networkCheck').disabled = networkBusy;
+}
+function renderNetwork(data){
+  networkState = data;
+  if (!networkDirty){
+    $('networkProxy').value = data.proxy_url || '';
+    $('networkPolicy').value = data.cn_policy === 'block_cn' ? 'block_cn' : 'warn';
   }
-  $('updateBanner').classList.remove('show');
+  const egress = data.egress || {}, browser = data.browser || {};
+  const country = String(egress.country || '').toUpperCase();
+  const checked = Number(egress.checked_at);
+  const fresh = checked > 0 && checked <= Date.now()/1000 + 60 && Date.now()/1000 - checked <= 300;
+  const known = !!egress.ip && /^[A-Z]{2}$/.test(country) && fresh;
+  const risk = country === 'CN' && !!egress.ip;
+  $('networkBanner').className = 'network-banner' + (risk ? ' risk' : known ? ' safe' : '');
+  $('networkBannerText').textContent = risk
+    ? '当前出口是中国大陆 IP，Muse 账号有被限制的风险，请检查 VPN 是否生效'
+    : known ? `访问环境安全 · 出口 IP ${egress.ip} · 国家 ${country}` : '网络出口：无法确认（不影响生成）';
+  if (risk) $('networkSettings').open = true;  // never hide a real warning in the folded panel
+  $('networkCheckTime').textContent = (checked > 0 ? '最近检测：' + new Date(checked * 1000).toLocaleString() + (fresh ? '。' : '（结果已过期，请重新检测）。') : '尚未检测。') + '通过 Muse 浏览器检测出口，结果最多缓存 5 分钟。';
+  const configured = data.proxy_url ? '已启用 Muse 浏览器专用代理：' + networkProxyDisplay(data.proxy_url) : '未启用 Muse 浏览器专用代理（仍可能经过系统 VPN）';
+  const active = !browser.running ? 'Muse 浏览器未运行，当前尚未生效' : browser.active_proxy == null ? '当前浏览器代理状态未知' : browser.active_proxy ? '当前浏览器正在使用：' + networkProxyDisplay(browser.active_proxy) : '当前浏览器未使用专用代理';
+  $('networkProxyState').textContent = configured + '；' + active + '。';
+  $('networkRestart').textContent = (browser.pending_restart ? '代理变更待生效。' : '') + '保存代理后，现有 Muse 浏览器需由你自行重启池子后才生效；此处不会自动重启。';
+  networkControls();
 }
-
-async function loadRepoStatus(force){
-  return; // 在线升级已关闭：它会用原作者仓库覆盖本地修改
-  try{
-    let s = await api('/admin/update/check' + (force ? '?force=true' : ''));
-    // 若服务端网络无法直连 GitHub API，则由用户浏览器端直接请求 GitHub API 兜底检测
-    if (!s.remote_sha){
-      try{
-        const gr = await fetch('https://api.github.com/repos/czg86389-hub/muse2api/commits?sha=main&per_page=5');
-        if (gr.ok){
-          const commits = await gr.json();
-          if (Array.isArray(commits) && commits.length){
-            s.remote_sha = (commits[0].sha || '').slice(0, 7);
-            s.remote_msg = ((commits[0].commit || {}).message || '').split('\n')[0];
-            s.recent_commits = commits.map(c => ({
-              sha: (c.sha || '').slice(0, 7),
-              message: ((c.commit || {}).message || '').split('\n')[0],
-              date: ((c.commit || {}).committer || {}).date || '',
-              url: c.html_url || 'https://github.com/czg86389-hub/muse2api'
-            }));
-            if (s.local_sha && s.remote_sha && s.local_sha !== s.remote_sha){
-              s.has_update = true;
-              s.up_to_date = false;
-            }
-          }
-        }
-      }catch(_){}
+async function loadNetwork(){
+  if (networkBusy) return;
+  const epoch = networkEpoch, read = ++networkRead;
+  try {
+    const data = await api('/admin/network');
+    if (epoch !== networkEpoch || read !== networkRead) return;
+    renderNetwork(data);
+    if (!networkAutoChecked && data.browser?.running){
+      networkAutoChecked = true;
+      const checked = await api('/admin/network/check?existing_only=true', {method:'POST'});
+      if (epoch === networkEpoch && read === networkRead) renderNetwork(checked);
     }
-    _lastRepoStatus = s;
-    const badge = $('repoBadge');
-    const topBtn = $('btnRepoTop');
-    const topTxt = $('repoTopTxt');
-    const desc = $('repoStatusDesc');
-    const box = $('repoCommitsBox');
-    const banner = $('updateBanner');
-    const lVer = 'v' + (s.local_version || '1.5.0');
-    const rVer = 'v' + (s.remote_version || s.local_version || '1.5.0');
-
-    if (s.has_update){
-      badge.className = 'badge warn';
-      badge.textContent = `🔔 发现新版本 ${rVer} (${s.remote_sha || 'latest'})`;
-      topBtn.classList.add('updpill-alert');
-      topBtn.innerHTML = `🔔 <span id="repoTopTxt">发现新更新 (${esc(s.remote_sha || rVer)})</span>`;
-      $('updBannerVer').textContent = `${lVer} (${s.local_sha || '旧版'}) → ${rVer} (${s.remote_sha || '最新'})`;
-      $('updBannerMsg').innerHTML = `最新仓库提交：<b>${esc(s.remote_msg || '性能优化与功能更新')}</b> · 点击右侧「⚡ 一键在线升级并重启」即可自动拉取更新（保留本地配置与账号数据）。`;
-      if (_dismissedSha !== s.remote_sha){
-        banner.classList.add('show');
-      }
-      if (_notifiedSha !== s.remote_sha && s.remote_sha){
-        _notifiedSha = s.remote_sha;
-        localStorage.setItem('muse2api_notified_sha', _notifiedSha);
-        toast(`🔔 官方仓库发布了新更新 (${s.remote_sha})：${s.remote_msg || '点击顶部一键升级'}`, 'warn');
-      }
-    } else {
-      badge.className = 'badge ok';
-      badge.textContent = `✓ 已是最新 ${lVer} (${s.local_sha || 'main'})`;
-      topBtn.classList.remove('updpill-alert');
-      topBtn.innerHTML = `📦 <span id="repoTopTxt">${esc(lVer)} · 已是最新</span>`;
-      banner.classList.remove('show');
-    }
-
-    desc.innerHTML = `当前已部署版本：<code>${esc(lVer)}</code>（Commit: <code>${esc(s.local_sha || '—')}</code>） · ` +
-      `GitHub 官方仓库最新：<code>${esc(rVer)}</code>（Commit: <code>${esc(s.remote_sha || '—')}</code> <span>${esc(s.remote_msg || '')}</span>）`;
-
-    let html = '';
-    const highlights = (LANG === 'en' && Array.isArray(s.highlights_en) && s.highlights_en.length) ? s.highlights_en : s.highlights;
-    if (Array.isArray(highlights) && highlights.length){
-      html += `<div style="margin-bottom:8px"><b style="color:var(--text)">✨ 当前版本核心特性 (${esc(rVer)})：</b><ul style="margin:4px 0 0 18px;padding:0;color:var(--muted)">` +
-        highlights.map(h => `<li>${esc(h)}</li>`).join('') + `</ul></div>`;
-    }
-    if (Array.isArray(s.recent_commits) && s.recent_commits.length){
-      html += `<div><b style="color:var(--text)">📜 官方仓库最近提交动态：</b><div style="margin-top:5px;display:flex;flex-direction:column;gap:4px">` +
-        s.recent_commits.slice(0, 5).map(c =>
-          `<div style="display:flex;gap:8px;align-items:center"><a href="${esc(c.url)}" target="_blank" class="mono" style="color:var(--accent)">[${esc(c.sha)}]</a><span>${esc(c.message)}</span><span class="mono" style="margin-left:auto">${esc((c.date||'').replace('T',' ').replace('Z',''))}</span></div>`
-        ).join('') + `</div></div>`;
-    }
-    if (box) box.innerHTML = html || '<span style="color:var(--muted)">暂无提交记录</span>';
-    if (force) toast(s.has_update ? '🔔 检测到新版本更新！' : '✓ 当前已是官方仓库最新版本', s.has_update ? 'warn' : 'ok');
-  }catch(e){
-    if ($('repoBadge')) { $('repoBadge').className = 'badge mute'; $('repoBadge').textContent = '待鉴权'; }
+  } catch (_) {
+    if (epoch !== networkEpoch || read !== networkRead) return;
+    $('networkBanner').className = 'network-banner';
+    $('networkBannerText').textContent = '网络出口：无法确认（不影响生成）';
+    $('networkCheckTime').textContent = '状态读取失败，请确认 API Key 和服务状态。通过 Muse 浏览器检测出口，结果最多缓存 5 分钟。';
+    $('networkProxyState').textContent = '无法读取当前代理状态。';
   }
 }
-
-async function upgradeNow(){
-  if (!confirm('确定立即从 GitHub 官方仓库 (czg86389-hub/muse2api) 拉取最新代码并自动重启服务吗？\n\n（注：本地 .env 密钥、账号池 Cookie 和已生成的媒体文件均会自动保留，不受任何影响）')) return;
-  const btn1 = $('btnRepoPull'), btn2 = $('btnBannerUpgrade');
-  if (btn1) { btn1.disabled = true; btn1.innerHTML = '<span class="spin"></span>正在在线更新…'; }
-  if (btn2) { btn2.disabled = true; btn2.innerHTML = '<span class="spin"></span>正在在线更新…'; }
-  try{
-    const r = await api('/admin/update/upgrade', {method: 'POST', body: JSON.stringify({restart: true})});
-    toast('✓ ' + (r.message || '更新完成') + '，服务正在重启，就绪后将自动刷新页面…', 'ok');
-    $('updateBanner').classList.remove('show');
-    let tries = 0;
-    const waitReady = async () => {
-      tries++;
-      try{
-        const hr = await fetch('/healthz?t=' + Date.now(), {cache: 'no-store'});
-        if (hr.ok) { location.reload(); return; }
-      }catch(_){}
-      if (tries < 20) setTimeout(waitReady, 1000);
-      else location.reload();
-    };
-    setTimeout(waitReady, 2500);
-  }catch(e){
-    toast('在线更新失败：' + e.message, 'bad');
-    if (btn1) { btn1.disabled = false; btn1.textContent = '⚡ 一键从 GitHub 在线更新并重启'; }
-    if (btn2) { btn2.disabled = false; btn2.textContent = '⚡ 一键在线升级并重启'; }
+async function saveNetwork(){
+  if (networkBusy || !networkState) return;
+  const proxy = $('networkProxy').value.trim();
+  if (proxy){
+    try {
+      const url = new URL(proxy);
+      if (url.username || url.password || proxy.includes('@')) throw new Error('credentials');
+      if (!['http:', 'https:', 'socks4:', 'socks5:'].includes(url.protocol) || !url.hostname || /\s/.test(proxy) || !/^[a-z0-9]+:\/\/(?:\[[^\]]+\]|[^:/?#]+):[0-9]+\/?$/i.test(proxy) || url.search || url.hash || (url.pathname && url.pathname !== '/')) throw new Error('format');
+    } catch (_) {
+      $('networkMessage').textContent = '代理地址无效或含账号密码；请使用无鉴权本机代理，例如 http://127.0.0.1:7890。';
+      return;
+    }
   }
+  networkBusy = true; ++networkEpoch; networkControls();
+  $('networkMessage').textContent = '正在保存网络设置…';
+  try {
+    const data = await api('/admin/network', {method:'PUT', body:JSON.stringify({proxy_url:proxy, cn_policy:$('networkPolicy').value})});
+    networkDirty = false;
+    renderNetwork(data);
+    $('networkMessage').textContent = '网络设置已保存。现有 Muse 浏览器的代理变更需由你自行重启池子后生效。';
+  } catch (_) {
+    $('networkMessage').textContent = '网络设置保存失败，请检查 API Key、代理地址及服务状态后重试。';
+  } finally { networkBusy = false; networkControls(); }
+}
+/* 0.23.1: new-interface proxy (HTTP only, saved into the protocol service's config) */
+async function loadProtocolProxy(){
+  try {
+    const d = await api('/admin/protocol/proxy');
+    if (!d.configured){ $('protocolProxy').disabled = true; $('protocolProxySave').disabled = true; $('protocolProxyMessage').textContent = '这个安装没有新接口服务。'; return; }
+    if (document.activeElement !== $('protocolProxy')) $('protocolProxy').value = (d.proxy || '').replace(/^http:\/\//, '');
+  } catch (_) { /* keep the field as is */ }
+}
+async function saveProtocolProxy(){
+  const v = $('protocolProxy').value.trim();
+  $('protocolProxyMessage').textContent = '正在保存…';
+  try {
+    await api('/admin/protocol/proxy', {method:'PUT', body:JSON.stringify({proxy: v})});
+    $('protocolProxyMessage').textContent = v ? '已保存，下一个新接口任务就用这个代理（连不上时仍会自动试其他方式）。' : '已清空，新接口自动找 VPN。';
+  } catch (e) { $('protocolProxyMessage').textContent = '保存失败：' + (e && e.message ? e.message : '请检查格式，例如 127.0.0.1:7890'); }
+}
+async function checkNetwork(){
+  if (networkBusy) return;
+  networkBusy = true; ++networkEpoch; networkControls();
+  $('networkMessage').textContent = '正在通过 Muse 浏览器检测当前实际出口…' + (networkDirty ? '未保存的设置不会用于本次检测。' : '');
+  try {
+    const data = await api('/admin/network/check?force=true', {method:'POST'});
+    renderNetwork(data);
+    $('networkMessage').textContent = '已更新 Muse 浏览器出口检测结果。' + (networkDirty ? '仍有未保存的修改；本次检测使用当前已生效配置。' : '') + (data.browser && data.browser.pending_restart ? '代理变更尚未生效，请自行重启池子后再检测。' : '');
+  } catch (_) {
+    $('networkBanner').className = 'network-banner';
+    $('networkBannerText').textContent = '网络出口：无法确认（不影响生成）';
+    $('networkCheckTime').textContent = '本次检测失败。通过 Muse 浏览器检测出口，结果最多缓存 5 分钟。';
+    $('networkMessage').textContent = '出口检测失败，请检查 API Key、Muse 浏览器及网络后重试。' + (networkDirty ? '未保存的修改已保留。' : '');
+  } finally { networkBusy = false; networkControls(); }
 }
 
 /* ================= 总览刷新 ================= */
@@ -2262,6 +2629,9 @@ async function loadStatus(){
     $('pBr').className = 'pill ' + (d.browser_running ? 'on' : 'off');
     $('pBr').innerHTML = `<span class="led"></span>浏览器 <b>${d.browser_running ? '运行中' : '空闲'}</b>`;
     $('sMedia').textContent = d.media_count ?? 0;
+    const select = $('accountConcurrency');
+    if (document.activeElement !== select) select.value = String(d.scheduling?.account_concurrency || 1);
+    $('browserLocation').textContent = d.browser?.available ? '浏览器：' + d.browser.executable : '没找到浏览器。去装 Chrome，装完直接重试。';
     if (d.base_url){ $('dBase').textContent = d.base_url; $('inBase').value = d.base_url; }
   }catch(e){
     if (authOK === false){
@@ -2274,7 +2644,7 @@ async function loadStatus(){
   }
 }
 
-function refreshAll(){ loadStatus(); loadPool(); loadApikey(); loadRepoStatus(false); }
+function refreshAll(){ loadStatus(); loadPool(); loadApikey(); loadNetwork(); loadProtocolProxy(); }
 
 refreshAll();
 setInterval(() => {
@@ -2282,7 +2652,8 @@ setInterval(() => {
   if ($('tab-tasks').classList.contains('active')) loadTasks();
 }, 8000);
 setInterval(() => {
-  loadRepoStatus(false);
+  loadNetwork();
+  loadProtocolProxy();
 }, 60000);
 </script>
 </body>

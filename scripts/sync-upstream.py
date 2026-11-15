@@ -1,17 +1,19 @@
-"""Apply the verified macOS upstream refresh inside the staged application."""
-import hashlib, os, zipfile
+"""Install the checksum-pinned complete macOS runtime into a staged application."""
+import hashlib, os, zipfile, tempfile, subprocess, shutil
 from pathlib import Path
-archive=Path(os.environ['MUSE_UPSTREAM_ZIP'])
-expected='56484080cbf41c703c187190fb0db3d85692d64ff2b0b5fc1ecc0c699026744a'
-assert hashlib.sha256(archive.read_bytes()).hexdigest()==expected, 'Upstream ZIP checksum mismatch'
+archive=Path(os.environ['MUSE_UPSTREAM_ZIP']).resolve()
+expected='aea3247497f5c34a83ce54634342afcfc6b85936d4cf741d4fd4714c64758540'
+assert hashlib.file_digest(archive.open('rb'),'sha256').hexdigest()==expected if hasattr(hashlib,'file_digest') else hashlib.sha256(archive.read_bytes()).hexdigest()==expected, 'Upstream ZIP checksum mismatch'
 root=Path(os.environ['MUSE_APP'])/'Contents/Resources/Runtime'
-paths=['BUILD.json','agent/agent.jsc','pool/_internal/av-14.2.0.dist-info/__pycache__/AUTHORS.cpython-312.pyc','pool/_internal/base_library.zip','pool/_internal/doubao_provider.cpython-312-darwin.so','services/license.jsc','services/merge.jsc','services/web.jsc']
-with zipfile.ZipFile(archive) as z:
- prefix='MuseCanvas-0.21.2-mac-arm64/'
- manifest=z.read(prefix+'MANIFEST.sha256')
- for path in paths:
-  target=root/path
-  assert target.is_file() and not target.is_symlink(), path
-  target.write_bytes(z.read(prefix+path))
- (root/'UPSTREAM-MANIFEST.sha256').write_bytes(manifest)
-print('Verified macOS refresh applied:',len(paths),'files')
+assert root.is_dir() and not root.is_symlink()
+with tempfile.TemporaryDirectory(prefix='muse-upstream-') as tmp:
+ subprocess.run(['ditto','-x','-k',str(archive),tmp],check=True)
+ source=Path(tmp)/'MuseCanvas-0.23.1-mac-arm64'
+ assert (source/'protocol/MuseProtocol').is_file()
+ # Local instance location must survive, but never copy user state from a download.
+ instance=(root/'instance.json').read_bytes() if (root/'instance.json').is_file() else None
+ shutil.rmtree(root)
+ shutil.copytree(source,root,symlinks=True)
+ shutil.copy2(root/'MANIFEST.sha256',root/'UPSTREAM-MANIFEST.sha256')
+ if instance is not None:(root/'instance.json').write_bytes(instance)
+print('Verified complete macOS 0.23.1 runtime installed into stage')

@@ -214,7 +214,7 @@ final class Desktop: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUI
     @objc func dataFolder(){ NSWorkspace.shared.open(support) }
     @objc func about(){
         let version = Bundle.main.object(forInfoDictionaryKey:"CFBundleShortVersionString") as? String ?? ""
-        let a=NSAlert();a.messageText="Muse Infinite Desktop " + version;a.informativeText="基于本机 MuseCanvas 0.21.2。独立 macOS 窗口，保留画布、生成、素材、提示词、账号管理与导出。\n\n浏览器旧作品请在原浏览器导出后导入此应用。退出窗口不会中断后台生成任务。\n\n第三方组件版权及许可证保留在运行组件目录。";a.runModal()
+        let a=NSAlert();a.messageText="Muse Infinite Desktop " + version;a.informativeText="基于本机 MuseCanvas 0.23.1。独立 macOS 窗口，保留画布、生成、素材、提示词、账号管理与导出。\n\n浏览器旧作品请在原浏览器导出后导入此应用。退出窗口不会中断后台生成任务。\n\n第三方组件版权及许可证保留在运行组件目录。";a.runModal()
     }
     @objc func quit(){ NSApp.terminate(nil) }
     func applicationShouldTerminateAfterLastWindowClosed(_ sender:NSApplication)->Bool { true }

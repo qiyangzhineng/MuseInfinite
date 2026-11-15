@@ -49,17 +49,17 @@ async function addAccount(fromManual) {
 
 function MIAccountActions(account) {
   const button = (action, title, danger = false) => `<button class="${danger ? 'danger' : 'ghost'} mini" data-account-action="${action}" data-id="${esc(account.id)}" data-label="${esc(account.label)}" data-enabled="${account.enabled ? 'false' : 'true'}">${title}</button>`;
-  return `<div class="acts">${button('test', '测试')}${button('quota', '查额度')}<details class="mi-row-menu"><summary>更多</summary><div>${button('keepalive', '刷新会话')}${button('toggle', account.enabled ? '禁用' : '启用')}${button('rename', '改名')}${button('cookies', '更新 Cookie')}${button('delete', '删除', true)}</div></details></div>`;
+  return `<div class="acts">${button('test', '测试')}${button('quota', '查额度')}${button('protocol', '同步新接口')}<details class="mi-row-menu"><summary>更多</summary><div>${button('keepalive', '刷新会话')}${button('view', '打开查看')}${button('identity', '读取身份')}${button('toggle', account.enabled ? '禁用' : '启用')}${button('rename', '改名')}${button('cookies', '更新 Cookie')}${button('delete', '删除', true)}</div></details></div>`;
 }
 
 document.getElementById('poolBody').addEventListener('click', async event => {
   const button = event.target.closest('[data-account-action]');
   if (!button || button.disabled) return;
   const {accountAction:action, id, label, enabled} = button.dataset;
-  const actions = {test:()=>testAcc(id),quota:()=>queryQuota(id,button),keepalive:()=>keepaliveOne(id),toggle:()=>toggleAcc(id,enabled==='true'),rename:()=>renameAcc(id,label),cookies:()=>updateCookies(id),delete:()=>delAcc(id,label)};
+  const actions = {protocol:()=>syncProtocol(id,button),view:()=>openAccountView(id,button),identity:()=>refreshIdentity(id),test:()=>testAcc(id),quota:()=>queryQuota(id,button),keepalive:()=>keepaliveOne(id),toggle:()=>toggleAcc(id,enabled==='true'),rename:()=>renameAcc(id,label),cookies:()=>updateCookies(id),delete:()=>delAcc(id,label)};
   if (!actions[action] || miAccountPending.has(id)) return;
   miAccountPending.add(id);
-  const row=button.closest('tr'), siblings=row?[...row.querySelectorAll('[data-account-action]')]:[button];
+  const row=button.closest('[data-account-id]'), siblings=row?[...row.querySelectorAll('[data-account-action]')]:[button];
   const title=button.textContent;
   siblings.forEach(item=>item.disabled=true);button.textContent='处理中…';
   try { await actions[action](); } catch { toast('操作未完成，请刷新账号状态后重试。', 'warn'); } finally { miAccountPending.delete(id);siblings.forEach(item=>item.disabled=false);button.textContent=title; }

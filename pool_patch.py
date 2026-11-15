@@ -4,6 +4,7 @@ s=(Path(__file__).resolve().parent/'upstream/admin.html').read_text()
 s=re.sub(r'<div class="banner"[^>]*>\s*<div style="display:flex;gap:12px;align-items:center">.*?</a>\s*</div>', '',s,flags=re.S)
 s=re.sub(r'<a\b[^>]*href="https://ai\.fylmlgsb\.xyz[^"]*"[^>]*>.*?</a>', '',s,flags=re.S)
 s=re.sub(r'<small>by <b[^>]*>螺旋通天屁</b></small>', '',s)
+s=s.replace('螺旋池 · 螺旋通天屁','Muse Infinite · 账号管理').replace('还没有账号。去「获取 Cookie」页签按三步导入一个','还没有连接账号，请前往「连接账号」选择登录方式。')
 s=re.sub(r'<footer\b[^>]*>.*?</footer>','',s,flags=re.S)
 s=s.replace('Muse 流量池 · 螺旋通天屁','Muse Infinite · 账号管理').replace('</span>Muse 流量池','</span>Muse Infinite · 账号')
 for text,label in [('其他方式：手动粘贴 Cookie 导入','高级 · 手动导入账号'),('接入信息 下游项目','高级 · 接口接入信息')]:
@@ -37,10 +38,10 @@ s=s.replace('管理页本身登录用的 Key 在页面右上角填写并点保�
 # Replace account row actions with delegated handlers: labels may contain quotes.
 start=s.index('async function loadPool()')
 end=s.index('async function addAccount(',start)
-section=s[start:end].replace('return `<tr>', 'return `<tr data-account-id="${esc(a.id)}">')
-a=section.index('<td><div class="acts">')
-b=section.index('</div></td>',a)+len('</div></td>')
-section=section[:a]+'<td>${MIAccountActions(a)}</td>'+section[b:]
+section=s[start:end].replace('return `<div class="acc-card ${cls}">', 'return `<div class="acc-card ${cls}" data-account-id="${esc(a.id)}">')
+a=section.index('<div class="acc-acts">')
+b=section.index('</details>',a)+len('</details>')
+section=section[:a]+'<div class="acc-acts">${MIAccountActions(a)}'+section[b:]
 s=s[:start]+section+s[end:]
 s=s.replace("st.innerHTML = '✅ 已添加账号「' + cur.label", "st.innerHTML = '✅ 已添加账号「' + esc(cur.label)")
 s=s.replace("st.innerHTML = '⚠️ ' + (cur.error || '没有导入成功');", "st.textContent = '⚠️ ' + (cur.error || '没有导入成功');")
@@ -62,8 +63,6 @@ s=s.replace('  return data;\n}', "  if (data === null && r.status !== 204) throw
 # Don't reset an open action menu or an in-progress import every eight seconds.
 s=s.replace('  loadStatus(); loadPool();\n  if', "  if (document.hidden) return;\n  loadStatus();\n  if ($('tab-pool').classList.contains('active') && !document.querySelector('.mi-row-menu[open]') && !miImportBusy && !miAccountPending.size) loadPool();\n  if")
 # Disable the obsolete updater's action as well as its hidden check UI.
-a=s.index('async function upgradeNow(){');b=s.index('/* ================= 总览刷新',a)
-s=s[:a]+"function upgradeNow(){ toast('请通过 Muse Infinite 的私有 Release 安装新版本。', 'warn'); }\n\n"+s[b:]
 s=s.replace('</head>', '<style>'+ (base/'accounts.css').read_text()+'</style></head>')
 s=s.replace('</body>', '<script>'+(base/'account-logic.js').read_text()+(base/'account-hardening.js').read_text()+';const MI_COOKIE_GUIDE='+json.dumps((base/'cookie-guide.html').read_text())+';'+(base/'accounts.js').read_text()+'</script></body>')
 target=Path(os.environ.get('MUSE_ACCOUNT_OUTPUT', str(Path(os.environ.get('MUSE_APP', str(Path.home()/'Applications/Muse Infinite.app')))/'Contents/Resources/Runtime/pool/_internal/admin.html')))

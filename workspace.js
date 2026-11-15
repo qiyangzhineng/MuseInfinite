@@ -1,6 +1,6 @@
 function MIAccounts(){
  const frame=d.useRef(null),[attempt,setAttempt]=d.useState(0),[status,setStatus]=d.useState('loading');
- const url=d.useMemo(()=>{const u=new URL(b$t,location.href);u.searchParams.set('desktop','1');u.searchParams.set('parentOrigin',location.origin);return u},[]);
+ const url=d.useMemo(()=>{const u=new URL(window.__RUNTIME_CONFIG__?.POOL_ADMIN_URL||"http://127.0.0.1:18610/admin",location.href);u.searchParams.set('desktop','1');u.searchParams.set('parentOrigin',location.origin);return u},[]);
  const sync=()=>frame.current?.contentWindow?.postMessage({type:'muse:workspace-theme',dark:document.documentElement.classList.contains('dark')},url.origin);
  d.useEffect(()=>{
   const receive=e=>{if(e.source===frame.current?.contentWindow&&e.origin===url.origin&&e.data?.type==='muse:accounts-ready'){setStatus('ready')}};

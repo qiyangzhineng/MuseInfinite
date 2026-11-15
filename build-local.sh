@@ -20,13 +20,7 @@ trap cleanup EXIT
 ditto "$APP" "$STAGE"
 export MUSE_APP="$STAGE"
 if [ -n "${MUSE_UPSTREAM_ZIP:-}" ]; then python3 scripts/sync-upstream.py; fi
-node patch.cjs
-node experience.cjs
-node library_patch.cjs
-node workspace.cjs
-node polish.cjs
-node reliability.cjs
-cp desktop.css web/desktop.css
+npm run build:web
 python3 pool_patch.py
 node scripts/verify-build.cjs "$STAGE/Contents/Resources/Runtime/pool/_internal/admin.html"
 npm test

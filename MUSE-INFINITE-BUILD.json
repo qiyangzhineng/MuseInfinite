@@ -1,14 +1,14 @@
 {
   "product": "Muse Infinite",
-  "version": "1.0.7",
-  "upstream": "MuseCanvas 0.21.2",
-  "date": "2026-11-14",
+  "version": "1.1.0",
+  "upstream": "MuseCanvas 0.23.1",
+  "date": "2026-11-15",
   "target": "macOS arm64",
   "templates": 40,
   "signature": "local ad-hoc",
   "notes": "Local desktop customization. Original backend dependencies and licenses retained.",
   "changes": [
-    "Sync refreshed upstream macOS 0.21.2 Agent, Doubao provider and local services; preserve customized frontend"
+    "Full macOS 0.23.1 runtime, direct Muse protocol service, canvas backups, merge and continuation improvements; preserve Muse Infinite UI and Cookie account management"
   ],
-  "upstreamArchiveSHA256": "56484080cbf41c703c187190fb0db3d85692d64ff2b0b5fc1ecc0c699026744a"
+  "upstreamArchiveSHA256": "aea3247497f5c34a83ce54634342afcfc6b85936d4cf741d4fd4714c64758540"
 }

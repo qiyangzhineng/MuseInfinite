@@ -50,12 +50,12 @@
  const hint=list.querySelector('[data-i18n="keepalive-hint"]');hint.removeAttribute('data-i18n');hint.textContent='账号会在后台定期刷新会话。状态异常或过期时，请重新登录。';
  document.getElementById('btnKeepaliveAll').textContent='刷新全部会话';
  document.getElementById('keepaliveBadge').style.display='none';
- list.querySelector('.tblwrap').insertAdjacentHTML('beforebegin','<div class="mi-account-filter"><input id="mi-account-search" placeholder="搜索账号名称或 ID" aria-label="搜索账号"><select id="mi-account-status" aria-label="筛选账号状态"><option value="all">全部状态</option><option value="ok">可用</option><option value="bad">需要处理</option><option value="off">已禁用</option></select><button class="ghost" onclick="loadPool()">刷新列表</button></div>');
+ document.getElementById('poolBody').insertAdjacentHTML('beforebegin','<div class="mi-account-filter"><input id="mi-account-search" placeholder="搜索账号名称或 ID" aria-label="搜索账号"><select id="mi-account-status" aria-label="筛选账号状态"><option value="all">全部状态</option><option value="ok">可用</option><option value="bad">需要处理</option><option value="off">已禁用</option></select><button class="ghost" onclick="loadPool()">刷新列表</button></div>');
  const filter=()=>{
   const q=document.getElementById('mi-account-search').value.trim().toLowerCase(),s=document.getElementById('mi-account-status').value;
   let shown=0,total=0;
-  document.querySelectorAll('#poolBody > tr').forEach(row=>{
-   if(row.children.length<2)return;
+  document.querySelectorAll('#poolBody > [data-account-id]' ).forEach(row=>{
+
    total++;const account=accounts.find(a=>String(a.id)===row.dataset.accountId);
    const match=account&&(!q||[account.label,account.id].join(' ').toLowerCase().includes(q));
    const status=account&&(s==='all'||MIAccountState(account,window.__restricted||{})===s);

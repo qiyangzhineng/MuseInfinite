@@ -1,6 +1,6 @@
 # Muse Infinite
 
-私有 macOS 创作桌面项目，基于 MuseCanvas 0.21.2 的本机定制版。当前版本 **1.0.7**，适用于 Apple Silicon。
+私有 macOS 创作桌面项目，基于 MuseCanvas 0.23.1 的本机定制版。当前版本 **1.1.0**，适用于 Apple Silicon。
 
 ## 功能
 
@@ -12,7 +12,7 @@
 
 ## 安装
 
-从本私有仓库的 Releases 下载 `Muse-Infinite-1.0.7-mac-arm64.dmg`，校验对应 SHA-256 后安装。安装包使用本地临时签名，未进行 Apple 公证。
+从本私有仓库的 Releases 下载 `Muse-Infinite-1.1.0-mac-arm64.dmg`，校验对应 SHA-256 后安装。安装包使用本地临时签名，未进行 Apple 公证。
 
 安装包较大，作为 Release 附件保存，不提交到 Git 历史。账号、Cookie、密钥、用户作品和运行日志不属于项目内容。
 
@@ -55,4 +55,8 @@
 
 本仓库保存的是原生容器与前端定制工程，并非原后端完整源码。后端编译组件与其原有许可证保留在 Release 安装包中；不改变或重新授予第三方组件的许可。参考图及案例来源见模板详情。此项目按私有仓库保存。
 
-上游同步：1.0.7 合并官方 Mac 0.21.2 重新打包后的8个变动文件。Windows 0.21.3 浏览器探测不适用于Mac。重新同步可设置 MUSE_UPSTREAM_ZIP 指向已校验的官方Mac安装包再运行 build-local.sh。
+上游同步：1.1.0 合并官方 Mac 0.21.2 重新打包后的8个变动文件。Windows 0.21.3 浏览器探测不适用于Mac。重新同步可设置 MUSE_UPSTREAM_ZIP 指向已校验的官方Mac安装包再运行 build-local.sh。
+
+本次完整同步详见 RELEASE_NOTES.md 与界面检查记录.txt。构建前端会校验上游重命名后的引用绑定保持不变。
+
+升级旧安装到 1.1.0 时，运行 `MUSE_UPSTREAM_ZIP=/绝对路径/MuseCanvas-0.23.1-mac-arm64.zip bash build-local.sh`。脚本核对完整包 SHA-256，并保留旧应用备份。
