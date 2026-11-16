@@ -17,12 +17,12 @@
  const explanation=doubao.querySelector('h3 + div');
  const more=document.createElement('details');more.className='mi-provider-help';more.innerHTML='<summary>渠道能力与使用限制</summary>';explanation.before(more);more.append(explanation);
  doubao.querySelector('h3').insertAdjacentHTML('afterend','<p class="hint">连接你自己的豆包账号，查看登录状态后选择对应模型。</p>');
- connect.append(doubao);
+ const optional=document.createElement('details');optional.className='mi-fold mi-optional-provider';optional.innerHTML='<summary>其他生成渠道 · 豆包（可选）</summary><p class="hint">使用 Muse 制作图片或视频，无需在这里额外登录。</p>';optional.append(doubao);connect.append(optional);
  pool.querySelectorAll(':scope > .mi-fold').forEach(el=>advanced.append(el));
  const cookiePanel=document.getElementById('newCookie').closest('.mi-fold');
  cookiePanel.open=true;cookiePanel.classList.add('mi-cookie-panel');cookiePanel.querySelector('summary').hidden=true;cookiePanel.hidden=true;
  cookiePanel.querySelector('h3').textContent='使用 Cookie 连接 Muse';
- connect.insertBefore(cookiePanel,doubao);
+ connect.insertBefore(cookiePanel,optional);
  login.insertAdjacentHTML('beforebegin','<div class="mi-login-methods" role="group" aria-label="Muse 登录方式"><button class="selected" data-method="browser" onclick="miLoginMode(\'browser\')">浏览器登录</button><button data-method="cookie" onclick="miLoginMode(\'cookie\')">Cookie 登录</button><button data-method="batch" onclick="miLoginMode(\'batch\')">批量 Cookie 导入</button></div>');
  cookiePanel.querySelector('.hint').removeAttribute('data-i18n');
  cookiePanel.querySelector('.hint').insertAdjacentHTML('afterend',MI_COOKIE_GUIDE);
@@ -38,6 +38,14 @@
   cookiePanel.querySelector('button.primary-lg').textContent=mode==='batch'?'批量导入账号':'导入并连接账号';
  };
  window.miLoginMode('browser');
+ // Keep help in context rather than sending the user into another tab.
+ const guideButton=cookiePanel.querySelector('.mi-cookie-help button');
+ guideButton.removeAttribute('onclick');guideButton.textContent='展开 Cookie 获取教程';
+ guideButton.onclick=()=>{const guide=cookiePanel.querySelector('details');if(guide){guide.open=true;guide.scrollIntoView({behavior:'smooth',block:'start'});guide.querySelector('summary')?.focus()}};
+ const back=document.createElement('button');back.className='ghost mi-back';back.textContent='← 返回账号总览';back.onclick=()=>goTab('pool');connect.prepend(back);
+ // Less frequent operational settings belong under Advanced, not between status and accounts.
+ for(const card of [...pool.querySelectorAll(':scope > .card')]){const title=card.querySelector('h3')?.textContent||'';if(/任务排队设置|参考任务成功率/.test(title)){const fold=document.createElement('details');fold.className='mi-fold';const summary=document.createElement('summary');summary.textContent=title;fold.append(summary,card);advanced.append(fold)}}
+
  const clearImportResult=()=>{if(!miImportBusy)document.getElementById('mi-import-result').hidden=true};
  document.getElementById('newCookie').addEventListener('input',clearImportResult);
  cookiePanel.querySelectorAll('button').forEach(button=>{if(button.textContent==='清空')button.addEventListener('click',clearImportResult)});

@@ -25,6 +25,14 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}heade
 s=s.replace("const body = (lines.length > 1)", "const body = (lines.length > 1 || (!fromManual && window.miImportMode === 'batch'))")
 s=s.replace("ckEl.value = ''; labelEl.value = '';", "ckEl.value = ''; labelEl.value = ''; if (r.count > 0) goTab('pool');")
 s=s.replace('生视频是异步任务，状态会从 queued → processing → succeeded / failed。','任务会依次显示：排队中 → 生成中 → 已完成或失败。失败时可查看原因。').replace('手动导入、接口密钥与诊断工具。日常创作无需修改。','管理本地连接、接口接入与诊断工具。账号登录请前往「连接账号」。').replace('所有已生成并落盘的图片 / 视频，可直接下载或把链接给下游项目使用。','查看本地生成的图片与视频，支持预览、下载和复制链接。收藏素材请使用顶部「素材」。')
+s=s.replace('新接口记录','图片与视频记录').replace('同步新接口','同步生成服务')
+# Task detail text stays complete and readable; preserve original protocol and record IDs.
+s=s.replace('协议线 18611','本机生成记录').replace('数据来自本机 18611（协议接口）的任务日志，只读显示。这里不含任何密钥。','查看图片与视频生成结果。展开提示词或失败详情可查看完整内容。')
+s=s.replace("x.kind === 'image' ? '图片' : '文生'", "x.kind === 'image' ? '图片' : '视频'")
+s=s.replace("esc((x.error || '').slice(0, 100))", "`<details class=\"mi-record-detail\"><summary>查看失败原因与处理建议</summary><p>${/NetworkUnavailable|proxy|网络/i.test(x.error||'')?'请检查系统代理和 Muse 连接，再回到原任务继续。':'请核对账号状态、额度及生成参数，再回到原任务重试。'}</p><pre>${esc(x.error || '')}</pre></details>`")
+s=s.replace("esc(x.agent_reply.slice(0, 80))", "esc(x.agent_reply)")
+s=s.replace('<span class="ellip" title="${esc(x.prompt || \'\')}">${esc((x.prompt || \'\').slice(0, 20))}</span>', '<details class="mi-record-detail"><summary>${esc((x.prompt || \'\').slice(0, 20)) || \'查看提示词\'}</summary><p>${esc(x.prompt || \'未记录提示词\')}</p></details>')
+s=s.replace('新接口（18611）没有读到：','生成记录暂时无法读取：').replace('（协议接口没运行时这是正常的）','，请确认本地服务已启动后刷新')
 s=s.replace('</head>',style+'</head>')
 base=Path(__file__).parent
 s=s.replace('<button class="active" data-t="pool">账号池</button>', '<button class="active" data-t="pool">账号总览</button><button data-t="connect">连接账号</button>')

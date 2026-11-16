@@ -1,0 +1,6 @@
+const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),acorn=require('acorn');
+test('video metadata edits preserve original video bytes and type',async()=>{
+ const source=fs.readFileSync(require('node:path').join(__dirname,'../web/assets/index-CA3nBMhf.js'),'utf8');const ast=acorn.parse(source,{ecmaVersion:'latest',sourceType:'module'});const component=ast.body.find(n=>n.type==='FunctionDeclaration'&&n.id.name==='v4t');let save;
+ function walk(n){if(!n||typeof n!=='object')return;if(n.type==='VariableDeclarator'&&n.id.name==='Y')save=n.init;for(const v of Object.values(n))if(Array.isArray(v))v.forEach(walk);else if(v&&typeof v==='object')walk(v)}walk(component);assert.ok(save);
+ const video={id:'video-1',kind:'video',data:{storageKey:'keep-this-video',mimeType:'video/mp4'},metadata:{source:'canvas'}};let result;const context={O:video,r:{validateFields:async()=>({kind:'video',title:'  更新标题 ',tags:['商品']})},c:(id,v)=>{result={id,...v}},l:()=>assert.fail('must update existing asset'),e:{success(){}},t:x=>x,N:()=>{}};await vm.runInNewContext('('+source.slice(save.start,save.end)+')()',context);assert.equal(result.kind,'video');assert.equal(result.data,video.data);assert.equal(result.title,'更新标题');assert.equal(result.id,'video-1');
+});
