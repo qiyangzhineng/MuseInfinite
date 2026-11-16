@@ -13,6 +13,7 @@ final class Desktop: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUI
     var downloads: [WKDownload] = []
     var startTimer: Timer?
     let proxyBridge = MuseProxyBridge()
+    let commerceBridge = CommerceBridge()
     var proxyTimer: Timer?
     var connecting = false
     var startLog: FileHandle?
@@ -55,6 +56,7 @@ final class Desktop: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUI
         add(nav,"快速操作",#selector(commands),"k")
         add(nav,"创作首页",#selector(home),"1")
         add(nav,"画布",#selector(canvas),"2")
+        add(nav,"电商成片",#selector(commerce),"9")
         add(nav,"账号管理",#selector(accounts),"3")
         add(nav,"图片创作",#selector(images),"4")
         add(nav,"视频创作",#selector(videos),"5")
@@ -86,6 +88,7 @@ final class Desktop: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUI
         let config = WKWebViewConfiguration()
         config.websiteDataStore = .default()
         config.userContentController.add(self, name:"museAppearance")
+        config.userContentController.add(self, name:"museCommerce")
         config.userContentController.addUserScript(WKUserScript(source:"""
         (()=>{const send=()=>window.webkit.messageHandlers.museAppearance.postMessage(document.documentElement.classList.contains('dark'));new MutationObserver(send).observe(document.documentElement,{attributes:true,attributeFilter:['class']});document.addEventListener('DOMContentLoaded',send);send()})();
         """,injectionTime:.atDocumentEnd,forMainFrameOnly:true))
@@ -111,6 +114,13 @@ final class Desktop: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUI
         return view
     }
     func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
+        if message.name == "museCommerce", message.frameInfo.isMainFrame,
+           let url=message.frameInfo.request.url, local(url), [base.port,18612].contains(url.port),
+           let route=message.body as? String {
+            if route == "/commerce" { commerce() }
+            else if ["/","/canvas","/templates","/accounts","/image","/video"].contains(route) { mainView.load(URLRequest(url:URL(string:route,relativeTo:base)!)) }
+            return
+        }
         guard message.name == "museAppearance", message.frameInfo.isMainFrame,
               let url = message.frameInfo.request.url, local(url), url.port == base.port,
               let dark = message.body as? Bool else { return }
@@ -205,6 +215,17 @@ final class Desktop: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUI
             if result as? Bool != true { self.mainView.load(URLRequest(url:URL(string:path,relativeTo:self.base)!)) }
         }
     }
+    @objc func commerce() {
+        syncGenerationProxy { [weak self] in
+            guard let self else { return }
+            self.commerceBridge.open(runtime:program,data:support.appendingPathComponent("data")) { [weak self] url in
+                guard let self else { return }
+                if let url { self.mainView.load(URLRequest(url:url)) }
+                else { self.fail("电商成片服务未能启动。请查看数据文件夹中的 commerce/service.log 后重试。") }
+            }
+        }
+    }
+    func applicationWillTerminate(_ notification: Notification) { commerceBridge.stop() }
     @objc func home(){ navigate("/") }
     @objc func canvas(){ navigate("/canvas") }
     @objc func images(){ navigate("/image") }
@@ -231,7 +252,7 @@ final class Desktop: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUI
     @objc func quit(){ NSApp.terminate(nil) }
     func applicationShouldTerminateAfterLastWindowClosed(_ sender:NSApplication)->Bool { true }
     func applicationShouldHandleReopen(_ sender:NSApplication,hasVisibleWindows flag:Bool)->Bool { windows.first?.makeKeyAndOrderFront(nil);return true }
-    func local(_ url:URL)->Bool { url.scheme == "http" && ["localhost","127.0.0.1"].contains(url.host ?? "") && [base.port,pool.port].contains(url.port) }
+    func local(_ url:URL)->Bool { url.scheme == "http" && ["localhost","127.0.0.1"].contains(url.host ?? "") && [base.port,pool.port,18612].contains(url.port) }
     func webView(_ webView:WKWebView,didFailProvisionalNavigation navigation:WKNavigation!,withError error:Error){
         let failure = error as NSError
         if let address = failure.userInfo[NSURLErrorFailingURLStringErrorKey] as? String,

@@ -1,14 +1,15 @@
 {
   "product": "Muse Infinite",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "upstream": "MuseCanvas 0.23.1",
   "date": "2026-11-16",
   "target": "macOS arm64",
-  "templates": 40,
+  "templates": 41,
   "signature": "local ad-hoc",
   "notes": "Local desktop customization. Original backend dependencies and licenses retained.",
   "changes": [
-    "Simplify built-in image and video model labels; preserve request identifiers and fallback choices"
+    "Add desktop commerce studio: product upload, editable three-shot storyboard, Muse image-to-video, captions, synthesized music, MP4 export",
+    "Persist task IDs and completed shots for pause/resume and restart recovery"
   ],
   "upstreamArchiveSHA256": "aea3247497f5c34a83ce54634342afcfc6b85936d4cf741d4fd4714c64758540"
 }

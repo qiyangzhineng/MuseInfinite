@@ -60,3 +60,22 @@
 本次完整同步详见 RELEASE_NOTES.md 与界面检查记录.txt。构建前端会校验上游重命名后的引用绑定保持不变。
 
 升级旧安装到 1.1.0 时，运行 `MUSE_UPSTREAM_ZIP=/绝对路径/MuseCanvas-0.23.1-mac-arm64.zip bash build-local.sh`。脚本核对完整包 SHA-256，并保留旧应用备份。
+
+## 电商成片（1.2.0）
+
+桌面导航「电商成片」或 `⌘9` 打开单页工作台。上传商品图后可填写名称、真实卖点、比例与音乐风格，自动准备三段 6 秒分镜。确认分镜后，后台顺序调用 Muse 图生视频，保存片段，合成字幕、原创合成轻音乐及转场，输出 18 秒 H.264/AAC MP4，可直接预览并下载。
+
+- `commerce/core.cjs`：分镜规则、字幕安全转义、音乐合成、FFmpeg 参数。
+- `commerce/server.cjs`：仅监听回环地址的任务服务；读写本地任务，调用已有 Muse 协议服务，执行 FFmpeg；API 与媒体均要求本机凭证。
+- `commerce/index.html` / `app.js` / `style.css`：上传、编辑分镜、进度、暂停/继续、预览及下载。
+- `CommerceBridge.swift`：原生启动、导航与生命周期。任务和独立访问凭证在 `MuseCanvas/data/commerce`，不会打包进仓库。
+
+分镜是可编辑的电商镜头结构，不自动判断商品功效或材质。原图作为每段的视觉参考；配乐为本地合成，不依赖额外音乐 API。生成源为 720p，统一输出 1080p，不代表新增原生细节。
+
+恢复时复用已保存的任务编号与视频片段；提交瞬间断开且未获得编号时，不自动重发，需先核对上游任务。后台任务错误不删除素材。关闭软件时保存进度，再次打开工作台继续。
+
+验证：`npm test`；使用真实 FFmpeg 与模拟 Muse 服务验证完整导出、暂停恢复、重复提交保护与媒体鉴权：
+
+```sh
+MUSE_TEST_RUNTIME="/path/to/Muse Infinite.app/Contents/Resources/Runtime" node --test tests/commerce-integration.test.cjs
+```
