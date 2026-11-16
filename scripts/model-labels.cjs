@@ -1,0 +1,4 @@
+const fs=require('fs'),acorn=require('acorn');
+const file=__dirname+'/../web/assets/index-CA3nBMhf.js';let s=fs.readFileSync(file,'utf8');const ast=acorn.parse(s,{ecmaVersion:'latest',sourceType:'module'});const n=ast.body.find(n=>n.type==='FunctionDeclaration'&&n.id.name==='Um');if(!n)throw Error('Model label formatter missing');
+const replacement=`function Um(config,id){const parsed=pv(id),model=parsed?.model||id,channel=parsed?config.channels.find(c=>c.id===parsed.channelId):null;const match=/^(muse|doubao)-(image|video)(?:-协议)?$/.exec(model);if(match){const kind=match[2]==='image'?'图片':'视频';if(match[1]==='doubao')return '豆包'+kind;return kind+(model.endsWith('-协议')?'':'（备用）')}return channel?model+'（'+channel.name+'）':model}`;
+s=s.slice(0,n.start)+replacement+s.slice(n.end);s=s.replace('Agent 自动生成视频/图片时用这里选的接口；你在对话里说"用新接口/老接口"，Agent 会按你说的来。','选择助手生成图片和视频时使用的模型；“备用”可在默认生成失败时手动选用。');acorn.parse(s,{ecmaVersion:'latest',sourceType:'module'});fs.writeFileSync(file,s);

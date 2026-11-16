@@ -1,14 +1,14 @@
 {
   "product": "Muse Infinite",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "upstream": "MuseCanvas 0.23.1",
-  "date": "2026-11-15",
+  "date": "2026-11-16",
   "target": "macOS arm64",
   "templates": 40,
   "signature": "local ad-hoc",
   "notes": "Local desktop customization. Original backend dependencies and licenses retained.",
   "changes": [
-    "Full macOS 0.23.1 runtime, direct Muse protocol service, canvas backups, merge and continuation improvements; preserve Muse Infinite UI and Cookie account management"
+    "Simplify built-in image and video model labels; preserve request identifiers and fallback choices"
   ],
   "upstreamArchiveSHA256": "aea3247497f5c34a83ce54634342afcfc6b85936d4cf741d4fd4714c64758540"
 }
