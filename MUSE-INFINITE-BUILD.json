@@ -1,6 +1,6 @@
 {
   "product": "Muse Infinite",
-  "version": "1.2.2",
+  "version": "1.2.3",
   "upstream": "MuseCanvas 0.23.1",
   "date": "2026-11-16",
   "target": "macOS arm64",
