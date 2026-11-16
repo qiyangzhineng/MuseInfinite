@@ -61,7 +61,7 @@
 
 升级旧安装到 1.1.0 时，运行 `MUSE_UPSTREAM_ZIP=/绝对路径/MuseCanvas-0.23.1-mac-arm64.zip bash build-local.sh`。脚本核对完整包 SHA-256，并保留旧应用备份。
 
-## 电商成片（1.2.0）
+## 电商成片（1.2.1）
 
 桌面导航「电商成片」或 `⌘9` 打开单页工作台。上传商品图后可填写名称、真实卖点、比例与音乐风格，自动准备三段 6 秒分镜。确认分镜后，后台顺序调用 Muse 图生视频，保存片段，合成字幕、原创合成轻音乐及转场，输出 18 秒 H.264/AAC MP4，可直接预览并下载。
 
@@ -79,3 +79,5 @@
 ```sh
 MUSE_TEST_RUNTIME="/path/to/Muse Infinite.app/Contents/Resources/Runtime" node --test tests/commerce-integration.test.cjs
 ```
+
+分镜编辑自动保存，刷新时恢复本机未同步草稿；开始前先完成保存。暂停后等待当前操作收尾再继续，保留原任务编号。已有全部视频片段时，无需 Muse 在线即可重新合成。

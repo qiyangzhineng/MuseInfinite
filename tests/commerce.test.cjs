@@ -12,3 +12,19 @@ test('music is a complete 18 second PCM file and no-music mode is silent',()=>{
 test('rendering uses argv arguments, fixed duration and all three inputs',()=>{
  const args=renderArgs('/tmp/a space',plan({ratio:'16:9'}));assert.equal(args.filter(v=>v==='-i').length,4);assert(args.includes('/tmp/a space/output.tmp.mp4'));assert(args.join(' ').includes('scale=1920:1080'));assert.equal(args.at(-2),'18');
 });
+test('draft saves serialize rapid edits and retain failed changes for retry',async()=>{
+ const {CommerceDraftQueue}=require('../commerce/drafts.js');let release,seen=[];
+ const q=new CommerceDraftQueue(async(id,value)=>{seen.push(value.caption);if(seen.length===1)await new Promise(r=>release=r)});
+ q.edit('a',{caption:'first'});const saving=q.flush('a');q.edit('a',{caption:'latest'});release();await saving;assert.deepEqual(seen,['first','latest']);assert.equal(q.dirty('a'),false);
+ let fail=true;const retry=new CommerceDraftQueue(async()=>{if(fail)throw Error('offline')});retry.edit('x',{caption:'keep'});await assert.rejects(retry.flush('x'));assert.equal(retry.dirty('x'),true);fail=false;await retry.flush('x');assert.equal(retry.dirty('x'),false);
+});
+test('video byte ranges support seek, suffix and invalid requests safely',()=>{
+ const {mediaRange}=require('../commerce/core.cjs');assert.deepEqual(mediaRange('bytes=-50',100),{start:50,end:99,status:206});assert.deepEqual(mediaRange('bytes=0-1',100),{start:0,end:1,status:206});assert.equal(mediaRange('bytes=100-',100),null);assert.equal(mediaRange('bytes=8-3',100),null);assert.equal(mediaRange('bytes=-0',100),null);assert.equal(mediaRange('bytes=0-2,5-8',100),null);
+});
+test('replacing a photo ignores stale FileReader results and invalid files clear the previous upload',()=>{
+ const acorn=require('acorn'),source=fs.readFileSync(path.resolve(__dirname,'../commerce/app.js'),'utf8');const tree=acorn.parse(source,{ecmaVersion:'latest'});const fields=new Map(),readers=[];
+ const c=vm.createContext({busy:false,photo:null,photoRevision:0,notify(){},$:id=>{if(!fields.has(id))fields.set(id,{removeAttribute(){}});return fields.get(id)},FileReader:class{constructor(){readers.push(this)}readAsDataURL(){}}});
+ for(const name of ['resetPhoto','choose']){const fn=tree.body.find(n=>n.type==='FunctionDeclaration'&&n.id.name===name);vm.runInContext(source.slice(fn.start,fn.end),c)}
+ c.choose({type:'image/png',size:10});c.choose({type:'image/jpeg',size:20});readers[1].result='new';readers[1].onload();readers[0].result='old';readers[0].onload();assert.equal(c.photo,'new');
+ c.choose({type:'text/plain',size:10});assert.equal(c.photo,null);assert.equal(fields.get('create').disabled,true);assert.equal(fields.get('preview').hidden,true);
+});
