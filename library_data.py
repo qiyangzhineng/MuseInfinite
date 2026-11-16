@@ -64,5 +64,6 @@ for item in items:
  for stage in item['stages']: stage['defaults']=item['defaults'].copy()
  item['prompt']=item['stages'][0]['prompt']
 
+items.insert(0,json.loads((Path(__file__).resolve().parent/'commerce-template.json').read_text()))
 (root/'templates.json').write_text(json.dumps({'version':1,'updated':'2026-11-09','items':items,'notice':'模板依据公开案例和通用创作方法整理。模型效果未实测；实际可用能力以本机连接渠道为准。'},ensure_ascii=False,indent=2))
 print('Library:',len(items),'items')
