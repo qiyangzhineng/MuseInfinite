@@ -39,3 +39,13 @@
 @container mi-shell (max-width:650px){[data-canvas-bottom-toolbar]{bottom:84px!important}[data-canvas-bottom-toolbar]>div.thin-scrollbar{max-width:100%;justify-content:flex-start}}
 /* Secondary editors: essential fields first, bounded content, persistent actions. */
 .ant-modal{max-width:calc(100vw - 40px)!important}.ant-modal-content{display:flex;flex-direction:column;max-height:calc(100dvh - 48px);overflow:hidden}.ant-modal-header{flex-shrink:0;padding-right:32px}.ant-modal-body{min-height:0;max-height:none;overflow-y:auto;padding-right:4px}.ant-modal-footer{flex-shrink:0;background:var(--mi-surface);margin-top:14px!important}.ant-modal-close{border-radius:8px!important}.mi-secondary-options{margin:18px 0;border:1px solid var(--mi-line);border-radius:10px;padding:14px}.mi-secondary-options>summary{cursor:pointer;font-size:13px;font-weight:550;color:var(--mi-text);list-style-position:inside}.mi-secondary-options[open]>summary{margin-bottom:18px}.mi-secondary-note{font-size:13px;line-height:1.8;padding:12px;background:var(--mi-panel);border-radius:8px}.mi-template-draftbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.mi-template-actions{display:flex;flex-wrap:wrap;gap:8px}.mi-template-detail .mi-template-sources{overflow-wrap:anywhere}.mi-asset-editor .ant-form-item{margin-bottom:18px}.mi-asset-editor .ant-form-item-label{padding-bottom:6px}.mi-asset-editor textarea{min-height:160px}.ant-drawer-body{overscroll-behavior:contain}.ant-popover-inner{max-width:calc(100vw - 32px);max-height:calc(100dvh - 80px);overflow:auto}
+/* Canvas controls must fit the workspace remaining beside the sidebar. */
+[data-canvas-bottom-toolbar]{left:16px!important;right:16px!important;bottom:84px!important}
+[data-canvas-bottom-toolbar]>div.thin-scrollbar{height:auto!important;min-height:52px;max-width:100%;flex-wrap:wrap;justify-content:center;overflow:visible!important;gap:3px!important;padding:6px!important}
+[data-canvas-bottom-toolbar] button[aria-label]{width:34px!important;min-width:34px!important;height:36px!important;border-radius:8px!important}
+[data-canvas-bottom-toolbar] button[aria-label] svg{width:20px;height:20px}
+[data-canvas-bottom-toolbar]>div.absolute{bottom:calc(100% + 12px)!important}
+.mi-config-mode{width:100px}.mi-config-node .mi-config-controls{grid-template-columns:minmax(0,1fr);gap:5px!important}
+.mi-config-node .canvas-compact-control{height:30px!important;min-height:30px!important;font-size:12px!important}
+.mi-config-node>div:nth-child(2){gap:4px!important;margin-bottom:6px!important}
+.mi-config-node>div:first-child{margin-bottom:6px!important}

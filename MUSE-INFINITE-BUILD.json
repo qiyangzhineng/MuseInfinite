@@ -1,6 +1,6 @@
 {
   "product": "Muse Infinite",
-  "version": "1.2.3",
+  "version": "1.2.4",
   "upstream": "MuseCanvas 0.23.1",
   "date": "2026-11-16",
   "target": "macOS arm64",
@@ -8,8 +8,8 @@
   "signature": "local ad-hoc",
   "notes": "Local desktop customization. Original backend dependencies and licenses retained.",
   "changes": [
-    "Harden commerce draft saving, concurrent start/pause/resume and image replacement",
-    "Stream media downloads, validate clips, allow offline export retries, improve seeking and recoverable errors"
+    "Keep all canvas toolbar actions reachable in compact windows",
+    "Separate generation type, model and parameters; hide unused reference counters; keep image parameter popovers within viewport"
   ],
   "upstreamArchiveSHA256": "aea3247497f5c34a83ce54634342afcfc6b85936d4cf741d4fd4714c64758540"
 }
