@@ -12,6 +12,8 @@ final class Desktop: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUI
     var starter: Process?
     var downloads: [WKDownload] = []
     var startTimer: Timer?
+    let proxyBridge = MuseProxyBridge()
+    var proxyTimer: Timer?
     var connecting = false
     var startLog: FileHandle?
 
@@ -31,6 +33,7 @@ final class Desktop: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUI
         buildMenu()
         mainView = makeWindow(title: "Muse Infinite", url: nil)
         mainView.loadHTMLString("<html><body style='background:#111318;color:#e8ebf2;font:18px -apple-system;display:grid;place-content:center;height:90vh'><h1>Muse Infinite</h1><p>正在启动本地创作服务…</p></body></html>", baseURL: nil)
+        proxyTimer = Timer.scheduledTimer(withTimeInterval: 30, repeats: true) { [weak self] _ in self?.syncGenerationProxy() }
         connectOrStart()
     }
     func buildMenu() {
@@ -133,7 +136,7 @@ final class Desktop: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUI
                 self.connecting = false
                 if (response as? HTTPURLResponse)?.statusCode == 200,
                    let data=data, let html=String(data:data,encoding:.utf8), html.contains("index-CA3nBMhf.js") {
-                    self.mainView.load(URLRequest(url:self.base))
+                    self.loadReadyWorkspace()
                 } else { self.startServices() }
             }
         }.resume()
@@ -167,13 +170,22 @@ final class Desktop: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUI
                 self.closeStartLog()
                 self.starter = nil
                 self.readPorts()
-                if process.terminationStatus == 0 { self.mainView.load(URLRequest(url:self.base)) }
+                if process.terminationStatus == 0 { self.loadReadyWorkspace() }
                 else { self.showError("本地服务启动失败。请从工作区菜单打开启动日志。若端口被占用，请先退出旧版，再重试。") }
             }
         }
         do { try p.run() } catch {
             starter = nil; startTimer?.invalidate(); closeStartLog()
             showError("无法启动本地服务：" + error.localizedDescription)
+        }
+    }
+    func syncGenerationProxy(completion: @escaping () -> Void = {}) {
+        proxyBridge.synchronize(pool: pool, install: support.appendingPathComponent("data/install.json"), completion: completion)
+    }
+    func loadReadyWorkspace() {
+        syncGenerationProxy { [weak self] in
+            guard let self else { return }
+            self.mainView.load(URLRequest(url: self.base))
         }
     }
     func closeStartLog() { try? startLog?.close(); startLog = nil }
@@ -269,8 +281,13 @@ final class Desktop: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUI
     func downloadDidFinish(_ download:WKDownload){downloads.removeAll{$0 === download}}
     func download(_ download:WKDownload,didFailWithError error:Error,resumeData:Data?){downloads.removeAll{$0 === download};if (error as NSError).code != NSURLErrorCancelled {fail("下载失败：\(error.localizedDescription)")}}
 }
-let app = NSApplication.shared
-app.setActivationPolicy(.regular)
-let delegate = Desktop()
-app.delegate = delegate
-app.run()
+@main
+struct MuseInfiniteApplication {
+    static func main() {
+        let app = NSApplication.shared
+        app.setActivationPolicy(.regular)
+        let delegate = Desktop()
+        app.delegate = delegate
+        withExtendedLifetime(delegate) { app.run() }
+    }
+}

@@ -28,7 +28,7 @@ ditto web "$STAGE/Contents/Resources/Runtime/web"
 cp clean.js "$STAGE/Contents/Resources/clean.js"
 cp MuseInfinite.icns "$STAGE/Contents/Resources/MuseInfinite.icns"
 cp Info.plist "$STAGE/Contents/Info.plist"
-xcrun swiftc -O -target arm64-apple-macos13.5 Main.swift -o "$STAGE/Contents/MacOS/MuseCanvas" -framework Cocoa -framework WebKit
+xcrun swiftc -O -target arm64-apple-macos13.5 Main.swift ProxyBridge.swift -o "$STAGE/Contents/MacOS/MuseCanvas" -framework Cocoa -framework WebKit
 cp MUSE-INFINITE-BUILD.json "$STAGE/Contents/Resources/MUSE-INFINITE-BUILD.json"
 cp 使用说明.txt 界面检查记录.txt "$STAGE/Contents/Resources/"
 codesign --force --sign - "$STAGE"
