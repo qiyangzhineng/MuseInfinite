@@ -1,0 +1,4 @@
+const {test}=require('node:test'),assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs');
+function context(raw){const c=vm.createContext({sessionStorage:{getItem:()=>raw}});vm.runInContext(fs.readFileSync(require('node:path').join(__dirname,'../workflow-state.js'),'utf8'),c);return c}
+test('workspace filters reject malformed and incompatible saved values',()=>{assert.equal(context('{').MIReadWorkspaceValue('a','all'),'all');assert.equal(context('42').MIReadWorkspaceValue('a','all'),'all');assert.equal(context('"image"').MIReadWorkspaceValue('a','all'),'image');assert.equal(context('[1]').MIReadWorkspaceValue('a',[]).length,0)});
+test('recent projects are sorted without mutating the store',()=>{const c=context(null),p=[{id:'a',updatedAt:1},{id:'b',updatedAt:3}];assert.equal(c.MIRecentProjects(p)[0].id,'b');assert.equal(p[0].id,'a')});
