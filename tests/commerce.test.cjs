@@ -21,10 +21,10 @@ test('draft saves serialize rapid edits and retain failed changes for retry',asy
 test('video byte ranges support seek, suffix and invalid requests safely',()=>{
  const {mediaRange}=require('../commerce/core.cjs');assert.deepEqual(mediaRange('bytes=-50',100),{start:50,end:99,status:206});assert.deepEqual(mediaRange('bytes=0-1',100),{start:0,end:1,status:206});assert.equal(mediaRange('bytes=100-',100),null);assert.equal(mediaRange('bytes=8-3',100),null);assert.equal(mediaRange('bytes=-0',100),null);assert.equal(mediaRange('bytes=0-2,5-8',100),null);
 });
-test('replacing a photo ignores stale FileReader results and invalid files clear the previous upload',()=>{
+test('replacing a photo ignores stale FileReader results and invalid files preserve the previous upload',()=>{
  const acorn=require('acorn'),source=fs.readFileSync(path.resolve(__dirname,'../commerce/app.js'),'utf8');const tree=acorn.parse(source,{ecmaVersion:'latest'});const fields=new Map(),readers=[];
  const c=vm.createContext({busy:false,photo:null,photoRevision:0,notify(){},$:id=>{if(!fields.has(id))fields.set(id,{removeAttribute(){}});return fields.get(id)},FileReader:class{constructor(){readers.push(this)}readAsDataURL(){}}});
  for(const name of ['resetPhoto','choose']){const fn=tree.body.find(n=>n.type==='FunctionDeclaration'&&n.id.name===name);vm.runInContext(source.slice(fn.start,fn.end),c)}
  c.choose({type:'image/png',size:10});c.choose({type:'image/jpeg',size:20});readers[1].result='new';readers[1].onload();readers[0].result='old';readers[0].onload();assert.equal(c.photo,'new');
- c.choose({type:'text/plain',size:10});assert.equal(c.photo,null);assert.equal(fields.get('create').disabled,true);assert.equal(fields.get('preview').hidden,true);
+ c.choose({type:'text/plain',size:10});assert.equal(c.photo,'new');assert.equal(fields.get('create').disabled,false);assert.equal(fields.get('preview').hidden,false);
 });
