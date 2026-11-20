@@ -8,8 +8,11 @@
   "signature": "local ad-hoc",
   "notes": "Local desktop customization. Original backend dependencies and licenses retained.",
   "changes": [
-    "Keep all canvas toolbar actions reachable in compact windows",
-    "Separate generation type, model and parameters; hide unused reference counters; keep image parameter popovers within viewport"
+    "Continue recent canvases from home and command search",
+    "Restore asset, prompt and template filters within the workspace session",
+    "Restore commerce form preferences and accept clipboard product photos",
+    "Preserve valid product photos when replacement fails",
+    "Remove direct upstream upgrade entry to protect desktop customizations"
   ],
   "upstreamArchiveSHA256": "aea3247497f5c34a83ce54634342afcfc6b85936d4cf741d4fd4714c64758540"
 }
