@@ -1,6 +1,6 @@
 # Muse Infinite
 
-私有 macOS 创作桌面项目，基于 MuseCanvas 0.23.1 的本机定制版。当前版本 **1.2.5**，适用于 Apple Silicon。
+macOS 创作桌面项目，基于 MuseCanvas 0.23.1 的本机定制版。当前版本 **1.2.5**，适用于 Apple Silicon。
 
 ## 功能
 
@@ -12,7 +12,7 @@
 
 ## 安装
 
-从本私有仓库的 Releases 下载 `Muse-Infinite-1.2.5-mac-arm64.dmg`，校验对应 SHA-256 后安装。安装包使用本地临时签名，未进行 Apple 公证。
+从 [Releases](https://github.com/qiyangzhineng/MuseInfinite/releases) 下载已发布的 Apple Silicon 安装包，校验对应 SHA-256 后安装。1.2.5 源码已提交，安装包尚未发布。已安装旧版的用户可按下方说明从源码构建。安装包使用本地临时签名，未进行 Apple 公证。
 
 安装包较大，作为 Release 附件保存，不提交到 Git 历史。账号、Cookie、密钥、用户作品和运行日志不属于项目内容。
 
@@ -20,7 +20,7 @@
 
 环境：macOS Apple Silicon、Xcode Command Line Tools（Swift）、Node.js/npm、Python 3。
 
-1. 先从私有 Release 安装应用到 `~/Applications/Muse Infinite.app`，提供原有 Runtime。
+1. 先从已发布的 Release 安装应用到 `~/Applications/Muse Infinite.app`，提供原有 Runtime。
 2. 在项目目录执行 `npm ci`。
 3. 执行 `./build-local.sh`。可用 `MUSE_APP=/path/to/Muse\ Infinite.app ./build-local.sh` 指定目标应用。
 
@@ -51,7 +51,7 @@
 
 ## 第三方组件
 
-本仓库保存的是原生容器与前端定制工程，并非原后端完整源码。后端编译组件与其原有许可证保留在 Release 安装包中；不改变或重新授予第三方组件的许可。参考图及案例来源见模板详情。此项目按私有仓库保存。
+本仓库保存的是原生容器与前端定制工程，并非原后端完整源码。后端编译组件与其原有许可证保留在 Release 安装包中；不改变或重新授予第三方组件的许可。参考图及案例来源见模板详情。
 
 上游同步：1.1.0 合并官方 Mac 0.21.2 重新打包后的8个变动文件。Windows 0.21.3 浏览器探测不适用于Mac。重新同步可设置 MUSE_UPSTREAM_ZIP 指向已校验的官方Mac安装包再运行 build-local.sh。
 
