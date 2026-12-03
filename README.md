@@ -12,7 +12,7 @@ macOS 创作桌面项目，基于 MuseCanvas 0.23.1 的本机定制版。当前�
 
 ## 安装
 
-从 [1.2.5 发布页](https://github.com/qiyangzhineng/MuseInfinite/releases/tag/v1.2.5) 下载全部 26 个 DMG 分卷、SHA-256 校验文件和 `merge-installer.command`，放在同一文件夹后运行 `bash merge-installer.command`。校验通过后打开合并生成的 DMG 安装。安装包使用本地临时签名，未进行 Apple 公证。
+下载 [1.2.5 完整 DMG](https://github.com/qiyangzhineng/MuseInfinite/releases/download/v1.2.5/Muse-Infinite-1.2.5-mac-arm64.dmg)，打开后将应用拖入「应用程序」。[发布页](https://github.com/qiyangzhineng/MuseInfinite/releases/tag/v1.2.5) 提供 SHA-256 校验文件。安装包使用本地临时签名，未进行 Apple 公证。
 
 安装包较大，作为 Release 附件保存，不提交到 Git 历史。账号、Cookie、密钥、用户作品和运行日志不属于项目内容。
 
